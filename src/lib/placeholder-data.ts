@@ -1,6 +1,6 @@
 
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban, TestTube2, FlaskConical } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban, TestTube2, FlaskConical, Bug } from 'lucide-react';
 
 const Car = LucideCarIcon || Gamepad2; // Fallback
 
@@ -125,193 +125,178 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: GuideIcon,
   },
+];
+
+const now = new Date();
+
+export let mockTopics: Topic[] = [
   {
-    id: 'cat-oyun-turleri',
-    name: 'Oyun Türleri',
-    description: 'Farklı oyun türlerine göre özel tartışma alanları.',
-    slug: 'oyun-turleri',
-    topicCount: 0,
-    postCount: 0,
-    icon: ListTree,
-    subCategories: [
-      { id: 'tur-aksiyon-macera', name: 'Aksiyon & Macera', slug: 'aksiyon-macera', description: 'Heyecan dolu anlar ve keşifler.', topicCount: 0, postCount: 0, icon: Ghost },
-      { id: 'tur-fps', name: 'FPS (Nişancı Oyunları)', slug: 'fps-nisanci', description: 'Rekabetçi ve hızlı tempolu çatışmalar.', topicCount: 0, postCount: 0, icon: Crosshair },
-      { id: 'tur-rpg', name: 'RPG (Rol Yapma Oyunları)', slug: 'rpg-rol-yapma', description: 'Karakter geliştirme ve epik hikayeler.', topicCount: 0, postCount: 0, icon: Brain },
-      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Zekanızı konuşturun, ordularınızı yönetin.', topicCount: 0, postCount: 0, icon: Target },
-    ]
+    id: 'topic-genel-1',
+    title: "PixiumGame'e Hoş Geldiniz ve Tanışma Alanı",
+    categoryId: 'cat-genel',
+    author: gamerGodUser,
+    createdAt: new Date(now.setDate(now.getDate() - 5)).toISOString(),
+    lastReplyAt: new Date(now.setDate(now.getDate() - 4)).toISOString(),
+    postCount: 0, // Otomatik hesaplanacak
+    viewCount: 150,
+    tags: ['tanışma', 'topluluk', 'yeni üyeler'],
+    isFeatured: true,
   },
   {
-    id: 'cat-platformlar',
-    name: 'Oyun Platformları',
-    description: 'PC, konsol ve mobil oyunculuk üzerine tartışmalar.',
-    slug: 'oyun-platformlari',
-    topicCount: 0,
-    postCount: 0,
-    icon: Container,
-    subCategories: [
-      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Donanım, yazılım ve PC\'ye özel oyunlar.', topicCount: 0, postCount: 0, icon: Laptop },
-      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğerleri.', topicCount: 0, postCount: 0, icon: Gamepad2 },
-      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Android ve iOS için en iyi oyunlar.', topicCount: 0, postCount: 0, icon: Smartphone },
-    ]
+    id: 'topic-genel-2',
+    title: 'Bu Hafta Hangi Oyunları Oynuyorsunuz?',
+    categoryId: 'cat-genel',
+    author: pixelPrincessUser,
+    createdAt: new Date(now.setDate(now.getDate() - 3)).toISOString(),
+    lastReplyAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
+    postCount: 0, // Otomatik hesaplanacak
+    viewCount: 250,
+    tags: ['oyun önerileri', 'haftalık', 'sohbet'],
   },
   {
-    id: 'cat-retro',
-    name: 'Retro Oyunlar',
-    description: 'Geçmişin efsane oyunları ve nostalji köşesi.',
-    slug: 'retro-oyunlar',
-    topicCount: 0,
-    postCount: 0,
-    icon: History,
+    id: 'topic-valorant-1',
+    title: "Valorant: Yeni Ajan 'Eclipse' Hakkında Ne Düşünüyorsunuz?",
+    categoryId: 'oyun-valorant',
+    author: cyberNinjaUser,
+    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
+    lastReplyAt: new Date(now.setDate(now.getDate() - 1)).toISOString(),
+    postCount: 0, // Otomatik hesaplanacak
+    viewCount: 300,
+    tags: ['valorant', 'yeni ajan', 'eclipse', 'tartışma'],
+    isPinned: true,
   },
   {
-    id: 'cat-oyun-gelistirme',
-    name: 'Oyun Geliştirme',
-    description: 'Oyun yapımı, motorlar, tasarım ve kodlama.',
-    slug: 'oyun-gelistirme',
-    topicCount: 0,
-    postCount: 0,
-    icon: Code2,
-  },
-  {
-    id: 'cat-espor',
-    name: 'E-Spor Köşesi',
-    description: 'Turnuvalar, takımlar, oyuncular ve e-spor dünyası.',
-    slug: 'e-spor-kosesi',
-    topicCount: 0,
-    postCount: 0,
-    icon: Trophy,
-  },
-  {
-    id: 'cat-teknik-destek',
-    name: 'Teknik Destek ve Sorunlar',
-    description: 'Oyunlarda ve donanımlarda karşılaşılan sorunlar ve çözümleri.',
-    slug: 'teknik-destek',
-    topicCount: 0,
-    postCount: 0,
-    icon: Wrench,
-  },
-  {
-    id: 'cat-topluluk',
-    name: 'Topluluk Alanı',
-    description: 'Forumla ilgili duyurular, öneriler ve geri bildirimler.',
-    slug: 'topluluk-alani',
-    topicCount: 0,
-    postCount: 0,
-    icon: Users,
-    subCategories: [
-      { id: 'topluluk-duyurular', name: 'Duyurular', slug: 'duyurular', description: 'PixiumGame ile ilgili önemli duyurular.', topicCount: 0, postCount: 0, icon: MessageSquare },
-      { id: 'topluluk-geri-bildirim', name: 'Geri Bildirim ve Öneriler', slug: 'geri-bildirim-oneriler', description: 'Forumumuzu geliştirmemize yardımcı olun!', topicCount: 0, postCount: 0, icon: FeedbackIcon },
-    ]
-  },
-  {
-    id: 'cat-kulis',
-    name: 'Oyun Dünyası Kulisleri',
-    description: 'Dedikodular, sızıntılar ve oyun dünyasından perde arkası bilgiler.',
-    slug: 'oyun-kulisleri',
-    topicCount: 0,
-    postCount: 0,
-    icon: Mic2,
-  },
-  {
-    id: 'cat-kreatif',
-    name: 'Kreatif Köşe',
-    description: 'Fan art, hikayeler, oyun modları ve yaratıcı içerikleriniz.',
-    slug: 'kreatif-kose',
-    topicCount: 0,
-    postCount: 0,
-    icon: Feather,
-  },
-  {
-    id: 'cat-donanim',
-    name: 'Donanım ve Yazılım',
-    description: 'PC bileşenleri, çevre birimleri, sürücüler ve işletim sistemleri.',
-    slug: 'donanim-yazilim',
-    topicCount: 0,
-    postCount: 0,
-    icon: HardDrive,
-  },
-  {
-    id: 'cat-koleksiyon',
-    name: 'Koleksiyon ve Figürler',
-    description: 'Oyun koleksiyonlarınızı, figürlerinizi ve özel sürümlerinizi paylaşın.',
-    slug: 'koleksiyon-figurler',
-    topicCount: 0,
-    postCount: 0,
-    icon: FolderKanban,
-  },
-  {
-    id: 'cat-yarismalar',
-    name: 'Etkinlikler ve Yarışmalar',
-    description: 'Forumumuzda düzenlenen tüm etkinlikler ve yarışmalar.',
-    slug: 'yarismalar',
-    topicCount: 0,
-    postCount: 0,
-    icon: Sparkles,
-  },
-  {
-    id: 'cat-offtopic',
-    name: 'Konu Dışı (Off-Topic)',
-    description: 'Oyunlar dışında her türlü sohbet ve muhabbet için.',
-    slug: 'konu-disi',
-    topicCount: 0,
-    postCount: 0,
-    icon: ChatIcon,
-  },
-  {
-    id: 'cat-kariyernet',
-    name: 'Oyun Sektöründe Kariyer',
-    description: 'İş ilanları, staj fırsatları ve oyun sektöründe kariyer tavsiyeleri.',
-    slug: 'oyun-sektoru-kariyer',
-    topicCount: 0,
-    postCount: 0,
-    icon: Briefcase,
-  },
-  {
-    id: 'cat-kripto-oyun',
-    name: 'Kripto & Blockchain Oyunları',
-    description: 'NFT, Play-to-Earn ve Web3 tabanlı oyunlar hakkında tartışmalar.',
-    slug: 'kripto-blockchain-oyunlari',
-    topicCount: 0,
-    postCount: 0,
-    icon: GitFork,
-  },
-  {
-    id: 'cat-canli-yayin',
-    name: 'Canlı Yayın ve İçerik Üreticiliği',
-    description: 'Yayıncılar, yayın platformları, içerik üretme ipuçları ve ekipmanlar.',
-    slug: 'canli-yayin-icerik-ureticiligi',
-    topicCount: 0,
-    postCount: 0,
-    icon: Youtube,
-  },
-  {
-    id: 'cat-test-main',
-    name: 'Test Kategorisi Ana',
-    description: 'Bu ana test kategorisidir.',
-    slug: 'test-kategorisi-ana',
-    topicCount: 0,
-    postCount: 0,
-    icon: TestTube2,
-    subCategories: [
-      { id: 'cat-test-sub1', name: 'Test Alt Kategori 1', slug: 'test-alt-kategori-1', description: 'Bu birinci test alt kategorisidir.', topicCount: 0, postCount: 0, icon: FlaskConical },
-      { id: 'cat-test-sub2', name: 'Test Alt Kategori 2', slug: 'test-alt-kategori-2', description: 'Bu ikinci test alt kategorisidir.', topicCount: 0, postCount: 0, icon: FlaskConical },
-    ]
-  },
-  {
-    id: 'cat-test-independent',
-    name: 'Test Kategorisi Bağımsız',
-    description: 'Bu bağımsız bir test kategorisidir.',
-    slug: 'test-kategorisi-bagimsiz',
-    topicCount: 0,
-    postCount: 0,
-    icon: TestTube2,
+    id: 'topic-rehber-pc',
+    title: 'Başlangıç Seviyesi İçin En İyi PC Toplama Rehberi',
+    categoryId: 'cat-rehberler',
+    author: gamerGodUser,
+    createdAt: new Date(now.setDate(now.getDate() - 7)).toISOString(),
+    lastReplyAt: new Date(now.setDate(now.getDate() - 6)).toISOString(),
+    postCount: 0, // Otomatik hesaplanacak
+    viewCount: 500,
+    tags: ['pc toplama', 'rehber', 'donanım', 'başlangıç'],
   },
 ];
 
-const now = Date.now();
+export let mockPosts: Post[] = [
+  // Konu: topic-genel-1
+  {
+    id: 'post-genel-1-1',
+    topicId: 'topic-genel-1',
+    author: gamerGodUser,
+    content: "Herkese merhaba! PixiumGame forumlarına hoş geldiniz! Burası tüm oyun severlerin buluşma noktası. Lütfen kendinizi tanıtın, hangi oyunları sevdiğinizi ve forumdan beklentilerinizi bizimle paylaşın. İyi eğlenceler!",
+    createdAt: new Date(now.setDate(now.getDate() - 5)).toISOString(),
+    likes: 25,
+  },
+  {
+    id: 'post-genel-1-2',
+    topicId: 'topic-genel-1',
+    author: pixelPrincessUser,
+    content: "Selamlar! Ben PixelPrincess. Genellikle bağımsız yapımları ve RPG'leri oynamayı seviyorum. Bu topluluğun bir parçası olmaktan heyecan duyuyorum!",
+    createdAt: new Date(now.setDate(now.getDate() - 5, now.getHours() + 1)).toISOString(), // 1 saat sonra
+    likes: 18,
+    quotedPostId: 'post-genel-1-1',
+  },
+  {
+    id: 'post-genel-1-3',
+    topicId: 'topic-genel-1',
+    author: noobMasterUser,
+    content: "Merhaba, ben de aranıza yeni katıldım. FPS oyunlarına yeni başladım, özellikle Valorant hakkında taktikler öğrenmek istiyorum. Yardımcı olabilecek var mı?",
+    createdAt: new Date(now.setDate(now.getDate() - 4)).toISOString(),
+    likes: 10,
+  },
 
-export let mockTopics: Topic[] = [];
-export let mockPosts: Post[] = [];
+  // Konu: topic-genel-2
+  {
+    id: 'post-genel-2-1',
+    topicId: 'topic-genel-2',
+    author: pixelPrincessUser,
+    content: "Selam millet! Bu hafta ben 'Stardew Valley'e geri döndüm, biraz çiftçilik ve madencilik yapıyorum. Bir de 'Hades'te yeni bir kaçış denemesi yapacağım. Siz neler oynuyorsunuz?",
+    createdAt: new Date(now.setDate(now.getDate() - 3)).toISOString(),
+    likes: 22,
+  },
+  {
+    id: 'post-genel-2-2',
+    topicId: 'topic-genel-2',
+    author: cyberNinjaUser,
+    content: "Ben bu aralar 'Cyberpunk 2077'nin yeni güncellemesini deniyorum. Phantom Liberty efsane olmuş. Arada da rekabetçi 'Apex Legends' maçları atıyorum.",
+    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
+    likes: 15,
+  },
+
+  // Konu: topic-valorant-1
+  {
+    id: 'post-valorant-1-1',
+    topicId: 'topic-valorant-1',
+    author: cyberNinjaUser,
+    content: "Valorant'a gelen yeni ajan Eclipse'i deneyen var mı? Duman yetenekleri ve ultisi bana biraz karışık geldi ama potansiyeli yüksek gibi. Sizce metayı nasıl etkiler?",
+    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
+    likes: 30,
+  },
+  {
+    id: 'post-valorant-1-2',
+    topicId: 'topic-valorant-1',
+    author: gamerGodUser,
+    content: "Eclipse kesinlikle profesyonel arenada çokça tercih edilecek bir ajan olacak gibi duruyor. Özellikle ultisi, alan kontrolü açısından çok güçlü. Dumanlarını doğru kullanmak ustalık isteyecek.",
+    createdAt: new Date(now.setDate(now.getDate() - 2, now.getHours() + 2)).toISOString(), // 2 saat sonra
+    likes: 20,
+  },
+  {
+    id: 'post-valorant-1-3',
+    topicId: 'topic-valorant-1',
+    author: pixelPrincessUser,
+    content: "Bence Eclipse'in tasarımı harika olmuş! Yetenekleri de hem defansif hem de ofansif oyuna uygun. Ama evet, @GamerGod'un dediği gibi, ustalaşması zaman alabilir.",
+    createdAt: new Date(now.setDate(now.getDate() - 1)).toISOString(),
+    likes: 12,
+    quotedPostId: 'post-valorant-1-2',
+  },
+
+  // Konu: topic-rehber-pc
+  {
+    id: 'post-rehber-pc-1',
+    topicId: 'topic-rehber-pc',
+    author: gamerGodUser,
+    content: `Merhaba arkadaşlar,
+PC toplamaya yeni başlayacaklar için kapsamlı bir rehber hazırladım. Bütçenize göre işlemci, ekran kartı, RAM ve diğer bileşenleri seçerken nelere dikkat etmeniz gerektiğini anlatıyorum.
+
+**1. Bütçe Belirleme:**
+Ne kadar harcayabileceğinizi belirleyin. Bu, tüm seçimlerinizi etkileyecek en önemli faktör.
+
+**2. İşlemci (CPU):**
+Oyun için Intel Core i5 veya AMD Ryzen 5 serisi genellikle iyi bir başlangıçtır.
+
+**3. Ekran Kartı (GPU):**
+Oyun performansını en çok etkileyen bileşendir. NVIDIA GeForce RTX veya AMD Radeon RX serilerine göz atabilirsiniz.
+
+**4. RAM:**
+Günümüz oyunları için en az 16GB RAM önerilir (3200MHz veya üstü).
+
+**5. Depolama (SSD/HDD):**
+Hızlı yükleme süreleri için kesinlikle NVMe SSD tercih edin. Oyun ve işletim sistemi için en az 500GB - 1TB.
+
+**6. Anakart:**
+Seçtiğiniz işlemciyle uyumlu bir soket tipine (örn: LGA1700, AM5) ve yonga setine sahip olmalı.
+
+**7. Güç Kaynağı (PSU):**
+Sisteminizin toplam güç tüketiminden biraz daha yüksek watt değerine sahip, 80+ Bronze veya üstü sertifikalı bir PSU seçin.
+
+**8. Kasa:**
+İyi hava akışına sahip ve bileşenlerinizle uyumlu bir kasa seçin.
+
+Umarım bu rehber işinize yarar! Sorularınız olursa çekinmeyin.`,
+    createdAt: new Date(now.setDate(now.getDate() - 7)).toISOString(),
+    likes: 45,
+  },
+  {
+    id: 'post-rehber-pc-2',
+    topicId: 'topic-rehber-pc',
+    author: noobMasterUser,
+    content: "Çok teşekkürler @GamerGod! Bu rehber tam da aradığım şeydi. Acaba 15.000 TL bütçeyle nasıl bir sistem toplanabilir, bir fikrin var mı?",
+    createdAt: new Date(now.setDate(now.getDate() - 6)).toISOString(),
+    likes: 8,
+    quotedPostId: 'post-rehber-pc-1',
+  },
+];
 
 // --- API Benzeri Fonksiyonlar ---
 
@@ -374,9 +359,9 @@ export const getTopicById = async (topicId: string): Promise<Topic | undefined> 
   // console.log(`[getTopicById] mockTopics içindeki mevcut ID'ler: `, mockTopics.map(t => t.id));
   const topic = mockTopics.find(t => t.id === topicId);
   // if (!topic) {
-  //   console.warn(`[getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
+  // console.warn(`[getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
   // } else {
-  //   console.log(`[getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
+  // console.log(`[getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
   // }
   return new Promise(resolve => setTimeout(() => resolve(topic), 20)); // Simüle edilmiş ağ gecikmesi
 };
@@ -455,8 +440,6 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
 };
 
 // --- OTOMATİK HESAPLAMALAR ---
-// Bu blok, mockTopics her değiştiğinde çalışacak şekilde ayarlanmalı veya getTopicsBy... fonksiyonları içinde ele alınmalı.
-// Şimdilik, bu blok sadece ilk yüklemede çalışır. Dinamik eklemeler için bu mantığın yeniden çağrılması gerekir.
 mockUsers.forEach(user => {
   user.totalPosts = mockPosts.filter(p => p.author.id === user.id).length;
   user.totalTopics = mockTopics.filter(t => t.author.id === user.id).length;
@@ -486,15 +469,15 @@ mockTopics.forEach(topic => {
     if (lastReply && lastReply.content) {
         topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
     } else {
-        topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
+        topic.lastReplySnippet = "Bu konuda henüz cevap yok."; // Bu durum pek olası değil, çünkü en az bir post (ilk post) var.
     }
 
-  } else {
+  } else { // Eğer bir konunun hiç gönderisi yoksa (bu durum, gönderi eklemeden önce olabilir veya bir hata sonucu olabilir)
     topic.postCount = 0;
-    topic.lastReplyAt = topic.createdAt;
-    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
+    topic.lastReplyAt = topic.createdAt; // Son cevap zamanı, konu oluşturulma zamanı olsun
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Başlığı özet olarak kullan
     topic.likeCount = 0;
-    topic.lastReplyAuthorUsername = undefined;
+    topic.lastReplyAuthorUsername = undefined; // Son cevap veren yok
     topic.lastReplyAuthorAvatarUrl = undefined;
     topic.lastReplyAuthorId = undefined;
     topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
