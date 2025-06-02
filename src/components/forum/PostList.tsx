@@ -18,20 +18,19 @@ const PostList = ({ posts, topicAuthorId, topicTitle, topicTags, onQuote }: Post
   return (
     <div className="relative">
       {/* Main timeline vertical line */}
-      {/* The line is positioned 1.25rem (theme(space.5)) from the left, and -translate-x-1/2 centers its width (w-0.5) on that mark. */}
-      <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-border/70 -translate-x-1/2"></div>
+      {/* The line is positioned considering PostItem's pl-12/pl-14 for avatar. Center of a 10-11 wide avatar is 5-5.5. */}
+      <div className="absolute left-5 sm:left-[1.375rem] top-4 bottom-0 w-0.5 bg-border/60 -translate-x-1/2"></div>
       
-      <div className="space-y-0"> {/* PostItem will handle its own vertical spacing via py-4 and conditional separator */}
+      <div className="space-y-4 sm:space-y-6"> {/* Added space between PostItem cards */}
         {posts.map((post, index) => (
           <PostItem
             key={post.id}
             post={post}
             isOriginalPost={index === 0}
             topicAuthorId={topicAuthorId}
-            topicTitle={index === 0 ? topicTitle : undefined}
+            topicTitle={index === 0 ? topicTitle : undefined} // Topic title is for context, not direct display in OP card
             topicTags={index === 0 ? topicTags : undefined}
             onQuote={onQuote}
-            isLastPost={index === posts.length - 1}
           />
         ))}
       </div>
