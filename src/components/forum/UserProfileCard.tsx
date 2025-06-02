@@ -1,3 +1,4 @@
+
 import type { User } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,16 +30,16 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
           <AvatarFallback className="text-4xl">{user.username.substring(0, 2).toUpperCase()}</AvatarFallback>
         </Avatar>
         <CardTitle className="font-headline text-4xl mt-4 text-primary">{user.username}</CardTitle>
-        <CardDescription className="text-muted-foreground text-sm">
-          {roleText}
-        </CardDescription>
         {user.rank && (
-          <div className="mt-1 flex items-center text-sm text-accent font-semibold">
-            <ShieldCheck className="h-4 w-4 mr-1.5" />
+          <div className="mt-2 flex items-center text-lg text-accent font-bold drop-shadow-[0_0_4px_hsl(var(--accent))]">
+            <ShieldCheck className="h-5 w-5 mr-2" />
             {user.rank}
           </div>
         )}
-        <div className="mt-2">
+        <CardDescription className="text-muted-foreground text-sm mt-1">
+          {roleText}
+        </CardDescription>
+        <div className="mt-3">
           <PointsDisplay points={user.points} large />
         </div>
       </CardHeader>

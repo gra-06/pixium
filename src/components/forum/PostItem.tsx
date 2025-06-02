@@ -20,7 +20,7 @@ interface PostItemProps {
   post: Post;
   isOriginalPost?: boolean;
   topicAuthorId: string;
-  onQuote: (text: string) => void; // Callback to handle quoting
+  onQuote: (text: string) => void; 
 }
 
 const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: PostItemProps) => {
@@ -48,18 +48,21 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: Post
       title: "Çözüm Olarak İşaretlendi (Mock)",
       description: `Bu gönderi artık çözüm olarak işaretlendi.`,
     });
-    // In a real app, you'd update the post state here and re-render
   };
 
   const handleQuoteClick = () => {
     const quoteText = `> **${post.author.username} yazdı:**\n> ${post.content.replace(/\n/g, '\n> ')}\n\n`;
     onQuote(quoteText);
+    const replySection = document.getElementById('reply-form-section');
+    if (replySection) {
+      replySection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const canMarkAsSolution = currentUser && 
                             !isOriginalPost && 
                             !post.isSolution &&
-                            (currentUser.id === topicAuthorId || currentUser.role === 'admin');
+                            (currentUser.id === topicAuthorId || currentUser.role === 'admin' || currentUser.role === 'moderator');
   
   const parsedContent = marked.parse(post.content || '');
   const roleText = author.role === 'admin' ? 'Yönetici' : author.role === 'moderator' ? 'Moderatör' : 'Üye';
@@ -78,17 +81,17 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: Post
             <Link href={`/profile/${author.id}`}>
               <h4 className="font-headline text-lg text-foreground hover:text-primary transition-colors">{author.username}</h4>
             </Link>
-            <p className="text-xs text-muted-foreground">
+            {author.rank && (
+              <p className="text-xs text-accent mt-0.5 font-semibold flex items-center drop-shadow-[0_0_2px_hsl(var(--accent))]">
+                <ShieldCheck className="h-3 w-3 mr-1" />
+                {author.rank}
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground mt-0.5">
               {roleText}
-              {author.rank && (
-                <span className="mx-1 text-accent font-medium flex items-center">
-                  <ShieldCheck className="h-3 w-3 mr-0.5" />
-                  {author.rank}
-                </span>
-              )}
-              {author.id === topicAuthorId && !isOriginalPost && <span className="text-accent font-medium">(Konu Sahibi)</span>}
+              {author.id === topicAuthorId && !isOriginalPost && <span className="text-accent font-medium ml-1">(Konu Sahibi)</span>}
             </p>
-            <div className="mt-1">
+            <div className="mt-1 flex items-center gap-2">
               <PointsDisplay points={author.points} />
               <BadgeDisplay badges={author.badges} />
             </div>

@@ -2,21 +2,20 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getAllRankSets } from '@/lib/placeholder-data';
 import type { RankSet, RankInfo } from '@/types';
-import { ListChecks, Star as StarIcon } from 'lucide-react'; // Using StarIcon to avoid conflict if Star is used as component name
+import { ListChecks, Star as StarIcon } from 'lucide-react'; 
 
 export default async function RanksPage() {
   const rankSets = await getAllRankSets();
 
   const getRankIcon = (rankName: string, rankSetIcon?: React.ElementType) => {
-    // Simple heuristic for now, can be expanded
     if (rankName.toLowerCase().includes('elite') || rankName.toLowerCase().includes('fatihi') || rankName.toLowerCase().includes('lord') || rankName.toLowerCase().includes('imparator')) {
-      return <StarIcon className="h-4 w-4 mr-2 text-yellow-400 flex-shrink-0" />;
+      return <StarIcon className="h-5 w-5 mr-2 text-yellow-400 flex-shrink-0" />;
     }
     if (rankSetIcon) {
       const SetIcon = rankSetIcon;
-      return <SetIcon className="h-4 w-4 mr-2 text-accent flex-shrink-0" />;
+      return <SetIcon className="h-5 w-5 mr-2 text-accent flex-shrink-0" />;
     }
-    return <ListChecks className="h-4 w-4 mr-2 text-muted-foreground flex-shrink-0" />;
+    return <ListChecks className="h-5 w-5 mr-2 text-muted-foreground flex-shrink-0" />;
   };
 
   return (
@@ -43,15 +42,17 @@ export default async function RanksPage() {
                 </div>
               </CardHeader>
               <CardContent className="pt-6 flex-grow">
-                <ul className="space-y-3">
+                <ul className="space-y-4">
                   {set.ranks.map((rank: RankInfo) => (
-                    <li key={rank.name} className="p-3 bg-muted/30 rounded-lg shadow-sm hover:bg-muted/70 transition-colors duration-200">
-                      <div className="flex items-start">
+                    <li key={rank.name} className="p-4 bg-muted/30 rounded-lg shadow-sm hover:bg-muted/70 transition-colors duration-200">
+                      <div className="flex items-center">
                         {getRankIcon(rank.name, SetIcon)}
                         <div className="flex-1">
-                          <h4 className="font-semibold text-foreground text-md">{rank.name}</h4>
+                          <h4 className="font-bold text-lg text-accent drop-shadow-[0_0_3px_hsl(var(--accent))] hover:drop-shadow-[0_0_5px_hsl(var(--accent))] transition-all">
+                            {rank.name}
+                          </h4>
                           {rank.description && (
-                            <p className="text-muted-foreground text-sm mt-0.5">{rank.description}</p>
+                            <p className="text-muted-foreground text-sm mt-1">{rank.description}</p>
                           )}
                         </div>
                       </div>
