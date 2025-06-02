@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react'; // Added Palette
+import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react'; // Removed ShoppingCart, ShieldCheckIcon
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -25,13 +25,13 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ThemeSwitcher from './ThemeSwitcher'; // Added ThemeSwitcher import
+import ThemeSwitcher from './ThemeSwitcher';
 
 
 const Header = () => {
   const currentUser = useCurrentUser();
   const router = useRouter();
-  const pathname = usePathname(); 
+  const pathname = usePathname();
 
   if (pathname.startsWith('/admin')) {
     return null;
@@ -44,17 +44,15 @@ const Header = () => {
   };
 
   const baseNavItems: NavItem[] = [
-    { href: '/market', label: 'Pazar Yeri', icon: ShoppingCart },
     { href: '/articles', label: 'Makaleler', icon: FileText },
-    { href: '/guarantee', label: 'Garantör', icon: ShieldCheckIcon },
     { href: '/social', label: 'Sosyal Medya', icon: Users },
   ];
 
   const otherNavItems: NavItem[] = [
     { href: '/rules', label: 'Kurallar', icon: Shield },
-    { href: '/users', label: 'Liderlik Tablosu', icon: Trophy }, 
+    { href: '/users', label: 'Liderlik Tablosu', icon: Trophy },
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
-    { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, 
+    { href: '/ranks', label: 'Rütbeler', icon: Shield }, // Changed icon to generic Shield
   ];
 
   const adminSpecificNavItemsForMobileHeader: NavItem[] = [
@@ -111,7 +109,7 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center space-x-2 lg:space-x-3">
-          <div className="relative hidden sm:block"> {/* Hide search on very small screens initially */}
+          <div className="relative hidden sm:block">
             <SearchIconLucide className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
@@ -124,8 +122,8 @@ const Header = () => {
               }}
             />
           </div>
-          
-          <ThemeSwitcher /> {/* Added ThemeSwitcher */}
+
+          <ThemeSwitcher />
 
           {currentUser ? (
             <DropdownMenu>
@@ -200,7 +198,6 @@ const Header = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-card border-l-border p-4 flex flex-col">
-                {/* Mobile Search */}
                 <div className="relative mb-4 mt-4 sm:hidden">
                   <SearchIconLucide className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
@@ -219,7 +216,7 @@ const Header = () => {
                    {currentUser && currentUser.role === 'admin' && (
                      <>
                         <DropdownMenuSeparator className="my-1 bg-border"/>
-                        {adminSpecificNavItemsForMobileHeader.map(item => ( 
+                        {adminSpecificNavItemsForMobileHeader.map(item => (
                            <SheetClose key={item.label} asChild>
                              <Button variant="ghost" asChild className="justify-start w-full">
                                <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
@@ -261,5 +258,3 @@ const Header = () => {
 };
 
 export default Header;
-
-    
