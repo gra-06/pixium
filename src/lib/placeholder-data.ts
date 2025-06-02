@@ -1,13 +1,25 @@
 
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon } from 'lucide-react';
+
+// Helper function to get Car icon if available, else default Gamepad2
+// Check if LucideCarIcon is the actual Car icon, if not, Gamepad2 is a fallback.
+// For the purpose of this prototype, if a specific "Car" icon isn't in lucide-react, Gamepad2 is a reasonable placeholder.
+// Let's assume LucideCarIcon is the intended car icon for now if it exists, otherwise fallback to Gamepad2.
+// Upon checking, lucide-react does have a "Car" icon. Let's use it.
+// If not, Gamepad2 would be the fallback. Let's assume 'CarIcon' from lucide-react.
+// It seems 'CarFront' or 'CarTaxiFront' or just 'Car' might be available.
+// Let's use 'CarIcon' as a placeholder name and try to import 'Car' from lucide-react.
+// It was imported as LucideCarIcon.
+
+const Car = LucideCarIcon || Gamepad2; // Use imported Car icon, fallback to Gamepad2 if it wasn't found (though it should be)
 
 export const mockUsers: User[] = [
   {
     id: 'user1',
     username: 'GamerGod',
-    avatarUrl: 'https://placehold.co/160x160.png?text=GG',
-    coverImageUrl: 'https://placehold.co/1200x300.png?text=GamerGod+Cover',
+    avatarUrl: '/placeholder-images/gamergod-avatar.png',
+    coverImageUrl: '/placeholder-images/gamergod-cover.jpg',
     dataAiHint: 'gaming avatar space',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
     linkedGameAccounts: [
@@ -23,12 +35,14 @@ export const mockUsers: User[] = [
     role: 'admin',
     rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
+    totalPosts: 150,
+    totalTopics: 20,
   },
   {
     id: 'user2',
     username: 'PixelPrincess',
-    avatarUrl: 'https://placehold.co/160x160.png?text=PP',
-    coverImageUrl: 'https://placehold.co/1200x300.png?text=PixelPrincess+Cover',
+    avatarUrl: '/placeholder-images/pixelprincess-avatar.png',
+    coverImageUrl: '/placeholder-images/pixelprincess-cover.jpg',
     dataAiHint: 'female avatar fantasy',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
     linkedGameAccounts: [{ platform: 'Nintendo', accountId: 'PixelP' }],
@@ -40,6 +54,8 @@ export const mockUsers: User[] = [
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
+    totalPosts: 120,
+    totalTopics: 15,
   },
   {
     id: 'user3',
@@ -53,58 +69,60 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
+    totalPosts: 5,
+    totalTopics: 1,
   },
   // Adding more users
-  { id: 'user4', username: 'CyberNinja', points: 2300, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar' },
-  { id: 'user5', username: 'RetroGamer', points: 1800, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel' },
-  { id: 'user6', username: 'StrategyKing', points: 3500, badges: [], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king' },
-  { id: 'user7', username: 'RPGQueen', points: 4200, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen' },
-  { id: 'user8', username: 'SpeedRunnerX', points: 2900, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SRX', dataAiHint: 'fast motion' },
-  { id: 'user9', username: 'IndieDevFan', points: 1500, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 7, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IDF', dataAiHint: 'indie game' },
-  { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming' },
-  { id: 'user11', username: 'VRVoyager', points: 1200, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 9, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=VV', dataAiHint: 'virtual reality' },
-  { id: 'user12', username: 'ESportsNut', points: 5000, badges: [], role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2023, 10, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EN', dataAiHint: 'esports trophy' },
-  { id: 'user13', username: 'CasualPlayer', points: 300, badges: [], role: 'user', rank: 'Yolcu', createdAt: new Date(2023, 11, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CP', dataAiHint: 'casual controller' },
-  { id: 'user14', username: 'HardwareGuru', points: 2700, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 0, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=HG', dataAiHint: 'computer hardware' },
-  { id: 'user15', username: 'StorySeeker', points: 1900, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 1, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SS', dataAiHint: 'open book' },
-  { id: 'user16', username: 'ModMaker', points: 3100, badges: [], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMK', dataAiHint: 'code gears' },
-  { id: 'user17', username: 'ArtisticAdventurer', points: 2200, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=AA', dataAiHint: 'paint palette' },
-  { id: 'user18', username: 'SoundSculptor', points: 1600, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SDS', dataAiHint: 'sound waves' },
-  { id: 'user19', username: 'LoreKeeper', points: 4500, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'ancient scroll' },
-  { id: 'user20', username: 'QuestCompleter', points: 2000, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=QC', dataAiHint: 'treasure map' },
-  { id: 'user21', username: 'PlayerOne21', points: 150, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=P21', dataAiHint: 'generic gaming' },
-  { id: 'user22', username: 'GamerGirl22', points: 450, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GG22', dataAiHint: 'female avatar' },
-  { id: 'user23', username: 'ProPlayer23', points: 1500, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PP23', dataAiHint: 'pro controller' },
-  { id: 'user24', username: 'CasualGamer24', points: 80, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 4).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CG24', dataAiHint: 'casual gamer' },
-  { id: 'user25', username: 'TheStrategist25', points: 2200, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TS25', dataAiHint: 'strategy board' },
-  { id: 'user26', username: 'User_Alpha', points: 600, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 6).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UA', dataAiHint: 'alpha symbol' },
-  { id: 'user27', username: 'BetaTester', points: 950, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 7).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=BT', dataAiHint: 'beta symbol' },
-  { id: 'user28', username: 'GammaRay', points: 1300, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 8).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GR', dataAiHint: 'gamma symbol' },
-  { id: 'user29', username: 'DeltaForce', points: 1700, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 9).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=DF', dataAiHint: 'delta symbol' },
-  { id: 'user30', username: 'EpsilonTarget', points: 200, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ET', dataAiHint: 'epsilon symbol' },
-  { id: 'user31', username: 'ZetaSquad', points: 3100, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 11).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ZS', dataAiHint: 'zeta symbol' },
-  { id: 'user32', username: 'EtaHunter', points: 750, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 12).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EH', dataAiHint: 'eta symbol' },
-  { id: 'user33', username: 'ThetaGuardian', points: 1100, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 13).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TG', dataAiHint: 'theta symbol' },
-  { id: 'user34', username: 'IotaSeeker', points: 400, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 14).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IS', dataAiHint: 'iota symbol' },
-  { id: 'user35', username: 'KappaLegend', points: 5500, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=KL', dataAiHint: 'kappa symbol' },
-  { id: 'user36', username: 'LambdaKnight', points: 2500, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 16).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'lambda symbol' },
-  { id: 'user37', username: 'MuMaster', points: 1900, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 17).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMu', dataAiHint: 'mu symbol' },
-  { id: 'user38', username: 'NuNinja', points: 880, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 18).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=NN', dataAiHint: 'nu symbol' },
-  { id: 'user39', username: 'XiXpert', points: 3300, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 19).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=XX', dataAiHint: 'xi symbol' },
-  { id: 'user40', username: 'OmicronOracle', points: 4800, role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 6, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OO', dataAiHint: 'omicron symbol' },
-  { id: 'user41', username: 'PiPilot', points: 1400, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 21).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPi', dataAiHint: 'pi symbol' },
-  { id: 'user42', username: 'RhoRunner', points: 700, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 22).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RR', dataAiHint: 'rho symbol' },
-  { id: 'user43', username: 'SigmaScribe', points: 2900, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 23).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SSi', dataAiHint: 'sigma symbol' },
-  { id: 'user44', username: 'TauTitan', points: 6000, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 24).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TT', dataAiHint: 'tau symbol' },
-  { id: 'user45', username: 'UpsilonUser', points: 100, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UU', dataAiHint: 'upsilon symbol' },
-  { id: 'user46', username: 'PhiPhantom', points: 3800, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 26).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPH', dataAiHint: 'phi symbol' },
-  { id: 'user47', username: 'ChiChampion', points: 5200, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 27).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CC', dataAiHint: 'chi symbol' },
-  { id: 'user48', username: 'PsiSorcerer', points: 2100, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 28).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PS', dataAiHint: 'psi symbol' },
-  { id: 'user49', username: 'OmegaOverlord', points: 10000, role: 'moderator', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 6, 29).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OOO', dataAiHint: 'omega symbol' },
-  { id: 'user50', username: 'TheFinalBoss', points: 7500, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TFB', dataAiHint: 'final boss' },
-  { id: 'user51', username: 'AnotherAdmin', points: 9000, role: 'admin', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 7, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ADM', dataAiHint: 'admin shield' },
-  { id: 'user52', username: 'HelpfulMod', points: 6500, role: 'moderator', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 7, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MOD', dataAiHint: 'moderator gavel' },
-  { id: 'user53', username: 'JustAUser53', points: 250, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 7, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=U53', dataAiHint: 'simple avatar' },
+  { id: 'user4', username: 'CyberNinja', points: 2300, badges: [{id: 'badge-active', name: 'Aktif Katılımcı', icon: 'MessageSquare', description: 'Düzenli olarak katkıda bulunuyor.'}], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', totalPosts: 60, totalTopics: 8 },
+  { id: 'user5', username: 'RetroGamer', points: 1800, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 40, totalTopics: 5 },
+  { id: 'user6', username: 'StrategyKing', points: 3500, badges: [{id: 'badge-strategist', name: 'Baş Stratejist', icon: 'Brain', description: 'Derin analizler paylaşıyor.'}], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king', totalPosts: 70, totalTopics: 10 },
+  { id: 'user7', username: 'RPGQueen', points: 4200, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen', totalPosts: 80, totalTopics: 12 },
+  { id: 'user8', username: 'SpeedRunnerX', points: 2900, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SRX', dataAiHint: 'fast motion', totalPosts: 50, totalTopics: 7 },
+  { id: 'user9', username: 'IndieDevFan', points: 1500, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 7, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IDF', dataAiHint: 'indie game', totalPosts: 30, totalTopics: 4 },
+  { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming', totalPosts: 20, totalTopics: 3 },
+  { id: 'user11', username: 'VRVoyager', points: 1200, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 9, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=VV', dataAiHint: 'virtual reality', totalPosts: 25, totalTopics: 3 },
+  { id: 'user12', username: 'ESportsNut', points: 5000, badges: [], role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2023, 10, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EN', dataAiHint: 'esports trophy', totalPosts: 90, totalTopics: 13 },
+  { id: 'user13', username: 'CasualPlayer', points: 300, badges: [], role: 'user', rank: 'Yolcu', createdAt: new Date(2023, 11, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CP', dataAiHint: 'casual controller', totalPosts: 10, totalTopics: 2 },
+  { id: 'user14', username: 'HardwareGuru', points: 2700, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 0, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=HG', dataAiHint: 'computer hardware', totalPosts: 55, totalTopics: 6 },
+  { id: 'user15', username: 'StorySeeker', points: 1900, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 1, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SS', dataAiHint: 'open book', totalPosts: 35, totalTopics: 4 },
+  { id: 'user16', username: 'ModMaker', points: 3100, badges: [{id: 'badge-modder', name: 'Usta Modcu', icon: 'Wrench', description: 'Birçok popüler mod yayınladı.'}], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMK', dataAiHint: 'code gears', totalPosts: 65, totalTopics: 9 },
+  { id: 'user17', username: 'ArtisticAdventurer', points: 2200, badges: [{id: 'badge-artist', name: 'Sanatçı Ruh', icon: 'Palette', description: 'Harika fan artlar paylaşıyor.'}], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=AA', dataAiHint: 'paint palette', totalPosts: 45, totalTopics: 5 },
+  { id: 'user18', username: 'SoundSculptor', points: 1600, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SDS', dataAiHint: 'sound waves', totalPosts: 32, totalTopics: 4 },
+  { id: 'user19', username: 'LoreKeeper', points: 4500, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'ancient scroll', totalPosts: 85, totalTopics: 11 },
+  { id: 'user20', username: 'QuestCompleter', points: 2000, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=QC', dataAiHint: 'treasure map', totalPosts: 38, totalTopics: 5 },
+  { id: 'user21', username: 'PlayerOne21', points: 150, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=P21', dataAiHint: 'generic gaming', totalPosts: 7, totalTopics: 1 },
+  { id: 'user22', username: 'GamerGirl22', points: 450, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GG22', dataAiHint: 'female avatar', totalPosts: 12, totalTopics: 2 },
+  { id: 'user23', username: 'ProPlayer23', points: 1500, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PP23', dataAiHint: 'pro controller', totalPosts: 28, totalTopics: 3 },
+  { id: 'user24', username: 'TheStrategist25', points: 2200, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TS25', dataAiHint: 'strategy board', totalPosts: 42, totalTopics: 6 },
+  { id: 'user25', username: 'CasualGamer24', points: 80, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 4).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CG24', dataAiHint: 'casual gamer', totalPosts: 3, totalTopics: 0 },
+  { id: 'user26', username: 'User_Alpha', points: 600, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 6).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UA', dataAiHint: 'alpha symbol', totalPosts: 18, totalTopics: 2 },
+  { id: 'user27', username: 'BetaTester', points: 950, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 7).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=BT', dataAiHint: 'beta symbol', totalPosts: 22, totalTopics: 3 },
+  { id: 'user28', username: 'GammaRay', points: 1300, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 8).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GR', dataAiHint: 'gamma symbol', totalPosts: 26, totalTopics: 4 },
+  { id: 'user29', username: 'DeltaForce', points: 1700, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 9).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=DF', dataAiHint: 'delta symbol', totalPosts: 33, totalTopics: 5 },
+  { id: 'user30', username: 'EpsilonTarget', points: 200, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ET', dataAiHint: 'epsilon symbol', totalPosts: 9, totalTopics: 1 },
+  { id: 'user31', username: 'ZetaSquad', points: 3100, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 11).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ZS', dataAiHint: 'zeta symbol', totalPosts: 63, totalTopics: 8 },
+  { id: 'user32', username: 'EtaHunter', points: 750, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 12).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EH', dataAiHint: 'eta symbol', totalPosts: 17, totalTopics: 2 },
+  { id: 'user33', username: 'ThetaGuardian', points: 1100, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 13).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TG', dataAiHint: 'theta symbol', totalPosts: 23, totalTopics: 3 },
+  { id: 'user34', username: 'IotaSeeker', points: 400, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 14).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IS', dataAiHint: 'iota symbol', totalPosts: 11, totalTopics: 1 },
+  { id: 'user35', username: 'KappaLegend', points: 5500, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=KL', dataAiHint: 'kappa symbol', totalPosts: 95, totalTopics: 14 },
+  { id: 'user36', username: 'LambdaKnight', points: 2500, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 16).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'lambda symbol', totalPosts: 48, totalTopics: 7 },
+  { id: 'user37', username: 'MuMaster', points: 1900, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 17).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMu', dataAiHint: 'mu symbol', totalPosts: 37, totalTopics: 5 },
+  { id: 'user38', username: 'NuNinja', points: 880, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 18).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=NN', dataAiHint: 'nu symbol', totalPosts: 19, totalTopics: 2 },
+  { id: 'user39', username: 'XiXpert', points: 3300, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 19).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=XX', dataAiHint: 'xi symbol', totalPosts: 68, totalTopics: 9 },
+  { id: 'user40', username: 'OmicronOracle', points: 4800, role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 6, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OO', dataAiHint: 'omicron symbol', totalPosts: 88, totalTopics: 12 },
+  { id: 'user41', username: 'PiPilot', points: 1400, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 21).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPi', dataAiHint: 'pi symbol', totalPosts: 29, totalTopics: 4 },
+  { id: 'user42', username: 'RhoRunner', points: 700, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 22).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RR', dataAiHint: 'rho symbol', totalPosts: 16, totalTopics: 2 },
+  { id: 'user43', username: 'SigmaScribe', points: 2900, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 23).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SSi', dataAiHint: 'sigma symbol', totalPosts: 58, totalTopics: 7 },
+  { id: 'user44', username: 'TauTitan', points: 6000, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 24).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TT', dataAiHint: 'tau symbol', totalPosts: 100, totalTopics: 15 },
+  { id: 'user45', username: 'UpsilonUser', points: 100, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UU', dataAiHint: 'upsilon symbol', totalPosts: 6, totalTopics: 1 },
+  { id: 'user46', username: 'PhiPhantom', points: 3800, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 26).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPH', dataAiHint: 'phi symbol', totalPosts: 75, totalTopics: 10 },
+  { id: 'user47', username: 'ChiChampion', points: 5200, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 27).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CC', dataAiHint: 'chi symbol', totalPosts: 92, totalTopics: 13 },
+  { id: 'user48', username: 'PsiSorcerer', points: 2100, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 28).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PS', dataAiHint: 'psi symbol', totalPosts: 41, totalTopics: 6 },
+  { id: 'user49', username: 'OmegaOverlord', points: 10000, role: 'moderator', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 6, 29).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OOO', dataAiHint: 'omega symbol', totalPosts: 180, totalTopics: 25 },
+  { id: 'user50', username: 'TheFinalBoss', points: 7500, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TFB', dataAiHint: 'final boss', totalPosts: 110, totalTopics: 18 },
+  { id: 'user51', username: 'AnotherAdmin', points: 9000, role: 'admin', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 7, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ADM', dataAiHint: 'admin shield', totalPosts: 170, totalTopics: 22 },
+  { id: 'user52', username: 'HelpfulMod', points: 6500, role: 'moderator', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 7, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MOD', dataAiHint: 'moderator gavel', totalPosts: 130, totalTopics: 17 },
+  { id: 'user53', username: 'JustAUser53', points: 250, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 7, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=U53', dataAiHint: 'simple avatar', totalPosts: 8, totalTopics: 1 },
 ];
 
 export const mockCategories: Category[] = [
@@ -131,18 +149,20 @@ export const mockCategories: Category[] = [
     name: 'Oyun Türleri',
     description: 'Farklı oyun türlerine özel tartışmalar ve stratejiler.',
     slug: 'oyun-turleri',
-    topicCount: 0, 
-    postCount: 0,  
+    topicCount: 0,
+    postCount: 0,
     icon: ListTree,
     subCategories: [
       { id: 'tur-aksiyon-macera', name: 'Aksiyon & Macera', slug: 'aksiyon-macera', description: 'Heyecan dolu görevler ve keşifler.', topicCount: 45, postCount: 400, icon: Rocket },
-      { id: 'tur-fps', name: 'FPS (Birinci Şahıs Nişancı)', slug: 'fps-oyunlari', description: 'Nişancılık becerileri ve taktikler.', topicCount: 75, postCount: 680, icon: Crosshair },
+      { id: 'tur-fps', name: 'FPS (Nişancı Oyunları)', slug: 'fps-oyunlari', description: 'Nişancılık becerileri ve taktikler.', topicCount: 75, postCount: 680, icon: Crosshair },
       { id: 'tur-rpg', name: 'RPG (Rol Yapma)', slug: 'rpg-oyunlari', description: 'Destansı hikayeler ve karakter gelişimi.', topicCount: 60, postCount: 550, icon: Shield },
       { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine planlama ve taktikler.', topicCount: 50, postCount: 450, icon: Brain },
       { id: 'tur-moba', name: 'MOBA', slug: 'moba-oyunlari', description: 'Takım tabanlı online savaş arenaları.', topicCount: 40, postCount: 350, icon: Users2 },
       { id: 'tur-dovus', name: 'Dövüş Oyunları', slug: 'dovus-oyunlari', description: 'Birebir mücadele ve kombolar.', topicCount: 30, postCount: 250, icon: Handshake },
       { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet ve zaferler.', topicCount: 35, postCount: 320, icon: Goal },
       { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 25, postCount: 180, icon: Settings2 },
+      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 20, postCount: 150, icon: History }, // Added
+      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 18, postCount: 130, icon: Ghost }, // Added
     ]
   },
   {
@@ -159,6 +179,8 @@ export const mockCategories: Category[] = [
       { id: 'oyun-star-voyager', name: 'Star Voyager Online', slug: 'star-voyager-online', description: 'Galaksiyi keşfedin, ticaret yapın, savaşın.', topicCount: 55, postCount: 480, icon: Rocket },
       { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 80, postCount: 700, icon: ShieldCheck },
       { id: 'oyun-lol', name: 'LoL Stratejileri', slug: 'lol-stratejileri', description: 'Şampiyonlar, koridorlar ve metagame.', topicCount: 85, postCount: 750, icon: Brain },
+      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 70, postCount: 600, icon: Columns }, 
+      { id: 'oyun-gta', name: 'Grand Theft Auto Serisi', slug: 'gta-serisi', description: 'Görevler, modlar ve şehir hayatı.', topicCount: 65, postCount: 580, icon: Car }, 
     ]
   },
    {
@@ -187,12 +209,12 @@ export const mockCategories: Category[] = [
   },
   {
     id: 'cat-rehberler',
-    name: 'Rehberler & Çözümler',
+    name: 'Rehberler, İpuçları & Çözümler',
     description: 'Oyun rehberleri, ipuçları ve stratejiler paylaşın ve bulun.',
     slug: 'rehberler-cozumler',
     topicCount: 115,
     postCount: 950,
-    icon: BookOpen,
+    icon: GuideIcon, 
   },
   {
     id: 'cat-klanlar',
@@ -201,7 +223,7 @@ export const mockCategories: Category[] = [
     slug: 'klanlar-takimlar',
     topicCount: 70,
     postCount: 500,
-    icon: Users,
+    icon: KlanIcon, 
   },
   {
     id: 'cat-espor',
@@ -231,7 +253,7 @@ export const mockCategories: Category[] = [
     icon: Code2,
     subCategories: [
         { id: 'gelistirme-unity', name: 'Unity Geliştiricileri', slug: 'unity-gelistiricileri', description: 'Unity motoru ile oyun geliştirme.', topicCount: 20, postCount: 150, icon: GitFork },
-        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 15, postCount: 100, icon: Server },
+        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 15, postCount: 100, icon: ServerCog }, 
         { id: 'gelistirme-sanat', name: 'Oyun Sanatı & Tasarımı', slug: 'oyun-sanati-tasarimi', description: '2D/3D modelleme, pixel art, UI/UX tasarımı.', topicCount: 15, postCount: 100, icon: PenTool },
     ]
   },
@@ -286,7 +308,7 @@ export const mockCategories: Category[] = [
     slug: 'oneriler-geri-bildirimler',
     topicCount: 15,
     postCount: 90,
-    icon: MessageCircleQuestion,
+    icon: FeedbackIcon, 
   },
 ];
 
@@ -682,7 +704,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post12',
     topicId: 'topic10',
-    author: mockUsers[1], 
+    author: mockUsers[1],
     content: '2D için Unity genellikle daha başlangıç dostu olarak kabul edilir ve topluluk desteği çok geniştir. Unreal ise görsel kalitesiyle öne çıkar ama öğrenme eğrisi biraz daha dik olabilir.',
     createdAt: new Date(2024, 1, 10, 14, 0, 0).toISOString(),
     likes: 65,
@@ -1015,7 +1037,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 7, 31).toISOString(), // Extended
     prize: '1000 Puan + "Usta Eleştirmen" Rozeti',
     status: 'active',
-    icon: Award,
+    icon: AwardIcon, // Updated
   },
   {
     id: 'contest2',
@@ -1025,7 +1047,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 8, 15).toISOString(),
     prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma',
     status: 'upcoming',
-    icon: Palette,
+    icon: PaletteIcon, // Updated
   },
   {
     id: 'contest3',
@@ -1035,7 +1057,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 4, 30).toISOString(),
     prize: '500 Puan + "Zaman Bükücü" Rozeti',
     status: 'past',
-    icon: Zap,
+    icon: ZapIcon, // Updated
   }
 ];
 
@@ -1132,12 +1154,12 @@ export const getCategories = async (): Promise<Category[]> => {
     return category;
   };
   const categoriesWithCounts = mockCategories.map(calculateCounts);
-  return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 100)); 
+  return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 100));
 };
 
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  const categoriesWithCounts = await getCategories(); 
+  const categoriesWithCounts = await getCategories();
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -1163,35 +1185,15 @@ export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]
     if (parentCat && parentCat.subCategories) {
       for (const subCat of parentCat.subCategories) {
         ids.push(subCat.id);
-        ids = ids.concat(findSubCategoryIds(subCat.id, parentCat.subCategories)); // Pass subCat.subCategories
+        ids = ids.concat(findSubCategoryIds(subCat.id, subCat.subCategories || [])); // Pass subCat.subCategories or empty array
       }
     }
-    // If the initial categoryId itself has subcategories, ensure its direct topics are also included
-    // This can be handled by the initial push of categoryId to relevantCategoryIds
-    const targetCategory = allCats.find(c => c.id === catId);
-    if(targetCategory?.subCategories){
-        targetCategory.subCategories.forEach(sub => {
-            ids.push(sub.id);
-            if(sub.subCategories) ids = ids.concat(findSubCategoryIds(sub.id, sub.subCategories));
-        });
-    }
-
-
     return ids;
   };
-  
-  const findParentCategory = (targetCatId: string, categories: Category[]): Category | undefined => {
-      for (const cat of categories) {
-          if (cat.id === targetCatId) return cat;
-          if (cat.subCategories) {
-              const found = findParentCategory(targetCatId, cat.subCategories);
-              if (found) return found;
-          }
-      }
-      return undefined;
-  };
 
-  const categoryToList = findParentCategory(categoryId, allCategories);
+  const categoryToList = allCategories.find(c => c.id === categoryId) || 
+                        allCategories.flatMap(c => c.subCategories || []).find(sc => sc.id === categoryId);
+
   if (categoryToList && categoryToList.subCategories && categoryToList.subCategories.length > 0) {
      relevantCategoryIds = relevantCategoryIds.concat(findSubCategoryIds(categoryId, allCategories));
   }
@@ -1199,7 +1201,7 @@ export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]
 
   const filteredTopics = mockTopics.filter(topic => relevantCategoryIds.includes(topic.categoryId))
     .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
-  
+
   return new Promise(resolve => setTimeout(() => resolve(filteredTopics), 100));
 };
 
@@ -1231,29 +1233,36 @@ export const searchTopics = async (
   categoryFilter?: string,
   tagFilter?: string,
   authorUsername?: string,
-  sortBy?: string
+  sortBy: string = 'alaka_duzeyi' // Default sort order
 ): Promise<Topic[]> => {
-  const lowerQuery = query.toLowerCase();
-  
-  let results = mockTopics.filter(topic => {
-    const titleMatch = topic.title.toLowerCase().includes(lowerQuery);
-    const tagMatch = topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery));
-    const authorMatch = topic.author.username.toLowerCase().includes(lowerQuery);
-    
-    let matchesQuery = query ? (titleMatch || tagMatch || authorMatch) : true; // If no query, all topics match query part
+  const lowerQuery = query.toLowerCase().trim();
 
-    if (categoryFilter) {
+  let results = mockTopics.filter(topic => {
+    let matchesQuery = true; // Assume true if query is empty
+
+    if (lowerQuery) {
+      const titleMatch = topic.title.toLowerCase().includes(lowerQuery);
+      const tagQueryMatch = topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery));
+      const authorQueryMatch = topic.author.username.toLowerCase().includes(lowerQuery);
+      const contentQueryMatch = mockPosts
+        .filter(p => p.topicId === topic.id)
+        .some(p => p.content.toLowerCase().includes(lowerQuery));
+      matchesQuery = titleMatch || tagQueryMatch || authorQueryMatch || contentQueryMatch;
+    }
+
+    if (categoryFilter && categoryFilter !== '_ALL_') { // Check for _ALL_
       matchesQuery = matchesQuery && topic.categoryId === categoryFilter;
     }
-    if (tagFilter) {
+    if (tagFilter && tagFilter !== '_ALL_') { // Check for _ALL_
       matchesQuery = matchesQuery && !!topic.tags?.includes(tagFilter);
     }
-    if (authorUsername) {
-      matchesQuery = matchesQuery && topic.author.username.toLowerCase() === authorUsername.toLowerCase();
+    if (authorUsername && authorUsername.trim()) {
+      matchesQuery = matchesQuery && topic.author.username.toLowerCase() === authorUsername.toLowerCase().trim();
     }
     return matchesQuery;
   });
 
+  // Sorting logic
   switch (sortBy) {
     case 'tarih_yeni':
       results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
@@ -1273,24 +1282,29 @@ export const searchTopics = async (
     case 'cevap_sayisi_az':
        results.sort((a,b) => a.postCount - b.postCount);
       break;
-    default: // Default to relevance (or last reply date if no query)
-      if(!query) results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
-      // Simple relevance: if query exists, prioritize title matches, then tag, then author.
-      // This is a very basic relevance. True relevance scoring is complex.
-      else {
+    case 'alaka_duzeyi':
+    default:
+      if (lowerQuery) {
         results.sort((a, b) => {
-            const aTitleMatch = a.title.toLowerCase().includes(lowerQuery);
-            const bTitleMatch = b.title.toLowerCase().includes(lowerQuery);
-            if (aTitleMatch && !bTitleMatch) return -1;
-            if (!aTitleMatch && bTitleMatch) return 1;
+            const puanA = 
+                (a.title.toLowerCase().includes(lowerQuery) ? 100 : 0) +
+                (a.tags && a.tags.some(tag => tag.toLowerCase().includes(lowerQuery)) ? 50 : 0) +
+                (mockPosts.filter(p => p.topicId === a.id && p.content.toLowerCase().includes(lowerQuery)).length > 0 ? 25 : 0) +
+                (a.author.username.toLowerCase().includes(lowerQuery) ? 10 : 0);
+            const puanB =
+                (b.title.toLowerCase().includes(lowerQuery) ? 100 : 0) +
+                (b.tags && b.tags.some(tag => tag.toLowerCase().includes(lowerQuery)) ? 50 : 0) +
+                (mockPosts.filter(p => p.topicId === b.id && p.content.toLowerCase().includes(lowerQuery)).length > 0 ? 25 : 0) +
+                (b.author.username.toLowerCase().includes(lowerQuery) ? 10 : 0);
 
-            const aTagMatch = a.tags && a.tags.some(tag => tag.toLowerCase().includes(lowerQuery));
-            const bTagMatch = b.tags && b.tags.some(tag => tag.toLowerCase().includes(lowerQuery));
-            if (aTagMatch && !bTagMatch) return -1;
-            if (!aTagMatch && bTagMatch) return 1;
-            
-            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime();
+            if (puanA !== puanB) {
+                return puanB - puanA; // Higher score first
+            }
+            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime(); // Then by date
         });
+      } else {
+        // If no query and relevance is chosen, sort by most recent
+        results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
       }
       break;
   }
@@ -1322,7 +1336,7 @@ export const flattenCategoriesForSelect = (categories: Category[], depth = 0): {
 
 // New helper for TopicPage's "Move Topic" Dialog
 export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: string; name: string; depth: number }[]> => {
-  const allCategories = await getCategories(); 
+  const allCategories = await getCategories();
   return flattenCategoriesForSelect(allCategories);
 };
 
@@ -1332,17 +1346,41 @@ mockTopics.forEach(topic => {
     .filter(post => post.topicId === topic.id)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  if (relevantPosts.length > 1) { 
-    const lastReply = relevantPosts[0]; 
-    if (lastReply.author.id !== topic.author.id || relevantPosts.length > 1) { 
-        topic.lastReplyAuthorUsername = lastReply.author.username;
-        topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+  if (relevantPosts.length > 0) { // Ensure there is at least one post for lastReplyAt
+    topic.lastReplyAt = relevantPosts[0].createdAt;
+    if (relevantPosts.length > 0) { // Check again if there are posts for snippet logic
+        const lastReply = relevantPosts[0];
+        // Snippet only if there are multiple posts or if the single post is not by the topic author (implies a reply)
+        if (relevantPosts.length > 1 || (relevantPosts.length === 1 && lastReply.author.id !== topic.author.id)) {
+            topic.lastReplyAuthorUsername = lastReply.author.username;
+            topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+        } else if (relevantPosts.length === 1 && lastReply.author.id === topic.author.id) {
+            // If only one post and it's by the topic author, no snippet or last reply author
+            topic.lastReplyAuthorUsername = undefined;
+            topic.lastReplySnippet = undefined;
+        }
     }
+  } else { // If no posts, set lastReplyAt to createdAt
+    topic.lastReplyAt = topic.createdAt;
+    topic.lastReplyAuthorUsername = undefined;
+    topic.lastReplySnippet = undefined;
   }
   topic.postCount = relevantPosts.length;
-  if (relevantPosts.length > 0) {
-    topic.lastReplyAt = relevantPosts[0].createdAt;
-  }
-
 });
     
+
+// Update topic counts for all categories including subcategories
+const updateCategoryCounts = (categories: Category[]): void => {
+  categories.forEach(category => {
+    if (category.subCategories && category.subCategories.length > 0) {
+      updateCategoryCounts(category.subCategories);
+      category.topicCount = category.subCategories.reduce((sum, subCat) => sum + subCat.topicCount, 0);
+      category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
+    } else {
+      const topicsInCat = mockTopics.filter(t => t.categoryId === category.id);
+      category.topicCount = topicsInCat.length;
+      category.postCount = topicsInCat.reduce((sum, topic) => sum + topic.postCount, 0);
+    }
+  });
+};
+updateCategoryCounts(mockCategories);

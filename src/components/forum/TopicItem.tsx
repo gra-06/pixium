@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Topic } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquare, Eye, ThumbsUp, Tag, Pin, Lock, Star } from 'lucide-react'; // Added Star
+import { MessageSquare, Eye, ThumbsUp, Tag as TagIcon, Pin, Lock, Star } from 'lucide-react'; // Renamed Tag to TagIcon
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
@@ -52,9 +52,19 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                   {topic.tags && topic.tags.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1">
                       {topic.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-xs px-1.5 py-0.5 bg-muted hover:bg-muted/80">
-                          <Tag className="h-3 w-3 mr-1"/> {tag}
-                        </Badge>
+                        <Link href={`/search?tag=${encodeURIComponent(tag)}`} key={tag} legacyBehavior>
+                          <a className="inline-block">
+                            <Badge 
+                              variant="secondary" 
+                              className="text-xs px-1.5 py-0.5 bg-muted hover:bg-accent/20 hover:text-accent transition-colors cursor-pointer"
+                              role="button"
+                              tabIndex={0}
+                              aria-label={`"${tag}" etiketiyle arama yap`}
+                            >
+                              <TagIcon className="h-3 w-3 mr-1"/> {tag}
+                            </Badge>
+                          </a>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -78,12 +88,12 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                   <span>{topic.viewCount} Görüntülenme</span>
                 </div>
                 <div className="text-xs whitespace-nowrap">
-                  <span className="font-medium">Son cevap:</span> {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
+                  <span className="font-medium">Son cevap:</span> {topic.lastReplyAt ? formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr }) : '-'}
                 </div>
               </div>
             </CardContent>
           </TooltipTrigger>
-          {topic.lastReplySnippet && topic.lastReplyAuthorUsername && topic.postCount > 1 && (
+          {topic.lastReplySnippet && topic.lastReplyAuthorUsername && topic.postCount > 0 && ( // Changed topic.postCount > 1 to > 0 for snippet
             <TooltipContent side="bottom" align="start" className="bg-popover text-popover-foreground w-80 md:w-96 p-3">
               <p className="text-xs text-muted-foreground mb-1">Son Cevap:</p>
               <p className="text-sm font-semibold text-primary mb-1">{topic.lastReplyAuthorUsername}:</p>
