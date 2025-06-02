@@ -172,27 +172,35 @@ const Header = () => {
           <ThemeSwitcher />
 
           {currentUser && (
-             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="relative">
-                        <Bell className="h-5 w-5" />
-                        {unreadCount > 0 && (
-                        <Badge className="absolute -top-1 -right-1 h-4 w-4 min-w-4 p-0 flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[10px]">
-                            {unreadCount > 9 ? '9+' : unreadCount}
-                        </Badge>
-                        )}
-                        <span className="sr-only">Bildirimler</span>
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-80 sm:w-96 p-0 bg-popover border-border shadow-lg">
-                    <NotificationsPanel 
-                        notifications={notifications} 
-                        onMarkAsRead={handleMarkAsRead}
-                        onMarkAllAsRead={handleMarkAllAsRead}
-                        onDismissNotification={handleDismissNotification}
-                    />
-                </DropdownMenuContent>
-            </DropdownMenu>
+            <>
+              <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="relative">
+                          <Bell className="h-5 w-5" />
+                          {unreadCount > 0 && (
+                          <Badge className="absolute -top-1 -right-1 h-4 w-4 min-w-4 p-0 flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[10px]">
+                              {unreadCount > 9 ? '9+' : unreadCount}
+                          </Badge>
+                          )}
+                          <span className="sr-only">Bildirimler</span>
+                      </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-80 sm:w-96 p-0 bg-popover border-border shadow-lg">
+                      <NotificationsPanel 
+                          notifications={notifications} 
+                          onMarkAsRead={handleMarkAsRead}
+                          onMarkAllAsRead={handleMarkAllAsRead}
+                          onDismissNotification={handleDismissNotification}
+                      />
+                  </DropdownMenuContent>
+              </DropdownMenu>
+              
+              <Button variant="ghost" size="icon" asChild>
+                <Link href="/messages" aria-label="Mesajlar">
+                  <MessagesIcon className="h-5 w-5" />
+                </Link>
+              </Button>
+            </>
           )}
 
 
