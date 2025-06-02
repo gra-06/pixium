@@ -23,7 +23,8 @@ export const mockUsers: User[] = [
     role: 'admin',
     rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
-    isVip: true, 
+    isVip: true,
+    email: 'admin@pixiumgame.com',
   },
   {
     id: 'user2',
@@ -38,7 +39,8 @@ export const mockUsers: User[] = [
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
-    isVip: true, 
+    isVip: true,
+    email: 'mod@pixiumgame.com',
   },
   {
     id: 'user3',
@@ -53,21 +55,22 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
-    isVip: true, 
+    isVip: true,
+    email: 'user@pixiumgame.com',
   },
-  { 
-    id: 'user4', 
-    username: 'CyberNinja', 
+  {
+    id: 'user4',
+    username: 'CyberNinja',
     avatarUrl: 'https://placehold.co/160x160.png?text=CN',
     coverImageUrl: 'https://placehold.co/288x80.png',
     dataAiHint: 'cyberpunk avatar',
     coverDataAiHint: 'neon city night',
-    points: 2300, 
-    badges: [], 
-    role: 'user', 
-    rank: 'Deneyimli Maceracı', 
-    createdAt: new Date(2023, 3, 10).toISOString(), 
-    isVip: true, 
+    points: 2300,
+    badges: [],
+    role: 'user',
+    rank: 'Deneyimli Maceracı',
+    createdAt: new Date(2023, 3, 10).toISOString(),
+    isVip: true,
   },
   {
     id: 'userReviewer',
@@ -82,7 +85,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Kıdemli Analist',
     createdAt: new Date(2023, 4, 5).toISOString(),
-    isVip: true, 
+    isVip: true,
   },
   {
     id: 'userDebugger',
@@ -97,7 +100,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Sistem Analisti',
     createdAt: new Date(2022, 10, 10).toISOString(),
-    isVip: true, 
+    isVip: true,
   },
 ];
 
@@ -161,7 +164,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, 
+    postCount: 2,
     viewCount: 5,
     tags: ['debug', 'test', 'basit'],
     isFeatured: true,
@@ -173,7 +176,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 3, 
+    postCount: 3,
     viewCount: 150,
     tags: ['topluluk', 'tanışma', 'hoşgeldiniz'],
     isPinned: true,
@@ -185,7 +188,7 @@ export let mockTopics: Topic[] = [
     author: pixelPrincessUser,
     createdAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, 
+    postCount: 2,
     viewCount: 75,
     tags: ['oyunlar', 'haftalık', 'sohbet'],
   },
@@ -196,7 +199,7 @@ export let mockTopics: Topic[] = [
     author: cyberNinjaUser,
     createdAt: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString(),
-    postCount: 3, 
+    postCount: 3,
     viewCount: 220,
     tags: ['valorant', 'yeni ajan', 'eclipse', 'tartışma'],
   },
@@ -207,7 +210,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, 
+    postCount: 2,
     viewCount: 310,
     tags: ['pc toplama', 'rehber', 'donanım', 'başlangıç'],
     isFeatured: true,
@@ -385,7 +388,7 @@ const createConversationId = (userId1: string, userId2: string): string => {
   return [userId1, userId2].sort().join('_');
 };
 
-export const mockDirectMessages: DirectMessage[] = [
+export let mockDirectMessages: DirectMessage[] = [
   {
     id: 'dm1',
     conversationId: createConversationId(gamerGodUser.id, pixelPrincessUser.id),
@@ -393,7 +396,7 @@ export const mockDirectMessages: DirectMessage[] = [
     receiverId: pixelPrincessUser.id,
     content: "Selam PixelPrincess, yeni indie oyun rehberin harikaydı! Özellikle o gizli geçit kısmını çok beğendim.",
     timestamp: new Date(now.getTime() - 26 * 60 * 60 * 1000).toISOString(), // 26 hours ago
-    isRead: true,
+    isRead: false,
   },
   {
     id: 'dm2',
@@ -402,7 +405,7 @@ export const mockDirectMessages: DirectMessage[] = [
     receiverId: gamerGodUser.id,
     content: "Teşekkürler GamerGod! Beğenmene sevindim. Sen de o speedrun taktiğini denedin mi?",
     timestamp: new Date(now.getTime() - 25 * 60 * 60 * 1000).toISOString(), // 25 hours ago
-    isRead: true,
+    isRead: false,
   },
   {
     id: 'dm3',
@@ -411,7 +414,7 @@ export const mockDirectMessages: DirectMessage[] = [
     receiverId: pixelPrincessUser.id,
     content: "Henüz değil, ama bu akşam deneyeceğim. Sonuçları yazarım!",
     timestamp: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), // 24 hours ago
-    isRead: false, // Unread for PixelPrincess if GamerGod sent it
+    isRead: false,
   },
   {
     id: 'dm4',
@@ -429,7 +432,16 @@ export const mockDirectMessages: DirectMessage[] = [
     receiverId: cyberNinjaUser.id,
     content: "Oo süper olur CyberNinja! Çok sevinirim.",
     timestamp: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    isRead: false, // Unread for CyberNinja
+    isRead: false,
+  },
+  {
+    id: 'dm6',
+    conversationId: createConversationId(gamerGodUser.id, noobMasterUser.id),
+    senderId: gamerGodUser.id,
+    receiverId: noobMasterUser.id,
+    content: `NoobMaster, PC toplama rehberimdeki sorunla ilgili olarak: Stok soğutucu başlangıç için yeterli olabilir, ama işlemcin Ryzen 5 5600X veya üzeri gibi daha güçlü bir modelse veya overclock yapmayı düşünüyorsan, kule tipi iyi bir hava soğutucu (örneğin Cooler Master Hyper 212, Noctua NH-U12S) veya 240mm bir sıvı soğutucu daha iyi performans ve daha düşük sıcaklıklar sağlar. Uzun vadede yatırım yapmaya değer.`,
+    timestamp: new Date(now.getTime() - 30 * 60 * 1000).toISOString(), // 30 mins ago
+    isRead: false,
   },
 ];
 
@@ -442,25 +454,28 @@ mockDirectMessages.forEach(dm => {
   const p2 = mockUsers.find(u => u.id === dm.receiverId);
   if (!p1 || !p2) return;
 
-  const participants = [
+  // Ensure participants are always in the same order for ID generation
+  const participantsForId = [dm.senderId, dm.receiverId].sort();
+  const conversationId = createConversationId(participantsForId[0], participantsForId[1]);
+
+
+  const participantsData = [
     { id: p1.id, username: p1.username, avatarUrl: p1.avatarUrl, dataAiHint: p1.dataAiHint },
     { id: p2.id, username: p2.username, avatarUrl: p2.avatarUrl, dataAiHint: p2.dataAiHint },
-  ].sort((a,b) => a.id.localeCompare(b.id)); // Ensure participant order for consistent ID
-
-  const conversationId = createConversationId(dm.senderId, dm.receiverId);
+  ].sort((a,b) => a.id.localeCompare(b.id)); // Ensure participant data order is consistent too
 
 
   if (!conversationMap.has(conversationId)) {
     conversationMap.set(conversationId, {
       id: conversationId,
-      participantIds: participants.map(p => p.id),
-      participants: participants,
+      participantIds: participantsData.map(p => p.id),
+      participants: participantsData,
       lastMessage: {
         content: dm.content,
         timestamp: dm.timestamp,
         senderId: dm.senderId,
       },
-      // Unread count would be calculated per user viewing the conversation
+      // Unread count will be calculated per user viewing the conversation
     });
   } else {
     const conv = conversationMap.get(conversationId)!;
@@ -638,6 +653,20 @@ export const getConversationsForUser = async (userId: string): Promise<Conversat
   }, 10));
 };
 
+export const getConversationById = async (conversationId: string, currentUserId: string): Promise<Conversation | undefined> => {
+  return new Promise(resolve => setTimeout(() => {
+    const conversation = mockConversations.find(conv => conv.id === conversationId);
+    if (conversation) {
+      const unreadMessages = mockDirectMessages.filter(
+        dm => dm.conversationId === conversation.id && dm.receiverId === currentUserId && !dm.isRead
+      );
+      resolve({ ...conversation, unreadCount: unreadMessages.length });
+    } else {
+      resolve(undefined);
+    }
+  }, 10));
+};
+
 export const getMessagesForConversation = async (conversationId: string): Promise<DirectMessage[]> => {
   return new Promise(resolve => setTimeout(() => {
     const messages = mockDirectMessages
@@ -649,12 +678,14 @@ export const getMessagesForConversation = async (conversationId: string): Promis
 
 export const markConversationAsRead = async (conversationId: string, currentUserId: string): Promise<void> => {
     return new Promise(resolve => setTimeout(() => {
-        mockDirectMessages.forEach(dm => {
+        mockDirectMessages = mockDirectMessages.map(dm => {
             if (dm.conversationId === conversationId && dm.receiverId === currentUserId && !dm.isRead) {
-                dm.isRead = true;
+                return { ...dm, isRead: true };
             }
+            return dm;
         });
         // In a real app, you might also update the conversation's unreadCount on the server/client state
+        // For mock, this happens when getConversationsForUser is called again.
         resolve();
     }, 5));
 };
@@ -679,7 +710,7 @@ const updateTopicCounts = () => {
       } else {
           topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
       }
-      topic.likeCount = firstPost?.likes || 0; 
+      topic.likeCount = firstPost?.likes || 0;
 
       const lastReply = relevantPosts[relevantPosts.length - 1];
       topic.lastReplyAt = lastReply.createdAt;
@@ -692,9 +723,9 @@ const updateTopicCounts = () => {
           topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
       }
 
-    } else { 
-      topic.lastReplyAt = topic.createdAt; 
-      topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
+    } else {
+      topic.lastReplyAt = topic.createdAt;
+      topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
       topic.likeCount = 0;
       topic.lastReplyAuthorUsername = undefined;
       topic.lastReplyAuthorAvatarUrl = undefined;
@@ -704,4 +735,6 @@ const updateTopicCounts = () => {
   });
 };
 
-updateTopicCounts(); 
+updateTopicCounts();
+
+    

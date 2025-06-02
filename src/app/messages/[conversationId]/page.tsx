@@ -1,110 +1,270 @@
 
+'use client';
+
+import { useEffect, useState, useRef } from 'react';
 import type { Metadata } from 'next';
-import { getMessagesForConversation, getUserById } from '@/lib/placeholder-data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MessageCircle, ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
+import { useParams, useRouter } from 'next/navigation';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { getMessagesForConversation, getConversationById, markConversationAsRead, getUserById, mockUsers } from '@/lib/placeholder-data';
+import type { DirectMessage, Conversation, User as UserType } from '@/types';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { ArrowLeft, Send, Loader2, Info, AlertCircle, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
+import { format } from 'date-fns';
+import { tr } from 'date-fns/locale';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
-interface ConversationPageProps {
-  params: { conversationId: string };
-}
+// generateMetadata cannot be used in client components for dynamic titles.
+// We will set document.title using useEffect.
 
-export async function generateMetadata({ params }: ConversationPageProps): Promise<Metadata> {
-  const conversationId = params.conversationId;
-  // In a real app, fetch conversation details to get participant names for the title
-  // For mock, use a generic title.
-  // Example: const conversation = await getConversationById(conversationId);
-  // const otherParticipant = conversation.participants.find(p => p.id !== currentUserId);
-  // title: `Mesajlaşma: ${otherParticipant?.username || 'Kullanıcı'} - PixiumGame`
-  
-  // For mock, we might try to parse user IDs from conversationId if it's structured that way
-  const ids = conversationId.split('_');
-  let otherUserName = "Kullanıcı";
-  if (ids.length === 2) {
-    // This is a very naive approach and depends on knowing which ID is the "other" user
-    // A proper solution would fetch conversation details.
-    // For now, let's assume the first ID is one user, and the second is another.
-    // We can't know who the "current" user is here without more context.
-    const user1 = await getUserById(ids[0]);
-    const user2 = await getUserById(ids[1]);
-    // This title will be generic until we can determine the "other" participant relative to current user
-    if (user1 && user2) {
-        otherUserName = `${user1.username} & ${user2.username}`;
-    } else if (user1) {
-        otherUserName = user1.username;
-    } else if (user2) {
-        otherUserName = user2.username;
+export default function ConversationPage() {
+  const router = useRouter();
+  const params = useParams();
+  const conversationId = params.conversationId as string;
+  const currentUser = useCurrentUser();
+  const { toast } = useToast();
+
+  const [conversation, setConversation] = useState<Conversation | null | undefined>(undefined); // undefined for loading, null for not found
+  const [messages, setMessages] = useState<DirectMessage[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [otherParticipant, setOtherParticipant] = useState<Pick<UserType, 'id' | 'username' | 'avatarUrl' | 'dataAiHint'> | null>(null);
+  const [replyContent, setReplyContent] = useState('');
+  const [isSending, setIsSending] = useState(false);
+
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scrollToBottom = () => {
+      if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+          viewport.scrollTop = viewport.scrollHeight;
+        }
+      }
+    };
+    scrollToBottom();
+  }, [messages]);
+
+  useEffect(() => {
+    if (currentUser === undefined) return; // Wait for currentUser to be determined
+
+    if (!currentUser) {
+      router.push(`/login?redirect=/messages/${conversationId}`);
+      return;
     }
-  }
 
+    const fetchConversationData = async () => {
+      setIsLoading(true);
+      try {
+        const convData = await getConversationById(conversationId, currentUser.id);
+        setConversation(convData || null);
 
-  return {
-    title: `Mesajlaşma: ${otherUserName} - PixiumGame`,
-    description: `PixiumGame üzerinde özel mesajlaşma.`,
+        if (convData) {
+          const participant = convData.participants.find(p => p.id !== currentUser.id);
+          setOtherParticipant(participant || null);
+          if (participant) {
+            document.title = `Mesajlaşma: ${participant.username} - PixiumGame`;
+          } else {
+             document.title = 'Konuşma Bulunamadı - PixiumGame';
+          }
+
+          const msgs = await getMessagesForConversation(conversationId);
+          setMessages(msgs);
+          await markConversationAsRead(conversationId, currentUser.id);
+        } else {
+          document.title = 'Konuşma Bulunamadı - PixiumGame';
+        }
+      } catch (error) {
+        console.error("Mesajlar yüklenirken hata:", error);
+        toast({ title: "Hata", description: "Mesajlar yüklenirken bir sorun oluştu.", variant: "destructive"});
+        setConversation(null);
+      }
+      setIsLoading(false);
+    };
+
+    if (conversationId) {
+      fetchConversationData();
+    }
+  }, [conversationId, currentUser, router, toast]);
+
+  const handleReplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!replyContent.trim() || !currentUser || !conversation) return;
+
+    setIsSending(true);
+    // Mock sending message
+    await new Promise(resolve => setTimeout(resolve, 700));
+    const newMessage: DirectMessage = {
+      id: `dm_new_${Date.now()}`,
+      conversationId: conversation.id,
+      senderId: currentUser.id,
+      receiverId: otherParticipant?.id || '', // This needs to be accurate
+      content: replyContent.trim(),
+      timestamp: new Date().toISOString(),
+      isRead: false,
+    };
+    setMessages(prev => [...prev, newMessage]);
+    setReplyContent('');
+    // In a real app, you'd update placeholder-data.ts (or your backend)
+    // and likely update the lastMessage of the conversation.
+    toast({title: "Mesaj Gönderildi (Mock)"});
+    setIsSending(false);
   };
-}
 
-export default async function ConversationPage({ params }: ConversationPageProps) {
-  const conversationId = params.conversationId;
-  // const messages = await getMessagesForConversation(conversationId); // Data fetching for server component
-
-  // To display actual messages, a client component `MessageView.tsx` would be used here,
-  // fetching messages client-side or receiving them as props if this page itself were client-side.
-
-  // For now, this page will be a placeholder.
-  const ids = conversationId.split('_');
-  let otherParticipantName = "Diğer Kullanıcı";
-  if (ids.length === 2) {
-    // This is a rough way to get a name, ideally fetch conversation details
-    const user1 = await getUserById(ids[0]);
-    const user2 = await getUserById(ids[1]);
-     // This logic is flawed as we don't know the current user.
-     // For a placeholder, we can just list both or a generic term.
-    if (user1 && user2) {
-        otherParticipantName = `${user1.username} & ${user2.username}`;
-    } else if (user1) {
-        otherParticipantName = user1.username;
-    } else if (user2) {
-        otherParticipantName = user2.username;
-    }
+  if (currentUser === undefined || isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-12 flex flex-col items-center justify-center min-h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+        <p className="text-muted-foreground">Konuşma yükleniyor...</p>
+      </div>
+    );
   }
 
+  if (!currentUser) {
+     return (
+      <div className="container mx-auto px-4 py-12">
+        <Card className="max-w-md mx-auto shadow-xl">
+            <CardHeader className="items-center text-center">
+                <AlertCircle className="h-12 w-12 text-destructive mb-2" />
+                <CardTitle className="text-2xl font-headline">Erişim Reddedildi</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+                <p className="text-muted-foreground mb-4">Bu konuşmayı görüntülemek için lütfen giriş yapın.</p>
+                <Button onClick={() => router.push(`/login?redirect=/messages/${conversationId}`)}>Giriş Yap</Button>
+            </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (conversation === null) {
+    return (
+      <div className="container mx-auto px-4 py-12 text-center">
+         <Card className="max-w-md mx-auto shadow-xl">
+            <CardHeader className="items-center">
+                <Info className="h-12 w-12 text-primary mb-2" />
+                <CardTitle className="text-2xl font-headline">Konuşma Bulunamadı</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground mb-4">Aradığınız konuşma bulunamadı veya bu konuşmaya erişim yetkiniz yok.</p>
+                <Button onClick={() => router.push('/messages')} variant="outline">
+                  <ArrowLeft className="h-4 w-4 mr-2"/> Gelen Kutusuna Dön
+                </Button>
+            </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <Card className="shadow-xl">
-        <CardHeader className="border-b">
+    <div className="container mx-auto px-2 sm:px-4 py-8">
+      <Card className="shadow-xl max-w-3xl mx-auto flex flex-col h-[calc(100vh-10rem)] sm:h-[calc(100vh-12rem)]">
+        <CardHeader className="border-b p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-                <Button variant="ghost" size="icon" asChild>
-                    <Link href="/messages">
-                        <ArrowLeft className="h-5 w-5" />
-                        <span className="sr-only">Gelen Kutusuna Dön</span>
-                    </Link>
-                </Button>
-                <CardTitle className="font-headline text-2xl text-primary flex items-center">
-                    <MessageCircle className="h-6 w-6 mr-2" />
-                    Sohbet: {otherParticipantName}
-                </CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => router.push('/messages')} className="text-muted-foreground hover:text-foreground">
+                <ArrowLeft className="h-5 w-5" />
+                <span className="sr-only">Gelen Kutusuna Dön</span>
+              </Button>
+              {otherParticipant && (
+                 <Link href={`/profile/${otherParticipant.id}`} className="flex items-center gap-2 group">
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src={otherParticipant.avatarUrl || `https://placehold.co/36x36.png`} alt={otherParticipant.username} data-ai-hint={otherParticipant.dataAiHint || "user avatar"}/>
+                      <AvatarFallback>{otherParticipant.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    <CardTitle className="font-headline text-xl text-primary group-hover:underline">{otherParticipant.username}</CardTitle>
+                 </Link>
+              )}
             </div>
-            {/* Placeholder for more actions like user profile link, block user etc. */}
+            {/* Add more actions like block user, etc. here */}
           </div>
         </CardHeader>
-        <CardContent className="p-6 md:p-8 text-center min-h-[300px] flex flex-col items-center justify-center">
-          <MessageCircle className="h-16 w-16 text-muted-foreground opacity-50 mb-4" />
-          <p className="text-muted-foreground">
-            Mesaj görüntüleme özelliği geliştirme aşamasındadır.
-          </p>
-          <p className="text-sm text-muted-foreground mt-2">
-            Yakında burada bu konuşmadaki mesajları görebileceksiniz.
-          </p>
-          {/* 
-            Placeholder for where MessageView component would go.
-            It would list messages and include a MessageInput form.
-          */}
-        </CardContent>
+
+        <ScrollArea className="flex-1" ref={scrollAreaRef}>
+          <CardContent className="p-3 sm:p-4 space-y-4">
+            {messages.length === 0 ? (
+              <div className="text-center py-10 text-muted-foreground">
+                <MessageCircle className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                <p>Henüz mesaj yok.</p>
+                <p className="text-xs">İlk mesajı göndererek konuşmayı başlatın!</p>
+              </div>
+            ) : (
+              messages.map((msg) => {
+                const isSenderCurrentUser = msg.senderId === currentUser.id;
+                const senderInfo = isSenderCurrentUser ? currentUser : otherParticipant;
+
+                return (
+                  <div
+                    key={msg.id}
+                    className={cn(
+                      "flex items-end gap-2",
+                      isSenderCurrentUser ? "justify-end" : "justify-start"
+                    )}
+                  >
+                    {!isSenderCurrentUser && senderInfo && (
+                      <Avatar className="h-8 w-8 self-end flex-shrink-0">
+                        <AvatarImage src={senderInfo.avatarUrl || `https://placehold.co/32x32.png`} alt={senderInfo.username} data-ai-hint={senderInfo.dataAiHint || "user avatar"}/>
+                        <AvatarFallback>{senderInfo.username.substring(0,1).toUpperCase()}</AvatarFallback>
+                      </Avatar>
+                    )}
+                    <div
+                      className={cn(
+                        "max-w-[70%] p-2.5 sm:p-3 rounded-xl shadow-sm",
+                        isSenderCurrentUser
+                          ? "bg-primary text-primary-foreground rounded-br-none"
+                          : "bg-muted text-foreground rounded-bl-none"
+                      )}
+                    >
+                      <p className="text-sm whitespace-pre-wrap break-words">{msg.content}</p>
+                      <p className={cn(
+                        "text-xs mt-1.5",
+                        isSenderCurrentUser ? "text-primary-foreground/70 text-right" : "text-muted-foreground text-left"
+                      )}>
+                        {format(new Date(msg.timestamp), 'HH:mm')}
+                      </p>
+                    </div>
+                     {isSenderCurrentUser && senderInfo && (
+                      <Avatar className="h-8 w-8 self-end flex-shrink-0 hidden"> {/* Hidden for current user, for symmetry */}
+                        <AvatarImage src={senderInfo.avatarUrl || `https://placehold.co/32x32.png`} alt={senderInfo.username} data-ai-hint={senderInfo.dataAiHint || "user avatar"}/>
+                        <AvatarFallback>{senderInfo.username.substring(0,1).toUpperCase()}</AvatarFallback>
+                      </Avatar>
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </CardContent>
+        </ScrollArea>
+
+        <CardFooter className="p-3 sm:p-4 border-t mt-auto">
+          <form onSubmit={handleReplySubmit} className="w-full flex items-center gap-2">
+            <Textarea
+              placeholder="Bir mesaj yazın..."
+              value={replyContent}
+              onChange={(e) => setReplyContent(e.target.value)}
+              className="flex-1 min-h-[40px] max-h-[120px] resize-none text-sm py-2.5"
+              rows={1}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleReplySubmit(e);
+                }
+              }}
+            />
+            <Button type="submit" size="icon" disabled={isSending || !replyContent.trim()} className="h-10 w-10">
+              {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+              <span className="sr-only">Gönder</span>
+            </Button>
+          </form>
+        </CardFooter>
       </Card>
     </div>
   );
 }
+
+    
