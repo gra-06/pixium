@@ -4,7 +4,7 @@
 import type { Post } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock, Heart, Laugh, Frown, Angry } from 'lucide-react';
+import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock, Heart, Laugh, Flame, Sparkles, Skull } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -98,11 +98,11 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
   };
 
   const reactions = [
-    { name: 'Beğen', icon: ThumbsUp, color: 'hover:text-blue-500' },
-    { name: 'Sevgi', icon: Heart, color: 'hover:text-red-500' },
-    { name: 'Kahkaha', icon: Laugh, color: 'hover:text-yellow-500' },
-    { name: 'Üzgün', icon: Frown, color: 'hover:text-sky-500' },
-    { name: 'Kızgın', icon: Angry, color: 'hover:text-orange-600' },
+    { name: 'Beğen', icon: ThumbsUp, color: 'hover:text-blue-500' }, // GG, WP
+    { name: 'Efsane', icon: Flame, color: 'hover:text-orange-500' }, // Lit, Fire
+    { name: 'Komik', icon: Laugh, color: 'hover:text-yellow-500' }, // LOL
+    { name: 'Vay!', icon: Sparkles, color: 'hover:text-purple-500' }, // Wow, Pog
+    { name: 'Üzücü', icon: Skull, color: 'hover:text-slate-500' },    // F, RIP, Oof
   ];
 
   return (
@@ -250,4 +250,3 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
 };
 
 export default PostItem;
-
