@@ -173,8 +173,8 @@ export const mockCategories: Category[] = [
     name: 'Genel Tartışma',
     description: 'Oyunlarla ilgili her şey hakkında konuşun, haberleri paylaşın!',
     slug: 'genel-tartisma',
-    topicCount: 120,
-    postCount: 1500,
+    topicCount: 0, // Recalculated
+    postCount: 0,  // Recalculated
     icon: MessageSquare,
   },
   {
@@ -182,8 +182,8 @@ export const mockCategories: Category[] = [
     name: 'Oyun Haberleri ve İncelemeleri',
     description: 'En son oyun duyuruları, çıkış tarihleri, yamalar ve detaylı incelemeler.',
     slug: 'oyun-haberleri-incelemeleri',
-    topicCount: 90,
-    postCount: 750,
+    topicCount: 0,
+    postCount: 0,
     icon: Newspaper,
   },
   {
@@ -195,16 +195,16 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: ListTree,
     subCategories: [
-      { id: 'tur-aksiyon-macera', name: 'Aksiyon & Macera', slug: 'aksiyon-macera', description: 'Heyecan dolu görevler ve keşifler.', topicCount: 45, postCount: 400, icon: Rocket },
-      { id: 'tur-fps', name: 'FPS (Nişancı Oyunları)', slug: 'fps-oyunlari', description: 'Nişancılık becerileri ve taktikler.', topicCount: 75, postCount: 680, icon: Crosshair },
-      { id: 'tur-rpg', name: 'RPG (Rol Yapma)', slug: 'rpg-oyunlari', description: 'Destansı hikayeler ve karakter gelişimi.', topicCount: 60, postCount: 550, icon: Shield },
-      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine planlama ve taktikler.', topicCount: 50, postCount: 450, icon: Brain },
-      { id: 'tur-moba', name: 'MOBA', slug: 'moba-oyunlari', description: 'Takım tabanlı online savaş arenaları.', topicCount: 40, postCount: 350, icon: Users2 },
-      { id: 'tur-dovus', name: 'Dövüş Oyunları', slug: 'dovus-oyunlari', description: 'Birebir mücadele ve kombolar.', topicCount: 30, postCount: 250, icon: Handshake },
-      { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet ve zaferler.', topicCount: 35, postCount: 320, icon: Goal },
-      { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 25, postCount: 180, icon: Settings2 },
-      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 20, postCount: 150, icon: History }, 
-      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 18, postCount: 130, icon: Ghost }, 
+      { id: 'tur-aksiyon-macera', name: 'Aksiyon & Macera', slug: 'aksiyon-macera', description: 'Heyecan dolu görevler ve keşifler.', topicCount: 0, postCount: 0, icon: Rocket },
+      { id: 'tur-fps', name: 'FPS (Nişancı Oyunları)', slug: 'fps-oyunlari', description: 'Nişancılık becerileri ve taktikler.', topicCount: 0, postCount: 0, icon: Crosshair },
+      { id: 'tur-rpg', name: 'RPG (Rol Yapma)', slug: 'rpg-oyunlari', description: 'Destansı hikayeler ve karakter gelişimi.', topicCount: 0, postCount: 0, icon: Shield },
+      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine planlama ve taktikler.', topicCount: 0, postCount: 0, icon: Brain },
+      { id: 'tur-moba', name: 'MOBA', slug: 'moba-oyunlari', description: 'Takım tabanlı online savaş arenaları.', topicCount: 0, postCount: 0, icon: Users2 },
+      { id: 'tur-dovus', name: 'Dövüş Oyunları', slug: 'dovus-oyunlari', description: 'Birebir mücadele ve kombolar.', topicCount: 0, postCount: 0, icon: Handshake },
+      { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet ve zaferler.', topicCount: 0, postCount: 0, icon: Goal },
+      { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 0, postCount: 0, icon: Settings2 },
+      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 0, postCount: 0, icon: History }, 
+      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 0, postCount: 0, icon: Ghost }, 
     ]
   },
   {
@@ -216,13 +216,13 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: Gamepad2,
     subCategories: [
-      { id: 'oyun-cyberrush', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 62, postCount: 510, icon: Target},
-      { id: 'oyun-mystic-realms', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 73, postCount: 615, icon: Shield},
-      { id: 'oyun-star-voyager', name: 'Star Voyager Online', slug: 'star-voyager-online', description: 'Galaksiyi keşfedin, ticaret yapın, savaşın.', topicCount: 55, postCount: 480, icon: Rocket },
-      { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 80, postCount: 700, icon: ShieldCheck },
-      { id: 'oyun-lol', name: 'LoL Stratejileri', slug: 'lol-stratejileri', description: 'Şampiyonlar, koridorlar ve metagame.', topicCount: 85, postCount: 750, icon: Brain },
-      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 70, postCount: 600, icon: Columns }, 
-      { id: 'oyun-gta', name: 'Grand Theft Auto Serisi', slug: 'gta-serisi', description: 'Görevler, modlar ve şehir hayatı.', topicCount: 65, postCount: 580, icon: Car }, 
+      { id: 'oyun-cyberrush', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 0, postCount: 0, icon: Target},
+      { id: 'oyun-mystic-realms', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 0, postCount: 0, icon: Shield},
+      { id: 'oyun-star-voyager', name: 'Star Voyager Online', slug: 'star-voyager-online', description: 'Galaksiyi keşfedin, ticaret yapın, savaşın.', topicCount: 0, postCount: 0, icon: Rocket },
+      { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 0, postCount: 0, icon: ShieldCheck },
+      { id: 'oyun-lol', name: 'LoL Stratejileri', slug: 'lol-stratejileri', description: 'Şampiyonlar, koridorlar ve metagame.', topicCount: 0, postCount: 0, icon: Brain },
+      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 0, postCount: 0, icon: Columns }, 
+      { id: 'oyun-gta', name: 'Grand Theft Auto Serisi', slug: 'gta-serisi', description: 'Görevler, modlar ve şehir hayatı.', topicCount: 0, postCount: 0, icon: Car }, 
     ]
   },
    {
@@ -234,10 +234,10 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: Container,
     subCategories: [
-      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 150, postCount: 1400, icon: Laptop },
-      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 140, postCount: 1350, icon: Gamepad2 },
-      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 85, postCount: 700, icon: Smartphone },
-      { id: 'platform-vr', name: 'VR (Sanal Gerçeklik)', slug: 'vr-oyunlari', description: 'Sanal gerçeklik dünyasına adım atın.', topicCount: 30, postCount: 250, icon: Sparkles },
+      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 0, postCount: 0, icon: Laptop },
+      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 0, postCount: 0, icon: Gamepad2 },
+      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 0, postCount: 0, icon: Smartphone },
+      { id: 'platform-vr', name: 'VR (Sanal Gerçeklik)', slug: 'vr-oyunlari', description: 'Sanal gerçeklik dünyasına adım atın.', topicCount: 0, postCount: 0, icon: Sparkles },
     ]
   },
   {
@@ -245,8 +245,8 @@ export const mockCategories: Category[] = [
     name: 'Teknik Destek ve Sorun Giderme',
     description: 'Oyun hataları, donanım/yazılım sorunları için yardım ve çözümler.',
     slug: 'teknik-destek',
-    topicCount: 95,
-    postCount: 800,
+    topicCount: 0,
+    postCount: 0,
     icon: LifeBuoy,
   },
   {
@@ -254,8 +254,8 @@ export const mockCategories: Category[] = [
     name: 'Rehberler, İpuçları & Çözümler',
     description: 'Oyun rehberleri, ipuçları ve stratejiler paylaşın ve bulun.',
     slug: 'rehberler-cozumler',
-    topicCount: 115,
-    postCount: 950,
+    topicCount: 0,
+    postCount: 0,
     icon: GuideIcon, 
   },
   {
@@ -263,8 +263,8 @@ export const mockCategories: Category[] = [
     name: 'Klan & Takım Toplulukları',
     description: 'Oyun takımınız için üye bulun, klanınızı tanıtın veya bir takıma katılın.',
     slug: 'klanlar-takimlar',
-    topicCount: 70,
-    postCount: 500,
+    topicCount: 0,
+    postCount: 0,
     icon: KlanIcon, 
   },
   {
@@ -272,8 +272,8 @@ export const mockCategories: Category[] = [
     name: 'E-Spor Dünyası',
     description: 'Profesyonel oyunculuk, turnuvalar, takımlar ve e-spor haberleri.',
     slug: 'espor',
-    topicCount: 90,
-    postCount: 800,
+    topicCount: 0,
+    postCount: 0,
     icon: Trophy,
   },
   {
@@ -281,8 +281,8 @@ export const mockCategories: Category[] = [
     name: 'Retro Köşesi',
     description: 'Klasik oyunlar, konsollar ve nostaljik oyun anıları.',
     slug: 'retro-oyunlar',
-    topicCount: 65,
-    postCount: 450,
+    topicCount: 0,
+    postCount: 0,
     icon: Ghost,
   },
   {
@@ -290,13 +290,13 @@ export const mockCategories: Category[] = [
     name: 'Oyun Geliştirme',
     description: 'Oyun yapımı, motorları, programlama ve tasarım üzerine tartışmalar.',
     slug: 'oyun-gelistirme',
-    topicCount: 50,
-    postCount: 350,
+    topicCount: 0,
+    postCount: 0,
     icon: Code2,
     subCategories: [
-        { id: 'gelistirme-unity', name: 'Unity Geliştiricileri', slug: 'unity-gelistiricileri', description: 'Unity motoru ile oyun geliştirme.', topicCount: 20, postCount: 150, icon: GitFork },
-        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 15, postCount: 100, icon: ServerCog }, 
-        { id: 'gelistirme-sanat', name: 'Oyun Sanatı & Tasarımı', slug: 'oyun-sanati-tasarimi', description: '2D/3D modelleme, pixel art, UI/UX tasarımı.', topicCount: 15, postCount: 100, icon: PenTool },
+        { id: 'gelistirme-unity', name: 'Unity Geliştiricileri', slug: 'unity-gelistiricileri', description: 'Unity motoru ile oyun geliştirme.', topicCount: 0, postCount: 0, icon: GitFork },
+        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 0, postCount: 0, icon: ServerCog }, 
+        { id: 'gelistirme-sanat', name: 'Oyun Sanatı & Tasarımı', slug: 'oyun-sanati-tasarimi', description: '2D/3D modelleme, pixel art, UI/UX tasarımı.', topicCount: 0, postCount: 0, icon: PenTool },
     ]
   },
   {
@@ -304,8 +304,8 @@ export const mockCategories: Category[] = [
     name: 'Modlama (Modding) & Özel İçerik',
     description: 'Oyun modları, kullanıcı yapımı haritalar, skinler ve diğer özel içerikler.',
     slug: 'modlama-ozel-icerik',
-    topicCount: 40,
-    postCount: 280,
+    topicCount: 0,
+    postCount: 0,
     icon: Puzzle,
   },
   {
@@ -313,8 +313,8 @@ export const mockCategories: Category[] = [
     name: 'Donanım & Yazılım Sohbetleri',
     description: 'PC bileşenleri, çevre birimleri, işletim sistemleri ve oyun teknolojileri.',
     slug: 'donanim-yazilim',
-    topicCount: 80,
-    postCount: 700,
+    topicCount: 0,
+    postCount: 0,
     icon: HardDrive,
   },
   {
@@ -322,12 +322,12 @@ export const mockCategories: Category[] = [
     name: 'Yayıncılar & İçerik Üreticileri',
     description: 'Favori yayıncılarınızı tartışın veya kendi kanalınızı/içeriklerinizi tanıtın.',
     slug: 'yayincilar-icerik-ureticileri',
-    topicCount: 45,
-    postCount: 300,
+    topicCount: 0,
+    postCount: 0,
     icon: Youtube,
     subCategories: [
-        { id: 'yayinci-canli', name: 'Canlı Yayın Platformları (Twitch vb.)', slug: 'canli-yayinlar', description: 'Anlık yayınlar, yayıncılar ve tartışmalar.', topicCount: 25, postCount: 180, icon: Mic2 },
-        { id: 'yayinci-video', name: 'Video İçerik Platformları (YouTube vb.)', slug: 'video-icerikleri', description: 'YouTube, Vimeo vb. platformlardaki oyun içerikleri.', topicCount: 20, postCount: 120, icon: Youtube },
+        { id: 'yayinci-canli', name: 'Canlı Yayın Platformları (Twitch vb.)', slug: 'canli-yayinlar', description: 'Anlık yayınlar, yayıncılar ve tartışmalar.', topicCount: 0, postCount: 0, icon: Mic2 },
+        { id: 'yayinci-video', name: 'Video İçerik Platformları (YouTube vb.)', slug: 'video-icerikleri', description: 'YouTube, Vimeo vb. platformlardaki oyun içerikleri.', topicCount: 0, postCount: 0, icon: Youtube },
     ]
   },
   {
@@ -339,8 +339,8 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: Building,
     subCategories: [
-        { id: 'sirket-riot', name: 'Riot Games Köşesi', slug: 'riot-games', description: 'League of Legends, Valorant ve Riot\'un diğer oyunları.', topicCount: 30, postCount: 200, icon: ShieldCheck},
-        { id: 'sirket-blizzard', name: 'Blizzard Fan Alanı', slug: 'blizzard-fan', description: 'Warcraft, Diablo, Overwatch ve diğer Blizzard klasikleri.', topicCount: 25, postCount: 180, icon: Shield},
+        { id: 'sirket-riot', name: 'Riot Games Köşesi', slug: 'riot-games', description: 'League of Legends, Valorant ve Riot\'un diğer oyunları.', topicCount: 0, postCount: 0, icon: ShieldCheck},
+        { id: 'sirket-blizzard', name: 'Blizzard Fan Alanı', slug: 'blizzard-fan', description: 'Warcraft, Diablo, Overwatch ve diğer Blizzard klasikleri.', topicCount: 0, postCount: 0, icon: Shield},
     ]
   },
   {
@@ -348,24 +348,37 @@ export const mockCategories: Category[] = [
     name: 'Öneriler & Geri Bildirimler',
     description: 'Forum hakkındaki önerilerinizi, isteklerinizi ve geri bildirimlerinizi paylaşın.',
     slug: 'oneriler-geri-bildirimler',
-    topicCount: 15,
-    postCount: 90,
+    topicCount: 0,
+    postCount: 0,
     icon: FeedbackIcon, 
   },
 ];
 
-const reviewerUser = mockUsers.find(u => u.id === 'userReviewer');
-const gamerGodUser = mockUsers.find(u => u.id === 'user1');
+const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!;
+const gamerGodUser = mockUsers.find(u => u.id === 'user1')!;
+const pixelPrincessUser = mockUsers.find(u => u.id === 'user2')!;
+const noobMasterUser = mockUsers.find(u => u.id === 'user3')!;
+const cyberNinjaUser = mockUsers.find(u => u.id === 'user4')!;
+const retroGamerUser = mockUsers.find(u => u.id === 'user5')!;
+const strategyKingUser = mockUsers.find(u => u.id === 'user6')!;
+const rpgQueenUser = mockUsers.find(u => u.id === 'user7')!;
+const hardwareGuruUser = mockUsers.find(u => u.id === 'user14')!;
+const storySeekerUser = mockUsers.find(u => u.id === 'user15')!;
+const modMakerUser = mockUsers.find(u => u.id === 'user16')!;
+const eSportsNutUser = mockUsers.find(u => u.id === 'user12')!;
+const mobileMasterUser = mockUsers.find(u => u.id === 'user10')!;
+
+const now = Date.now();
 
 export const mockTopics: Topic[] = [
   {
     id: 'topicReview',
     title: 'İnceleme için Yeni Konu: Zaman Akışı Görünümü',
     categoryId: 'cat-genel',
-    author: reviewerUser!,
-    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, // Will be updated by the logic below
+    author: reviewerUser,
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
+    postCount: 0,
     viewCount: 10,
     tags: ['inceleme', 'timeline', 'test'],
     isFeatured: true,
@@ -374,9 +387,9 @@ export const mockTopics: Topic[] = [
     id: 'topic1',
     title: 'Nexus Hub\'a Hoş Geldiniz!',
     categoryId: 'cat-genel',
-    author: gamerGodUser!,
+    author: gamerGodUser,
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 19, 9, 30, 0).toISOString(),
+    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
     postCount: 0,
     viewCount: 1150,
     tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
@@ -387,9 +400,9 @@ export const mockTopics: Topic[] = [
     id: 'topic2',
     title: '2024\'ün en iyi oyun anları nelerdi?',
     categoryId: 'cat-genel',
-    author: mockUsers.find(u => u.id === 'user2')!,
-    createdAt: new Date(2024, 0, 1, 14, 0, 0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 19, 10, 45, 0).toISOString(),
+    author: pixelPrincessUser,
+    createdAt: new Date(now - 200 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
     postCount: 0,
     viewCount: 2500,
     tags: ['tartışma', 'öne çıkanlar', '2024'],
@@ -399,296 +412,164 @@ export const mockTopics: Topic[] = [
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 2.5 İncelemesi ve Tartışması',
     categoryId: 'oyun-cyberrush',
-    author: mockUsers.find(u => u.id === 'user4')!, 
-    createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 12, 45, 0).toISOString(), 
+    author: cyberNinjaUser, 
+    createdAt: new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(), 
     postCount: 0, 
     viewCount: 1220,
     tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
+  // ... (existing topics with updated lastReplyAt if needed) ...
   {
-    id: 'topic4',
-    title: 'Mystic Realms - En İyi Sınıf Yapılandırması Nedir?',
-    categoryId: 'oyun-mystic-realms',
-    author: mockUsers.find(u => u.id === 'user7')!, 
-    createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 11, 30, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 1310,
-    tags: ['mystic-realms', 'rehber', 'sınıflar', 'build'],
-    isFeatured: true,
+    id: 'topic-aksiyon-1',
+    title: 'En İyi Aksiyon & Macera Oyunları Hangileri?',
+    categoryId: 'tur-aksiyon-macera',
+    author: gamerGodUser,
+    createdAt: new Date(now - 15 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 150, tags: ['aksiyon', 'macera', 'favoriler'],
   },
   {
-    id: 'topic5',
-    title: 'PC Toplama Yardımı - Yeni Başlayanlar İçin Bütçe Dostu Sistemler',
-    categoryId: 'platform-pc',
-    author: mockUsers.find(u => u.id === 'user14')!, 
-    createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 14, 0, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 990,
-    tags: ['pc-toplama', 'donanım', 'bütçe', 'rehber'],
-  },
-  {
-    id: 'topic6',
-    title: 'En İyi Strateji Oyunu Hangisi? Derinlemesine Analiz',
-    categoryId: 'tur-strateji',
-    author: mockUsers.find(u => u.id === 'user6')!, 
-    createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 1150,
-    tags: ['strateji', 'tartışma', 'favoriler', 'analiz'],
-  },
-  {
-    id: 'topic7',
-    title: 'PlayStation 5 vs Xbox Series X: Hangi Konsol Daha İyi?',
-    categoryId: 'platform-konsol',
-    author: mockUsers.find(u => u.id === 'user12')!, 
-    createdAt: new Date(2024, 2, 15).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 15, 15, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 3500,
-    tags: ['konsol', 'ps5', 'xbox', 'karşılaştırma'],
-    isFeatured: true,
-  },
-  {
-    id: 'topic8',
-    title: 'Mobil Oyun Tavsiyeleri (iOS & Android)',
-    categoryId: 'platform-mobil',
-    author: mockUsers.find(u => u.id === 'user10')!, 
-    createdAt: new Date(2024, 3, 20).toISOString(),
-    lastReplyAt: new Date(2024, 6, 9).toISOString(),
-    postCount: 0,
-    viewCount: 850,
-    tags: ['mobil oyun', 'tavsiye', 'ios', 'android'],
-  },
-  {
-    id: 'topic9',
-    title: 'Retro Oyun Gecesi: Hangi Klasikleri Oynuyorsunuz?',
-    categoryId: 'cat-retro',
-    author: mockUsers.find(u => u.id === 'user5')!, 
-    createdAt: new Date(2024, 4, 5).toISOString(),
-    lastReplyAt: new Date(2024, 7, 19, 14, 30, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 720,
-    tags: ['retro', 'klasik oyunlar', 'nostalji'],
-  },
-  {
-    id: 'topic10',
-    title: 'Oyun Geliştirmeye Nereden Başlamalı? (Unity vs Unreal)',
-    categoryId: 'cat-oyun-gelistirme',
-    author: mockUsers.find(u => u.id === 'user16')!, 
-    createdAt: new Date(2024, 1, 10).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 16, 30, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 1500,
-    tags: ['oyun geliştirme', 'unity', 'unreal', 'başlangıç'],
-  },
-  {
-    id: 'topic11',
-    title: 'En İyi FPS Oyun Mekanikleri',
+    id: 'topic-fps-1',
+    title: 'FPS Oyunlarında Nişan Alma İpuçları',
     categoryId: 'tur-fps',
-    author: gamerGodUser!, 
-    createdAt: new Date(2024, 5, 10).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 20, 15, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 920,
-    tags: ['fps', 'oyun mekanikleri', 'tartışma'],
+    author: pixelPrincessUser,
+    createdAt: new Date(now - 12 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 220, tags: ['fps', 'rehber', 'nişan alma'],
   },
   {
-    id: 'topic12',
-    title: 'Star Voyager Online: Yeni Genişleme Paketi Heyecanı!',
-    categoryId: 'oyun-star-voyager',
-    author: mockUsers.find(u => u.id === 'user11')!, 
-    createdAt: new Date(2024, 6, 1).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 17, 45, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 600,
-    tags: ['star voyager', 'mmo', 'uzay', 'genişleme'],
-    isFeatured: true,
-  },
-  {
-    id: 'topic13',
-    title: 'Hangi Ekran Kartını Almalıyım? (2024 Güncel)',
-    categoryId: 'cat-donanim-yazilim',
-    author: mockUsers.find(u => u.id === 'user14')!, 
-    createdAt: new Date(2024, 5, 20).toISOString(),
-    lastReplyAt: new Date(2024, 6, 15).toISOString(),
-    postCount: 0,
-    viewCount: 1300,
-    tags: ['ekran kartı', 'donanım', 'tavsiye', 'pc'],
-  },
-  {
-    id: 'topic14',
-    title: 'Favori Twitch Yayıncılarınız Kimler?',
-    categoryId: 'yayinci-canli',
-    author: mockUsers.find(u => u.id === 'user21')!, 
-    createdAt: new Date(2024, 4, 25).toISOString(),
-    lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 0,
-    viewCount: 800,
-    tags: ['twitch', 'yayıncı', 'canlı yayın', 'favoriler'],
-  },
-  {
-    id: 'topic15',
-    title: 'E-Spor Turnuvaları Takvimi ve Tartışmaları',
-    categoryId: 'cat-espor',
-    author: mockUsers.find(u => u.id === 'user12')!, 
-    createdAt: new Date(2024, 5, 5).toISOString(),
-    lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 0,
-    viewCount: 1050,
-    tags: ['espor', 'turnuva', 'takvim', 'profesyonel oyun'],
-  },
-   {
-    id: 'topic16',
-    title: 'RPG Oyunlarında Karakter Gelişimi Nasıl Olmalı?',
+    id: 'topic-rpg-1',
+    title: 'Unutulmaz RPG Karakterleri ve Hikayeleri',
     categoryId: 'tur-rpg',
-    author: mockUsers.find(u => u.id === 'user7')!, 
-    createdAt: new Date(2024, 6, 2).toISOString(),
-    lastReplyAt: new Date(2024, 7, 18, 19, 0, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 450,
-    tags: ['rpg', 'karakter gelişimi', 'tartışma'],
+    author: rpgQueenUser,
+    createdAt: new Date(now - 18 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 17 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 300, tags: ['rpg', 'karakterler', 'hikaye'], isFeatured: true
   },
   {
-    id: 'topic17',
-    title: 'En Unutulmaz Oyun Müzikleri',
-    categoryId: 'cat-genel',
-    author: mockUsers.find(u => u.id === 'user18')!, 
-    createdAt: new Date(2024, 3, 1).toISOString(),
-    lastReplyAt: new Date(2024, 6, 12).toISOString(),
-    postCount: 0,
-    viewCount: 1100,
-    tags: ['oyun müziği', 'soundtrack', 'nostalji', 'tartışma'],
-    isFeatured: true,
+    id: 'topic-strateji-1',
+    title: 'Strateji Oyunlarında Uzun Vadeli Planlama',
+    categoryId: 'tur-strateji',
+    author: strategyKingUser,
+    createdAt: new Date(now - 20 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 19 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 180, tags: ['strateji', 'taktik', 'planlama'],
   },
   {
-    id: 'topic18',
-    title: 'VR Teknolojisinin Geleceği ve Oyunlara Etkisi',
-    categoryId: 'platform-vr',
-    author: mockUsers.find(u => u.id === 'user11')!, 
-    createdAt: new Date(2024, 5, 12).toISOString(),
-    lastReplyAt: new Date(2024, 6, 11).toISOString(),
-    postCount: 0,
-    viewCount: 700,
-    tags: ['vr', 'sanal gerçeklik', 'gelecek', 'teknoloji'],
+    id: 'topic-pc-1',
+    title: 'PC Oyuncuları İçin En İyi Donanım Yükseltmeleri',
+    categoryId: 'platform-pc',
+    author: hardwareGuruUser,
+    createdAt: new Date(now - 25 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 450, tags: ['pc', 'donanım', 'yükseltme', 'performans'], isFeatured: true
   },
   {
-    id: 'topic19',
-    title: 'FIFA vs eFootball: Hangi Futbol Oyunu Daha İyi?',
-    categoryId: 'tur-spor',
-    author: mockUsers.find(u => u.id === 'user23')!, 
-    createdAt: new Date(2024, 2, 22).toISOString(),
-    lastReplyAt: new Date(2024, 7, 19, 13, 15, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 1800,
-    tags: ['fifa', 'efootball', 'futbol', 'spor', 'karşılaştırma'],
+    id: 'topic-konsol-1',
+    title: 'Yeni Nesil Konsollarda Geriye Uyumluluk Deneyimleri',
+    categoryId: 'platform-konsol',
+    author: eSportsNutUser,
+    createdAt: new Date(now - 22 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 21 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 280, tags: ['konsol', 'ps5', 'xbox', 'geriye uyumluluk'],
   },
   {
-    id: 'topic20',
-    title: 'Klanımıza Katılın: "Ejderha Savaşçıları" Aktif Üyeler Arıyor!',
-    categoryId: 'cat-klanlar',
-    author: mockUsers.find(u => u.id === 'user35')!, 
-    createdAt: new Date(2024, 6, 5).toISOString(),
-    lastReplyAt: new Date(2024, 6, 16).toISOString(),
-    postCount: 0,
-    viewCount: 300,
-    tags: ['klan', 'takım', 'üye alımı', 'aktif'],
+    id: 'topic-mobil-1',
+    title: 'Bağımlılık Yapan Mobil Oyunlar (Reklamsız!)',
+    categoryId: 'platform-mobil',
+    author: mobileMasterUser,
+    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 320, tags: ['mobil oyun', 'tavsiye', 'reklamsız'],
   },
   {
-    id: 'topic21',
-    title: 'Valorant Yeni Ajan İncelemesi: Clove',
-    categoryId: 'oyun-valorant',
-    author: gamerGodUser!,
-    createdAt: new Date(2024, 3, 1).toISOString(),
-    lastReplyAt: new Date(2024, 6, 18).toISOString(),
-    postCount: 0,
-    viewCount: 950,
-    tags: ['valorant', 'yeni ajan', 'clove', 'inceleme'],
+    id: 'topic-retro-1',
+    title: 'Çocukluğumuzun Efsane Atari Oyunları',
+    categoryId: 'cat-retro',
+    author: retroGamerUser,
+    createdAt: new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 29 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 190, tags: ['retro', 'atari', 'nostalji'],
   },
   {
-    id: 'topic22',
-    title: 'LoL Metasında Son Durum: Hangi Şampiyonlar Güçlü?',
-    categoryId: 'oyun-lol',
-    author: mockUsers.find(u => u.id === 'user2')!,
-    createdAt: new Date(2024, 5, 15).toISOString(),
-    lastReplyAt: new Date(2024, 6, 19).toISOString(),
-    postCount: 0,
-    viewCount: 1200,
-    tags: ['league of legends', 'meta', 'şampiyonlar', 'analiz'],
+    id: 'topic-gelistirme-1',
+    title: 'Oyun Geliştirmeye Yeni Başlayanlar İçin Kaynaklar',
+    categoryId: 'cat-oyun-gelistirme',
+    author: modMakerUser,
+    createdAt: new Date(now - 35 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 33 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 500, tags: ['oyun geliştirme', 'başlangıç', 'kaynaklar', 'unity', 'unreal'], isFeatured: true
   },
   {
-    id: 'topic23',
-    title: 'Oyun İncelemesi: "Aetherium: Echoes of the Void"',
+    id: 'topic-espor-1',
+    title: 'Türkiye E-Spor Sahnesindeki Gelişmeler',
+    categoryId: 'cat-espor',
+    author: eSportsNutUser,
+    createdAt: new Date(now - 40 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 38 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 400, tags: ['espor', 'türkiye', 'turnuvalar', 'takımlar'],
+  },
+  {
+    id: 'topic-haber-1',
+    title: 'Yeni Çıkacak Büyük Bir Oyunun Sızıntıları!',
     categoryId: 'cat-oyun-haberleri',
-    author: mockUsers.find(u => u.id === 'user15')!, 
-    createdAt: new Date(2024, 6, 10).toISOString(),
-    lastReplyAt: new Date(2024, 7, 19, 12, 0, 0).toISOString(), 
-    postCount: 0, 
-    viewCount: 250,
-    tags: ['oyun incelemesi', 'aetherium', 'yeni oyun', 'rpg'],
-    isFeatured: true,
+    author: gamerGodUser,
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 600, tags: ['oyun haberleri', 'sızıntı', 'yeni oyun'], isFeatured: true
   },
   {
-    id: 'topic24',
-    title: 'YouTube Kanalım: Haftalık Oyun Haberleri ve İncelemeler',
-    categoryId: 'yayinci-video',
-    author: mockUsers.find(u => u.id === 'user2')!, 
-    createdAt: new Date(2024, 5, 25).toISOString(),
-    lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 0,
-    viewCount: 400,
-    tags: ['youtube', 'oyun haberleri', 'tanıtım', 'içerik üretici'],
+    id: 'topic-rehber-1',
+    title: 'En Zor Boss\'u Kesmek İçin Kapsamlı Rehber',
+    categoryId: 'cat-rehberler',
+    author: pixelPrincessUser,
+    createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 750, tags: ['rehber', 'boss', 'strateji', 'zor oyun'],
   },
   {
-    id: 'topic25',
-    title: 'En Zorlayıcı Boss Savaşları Hangileriydi?',
-    categoryId: 'cat-genel',
-    author: mockUsers.find(u => u.id === 'user50')!, 
-    createdAt: new Date(2024, 2, 1).toISOString(),
-    lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 0,
-    viewCount: 2200,
-    tags: ['boss savaşı', 'zor oyunlar', 'tartışma', 'deneyimler'],
+    id: 'topic-valorant-yeni-harita',
+    title: 'Valorant Yeni Harita: Abyss İncelemesi',
+    categoryId: 'oyun-valorant',
+    author: gamerGodUser,
+    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 350, tags: ['valorant', 'yeni harita', 'abyss', 'inceleme'],
   },
   {
-    id: 'topic26',
-    title: 'Nexus Hub Forum Özellikleri Hakkında Geri Bildirimleriniz',
-    categoryId: 'cat-geri-bildirim',
-    author: gamerGodUser!, 
-    createdAt: new Date(2024, 1, 1).toISOString(),
-    lastReplyAt: new Date(2024, 6, 20).toISOString(),
-    postCount: 0,
-    viewCount: 500,
-    tags: ['forum', 'geri bildirim', 'öneri', 'geliştirme'],
-    isPinned: true,
-  }
+    id: 'topic-lol-meta-analizi',
+    title: 'LoL: Orta Koridor Meta Analizi ve Şampiyon Önerileri',
+    categoryId: 'oyun-lol',
+    author: strategyKingUser,
+    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 13 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 420, tags: ['league of legends', 'meta', 'orta koridor', 'şampiyonlar'],
+  },
 ];
 
 export const mockPosts: Post[] = [
   {
     id: 'postReview1',
     topicId: 'topicReview',
-    author: reviewerUser!,
+    author: reviewerUser,
     content: 'Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir. Markdown desteği **kalın**, *italik* ve `kod` içermelidir.\n\n```typescript\nconsole.log("Hello, Timeline!");\n```\n\nBir de liste:\n- Öğe 1\n- Öğe 2\n  - Alt Öğe 2.1\n\n> Bu da bir alıntıdır.',
-    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
     likes: 5,
   },
   {
     id: 'postReview2',
     topicId: 'topicReview',
-    author: gamerGodUser!,
+    author: gamerGodUser,
     content: '> **ReviewerPerson yazdı:**\n> Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir.\n\nHarika görünüyor! Alıntılama özelliği de çalışıyor gibi. Avatar ve zaman damgası da yerinde.',
-    createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
     likes: 2,
     quotedPostId: 'postReview1',
   },
   {
     id: 'post1',
     topicId: 'topic1',
-    author: gamerGodUser!,
+    author: gamerGodUser,
     content: 'Herkese Nexus Hub\'a hoş geldiniz! Burada olduğunuz için heyecanlıyız. Kendinizi tanıtmaktan ve forumları keşfetmekten çekinmeyin. Lütfen forum kurallarına göz atmayı unutmayın!',
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
     likes: 115,
@@ -696,7 +577,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post2',
     topicId: 'topic1',
-    author: mockUsers.find(u => u.id === 'user2')!,
+    author: pixelPrincessUser,
     content: 'Bu topluluğun bir parçası olmaktan heyecan duyuyorum! Harika görünüyor. Kuralları okudum, her şey çok net.',
     createdAt: new Date(2023, 0, 15, 11, 30, 0).toISOString(),
     likes: 88,
@@ -705,400 +586,190 @@ export const mockPosts: Post[] = [
   {
     id: 'post3',
     topicId: 'topic2',
-    author: mockUsers.find(u => u.id === 'user2')!,
+    author: pixelPrincessUser,
     content: "Bu yılki mutlak favori oyun anlarınız nelerdi? Benim için Elden Ring'deki o boss'u sonunda yenmekti! Saatlerimi aldı ama değdi.",
-    createdAt: new Date(2024, 0, 1, 14, 5, 0).toISOString(),
+    createdAt: new Date(now - 200 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 122,
   },
   {
     id: 'post4',
     topicId: 'topic2',
-    author: mockUsers.find(u => u.id === 'user3')!,
+    author: noobMasterUser,
     content: "Kesinlikle Baldur's Gate 3'ün ana hikayesini bitirmek. Ne epik bir yolculuktu! Karakterler, hikaye, her şey mükemmeldi.",
-    createdAt: new Date(2024, 0, 1, 16, 20, 0).toISOString(),
+    createdAt: new Date(now - 199 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 118,
   },
   {
-    id: 'post5',
-    topicId: 'topic3',
-    author: mockUsers.find(u => u.id === 'user4')!,
-    content: "CyberRush 2088 için yeni yama (2.5) yayında! Yeni özellikler ve hata düzeltmeleri hakkındaki düşünceleriniz neler? Bence araç kullanımı çok daha iyi olmuş.\n\n```javascript\nfunction newFeature() {\n  console.log('Araç fiziği geliştirildi!');\n}\n```",
-    createdAt: new Date(2024, 4, 10, 11, 5, 0).toISOString(),
-    likes: 70,
-  },
-  {
-    id: 'post6',
-    topicId: 'topic5',
-    author: mockUsers.find(u => u.id === 'user14')!,
-    content: "Selamlar, PC toplama konusunda biraz yardıma ihtiyacım var. Özellikle bütçe dostu ama güncel oyunları orta ayarlarda oynatabilecek bir sistem arıyorum. Önerileriniz nelerdir?\n\n- **İşlemci:** ?\n- **Ekran Kartı:** ?\n- **RAM:** ?\n- **Depolama:** ?",
-    createdAt: new Date(2024, 5, 1, 10, 2, 0).toISOString(),
-    likes: 22,
-  },
-  {
-    id: 'post7',
-    topicId: 'topic5',
-    author: gamerGodUser!,
-    content: "> **HardwareGuru yazdı:**\n> Selamlar, PC toplama konusunda biraz yardıma ihtiyacım var...\n\nHarika bir soru! Öncelikle işlemci olarak AMD Ryzen 5 5600 veya Intel Core i5-12400F düşünebilirsin. Ekran kartı olarak RTX 3050 veya RX 6600 iyi bir başlangıç olabilir. 16GB RAM ve hızlı bir NVMe SSD de şart. [Örnek bir sistem linki](https://www.example.com/pc-build).",
-    createdAt: new Date(2024, 5, 1, 12, 15, 0).toISOString(),
-    likes: 55,
-    isSolution: true,
-  },
-  {
-    id: 'post8',
-    topicId: 'topic6',
-    author: mockUsers.find(u => u.id === 'user6')!,
-    content: "Strateji oyunları arasında bence hala **Age of Empires II** tahtını koruyor! Ama *Civilization VI* da saatlerimi aldı. Sizin favorileriniz neler?",
-    createdAt: new Date(2024, 5, 3, 14, 0, 0).toISOString(),
-    likes: 77,
-  },
-  {
-    id: 'post9',
-    topicId: 'topic7',
-    author: mockUsers.find(u => u.id === 'user12')!,
-    content: 'Arkadaşlar, PS5 ve Xbox Series X arasında kaldım. İki konsolu da deneyimleyenler varsa artılarını eksilerini yazabilir mi? Özellikle özel oyunlar ve performans konusunda merak ediyorum.',
-    createdAt: new Date(2024, 2, 15, 10, 0, 0).toISOString(),
-    likes: 150,
-  },
-  {
-    id: 'post10',
-    topicId: 'topic7',
-    author: gamerGodUser!,
-    content: 'İkisi de harika konsollar! PS5 daha çok hikaye odaklı özel oyunlarıyla öne çıkarken, Xbox Game Pass ile büyük bir kütüphane sunuyor. Performansları çok yakın.',
-    createdAt: new Date(2024, 2, 15, 12, 30, 0).toISOString(),
-    likes: 90,
-  },
-  {
-    id: 'post11',
-    topicId: 'topic10',
-    author: mockUsers.find(u => u.id === 'user16')!,
-    content: 'Oyun geliştirmeye yeni başlayacağım. Hangi motoru önerirsiniz? Unity mi yoksa Unreal Engine mi? 2D bir platform oyunu yapmak istiyorum.',
-    createdAt: new Date(2024, 1, 10, 11, 0, 0).toISOString(),
-    likes: 80,
-  },
-  {
-    id: 'post12',
-    topicId: 'topic10',
-    author: mockUsers.find(u => u.id === 'user2')!,
-    content: '2D için Unity genellikle daha başlangıç dostu olarak kabul edilir ve topluluk desteği çok geniştir. Unreal ise görsel kalitesiyle öne çıkar ama öğrenme eğrisi biraz daha dik olabilir.',
-    createdAt: new Date(2024, 1, 10, 14, 0, 0).toISOString(),
-    likes: 65,
-    isSolution: true
-  },
-  {
-    id: 'post13',
-    topicId: 'topic12',
-    author: mockUsers.find(u => u.id === 'user11')!,
-    content: 'Star Voyager Online için gelen yeni genişleme paketi harika olmuş! Yeni gezegenler ve görevler oyuna taze bir soluk getirmiş. Siz denediniz mi?',
-    createdAt: new Date(2024, 6, 1, 10,0,0).toISOString(),
-    likes: 40,
-  },
-  {
-    id: 'post14',
-    topicId: 'topic1',
-    author: mockUsers.find(u => u.id === 'user4')!,
-    content: 'Merhaba herkese, ben de aranıza yeni katıldım. Forum çok hareketli görünüyor!',
-    createdAt: new Date(2024, 6, 15, 10,0,0).toISOString(),
+    id: 'post-aksiyon-1-1',
+    topicId: 'topic-aksiyon-1',
+    author: gamerGodUser,
+    content: 'Aksiyon ve Macera kategorisindeki bu ilk konuya hoş geldiniz! En sevdiğiniz aksiyon macera oyunları nelerdir ve neden?',
+    createdAt: new Date(now - 15 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 25,
   },
   {
-    id: 'post15',
-    topicId: 'topic23',
-    author: mockUsers.find(u => u.id === 'user15')!,
-    content: 'Arkadaşlar, yeni çıkan bağımsız RPG oyunu "Aetherium: Echoes of the Void" oyununu denedim ve kesinlikle bayıldım! Hikayesi, atmosferi ve müzikleri muazzam. Detaylı incelememi yakında paylaşacağım. Sizlerden oynayan var mı?\n\n![Oyun Sahnesi](https://placehold.co/600x400.png)',
-    createdAt: new Date(2024, 6, 10, 14,0,0).toISOString(),
-    likes: 33,
-  },
-  {
-    id: 'post16',
-    topicId: 'topic23',
-    author: mockUsers.find(u => u.id === 'user6')!,
-    content: '@StorySeeker Ben de merak ediyordum o oyunu, incelemeni bekliyorum!',
-    createdAt: new Date(2024, 6, 11, 9,0,0).toISOString(),
-    likes: 12,
-  },
-  {
-    id: 'post17',
-    topicId: 'topic17',
-    author: mockUsers.find(u => u.id === 'user18')!,
-    content: 'Sizi en çok etkileyen, yıllar geçse de unutamadığınız oyun müzikleri hangileri? Benim için Chrono Trigger ve Skyrim OST\'leri hala zirvede.',
-    createdAt: new Date(2024, 3, 1, 10,0,0).toISOString(),
-    likes: 95,
-  },
-  {
-    id: 'post18',
-    topicId: 'topic17',
-    author: mockUsers.find(u => u.id === 'user4')!,
-    content: 'Kesinlikle The Last of Us! Gustavo Santaolalla harikalar yaratmış.',
-    createdAt: new Date(2024, 3, 2, 11,0,0).toISOString(),
-    likes: 60,
-  },
-   {
-    id: 'post19',
-    topicId: 'topic19',
-    author: mockUsers.find(u => u.id === 'user23')!,
-    content: 'Yıllardır süren tartışma: FIFA mı (yeni adıyla EA Sports FC mi demeliyim) yoksa eFootball (eski PES) mi? Hangi serinin oynanışı ve modları size daha çok hitap ediyor?',
-    createdAt: new Date(2024, 2, 22, 10,0,0).toISOString(),
-    likes: 120,
-  },
-  {
-    id: 'post20',
-    topicId: 'topic19',
-    author: mockUsers.find(u => u.id === 'user12')!,
-    content: 'Ben hala PES döneminin Master League modunu özlüyorum. Ama EA FC\'nin lisansları ve sunumu daha iyi.',
-    createdAt: new Date(2024, 2, 23, 10,0,0).toISOString(),
-    likes: 70,
-  },
-  {
-    id: 'post21',
-    topicId: 'topic1',
-    author: mockUsers.find(u => u.id === 'user21')!, 
-    content: 'Selamlar! Foruma yeni üye oldum, herkese iyi eğlenceler dilerim.',
-    createdAt: new Date(2024, 6, 16, 14, 30, 0).toISOString(),
-    likes: 15,
-  },
-  {
-    id: 'post22',
-    topicId: 'topic1',
-    author: gamerGodUser!, 
-    content: '> **PlayerOne21 yazdı:**\n> Selamlar! Foruma yeni üye oldum, herkese iyi eğlenceler dilerim.\n\nHoş geldin @PlayerOne21! Umarız aramızda güzel vakit geçirirsin.',
-    createdAt: new Date(2024, 6, 17, 10, 5, 0).toISOString(),
-    likes: 10,
-    quotedPostId: 'post21'
-  },
-  {
-    id: 'post23',
-    topicId: 'topic3', 
-    author: mockUsers.find(u => u.id === 'user2')!, 
-    content: 'Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.',
-    createdAt: new Date(2024, 6, 15, 10, 0, 0).toISOString(),
-    likes: 22,
-  },
-  {
-    id: 'post24',
-    topicId: 'topic3', 
-    author: mockUsers.find(u => u.id === 'user4')!, 
-    content: '> **PixelPrincess yazdı:**\n> Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.\n\nEvet, yeni görevler oldukça sürükleyici! Özellikle karakter etkileşimleri çok hoşuma gitti.',
-    createdAt: new Date(2024, 7, 18, 12, 45, 0).toISOString(), 
+    id: 'post-aksiyon-1-2',
+    topicId: 'topic-aksiyon-1',
+    author: pixelPrincessUser,
+    content: 'Benim için kesinlikle "The Last of Us Part II". Hikaye anlatımı ve karakter derinliği beni çok etkiledi.',
+    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 18,
-    quotedPostId: 'post23'
   },
   {
-    id: 'post25',
-    topicId: 'topic4', 
-    author: mockUsers.find(u => u.id === 'user5')!, 
-    content: 'Arkadaşlar, Mystic Realms\'de büyücü sınıfı için hangi yetenek ağacını önerirsiniz? Elementalist mi yoksa Necromancer mı daha etkili?',
-    createdAt: new Date(2024, 6, 15, 16, 0, 0).toISOString(),
+    id: 'post-fps-1-1',
+    topicId: 'topic-fps-1',
+    author: pixelPrincessUser,
+    content: 'FPS oyunlarında daha iyi nişan almak için ne gibi antrenmanlar yapıyorsunuz? Aim Lab kullanan var mı?',
+    createdAt: new Date(now - 12 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 30,
   },
   {
-    id: 'post26',
-    topicId: 'topic4', 
-    author: mockUsers.find(u => u.id === 'user7')!, 
-    content: '@RetroGamer, bence her ikisi de farklı oyun tarzlarına hitap ediyor. Elementalist saf hasar üzerine kurulu, Necromancer ise daha çok kontrol ve summon üzerine. Kişisel tercihim Elementalist yönünde oldu.',
-    createdAt: new Date(2024, 7, 18, 11, 30, 0).toISOString(), 
-    likes: 25,
+    id: 'post-fps-1-2',
+    topicId: 'topic-fps-1',
+    author: gamerGodUser,
+    content: '> **PixelPrincess yazdı:**\n> FPS oyunlarında daha iyi nişan almak için ne gibi antrenmanlar yapıyorsunuz? Aim Lab kullanan var mı?\n\nAim Lab kesinlikle faydalı! Ayrıca oyun içi pratik modlarını ve düşük hassasiyette oynamayı da öneririm.',
+    createdAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 22,
+    isSolution: true,
+    quotedPostId: 'post-fps-1-1',
   },
   {
-    id: 'post27',
-    topicId: 'topic5', 
-    author: mockUsers.find(u => u.id === 'user23')!, 
-    content: 'RTX 3050 yerine biraz daha bütçe ayırıp RTX 3060 veya RX 6600 XT almak uzun vadede daha iyi olmaz mı? Özellikle 1080p\'de yüksek ayarlarda oynamak için.',
-    createdAt: new Date(2024, 7, 18, 14, 0, 0).toISOString(), 
-    likes: 19,
+    id: 'post-rpg-1-1',
+    topicId: 'topic-rpg-1',
+    author: rpgQueenUser,
+    content: 'Hangi RPG karakteri sizi en çok etkiledi ve neden? Benim için Witcher serisinden Geralt of Rivia unutulmaz.',
+    createdAt: new Date(now - 18 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 45,
   },
   {
-    id: 'post28',
-    topicId: 'topic6', 
-    author: mockUsers.find(u => u.id === 'user24')!, 
-    content: 'Paradox Interactive\'in oyunlarını (Crusader Kings, Europa Universalis gibi) da unutmamak lazım. Derinlik ve tekrar oynanabilirlik açısından harikalar.',
-    createdAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), 
-    likes: 35,
-  },
-  {
-    id: 'post29',
-    topicId: 'topic7', 
-    author: mockUsers.find(u => u.id === 'user26')!, 
-    content: 'Benim için Game Pass faktörü Xbox\'ı bir adım öne çıkarıyor. Sürekli yeni oyunlar deneme fırsatı sunması çok iyi.',
-    createdAt: new Date(2024, 7, 18, 15, 15, 0).toISOString(), 
-    likes: 40,
-  },
-  {
-    id: 'post30',
-    topicId: 'topic9', 
-    author: mockUsers.find(u => u.id === 'user3')!, 
-    content: 'Super Mario World ve Chrono Trigger benim için hala efsane! Arada bir açıp oynuyorum.',
-    createdAt: new Date(2024, 7, 19, 14, 30, 0).toISOString(), 
-    likes: 28,
-  },
-  {
-    id: 'post31',
-    topicId: 'topic10', 
-    author: mockUsers.find(u => u.id === 'user8')!, 
-    content: 'Peki ya Godot Engine? Özellikle 2D için son zamanlarda çok popülerleştiğini duyuyorum.',
-    createdAt: new Date(2024, 7, 18, 16, 30, 0).toISOString(), 
-    likes: 20,
-  },
-  {
-    id: 'post32',
-    topicId: 'topic11', 
-    author: mockUsers.find(u => u.id === 'user4')!, 
-    content: 'Bence iyi bir FPS oyununda vuruş hissi (hit registration) ve akıcı hareket sistemi çok önemli. Titanfall 2 bu konuda zirveydi.',
-    createdAt: new Date(2024, 7, 18, 20, 15, 0).toISOString(), 
+    id: 'post-rpg-1-2',
+    topicId: 'topic-rpg-1',
+    author: storySeekerUser,
+    content: 'Mass Effect serisindeki Komutan Shepard! Özellikle Paragon seçimleriyle oynadığımda çok bağ kurmuştum.',
+    createdAt: new Date(now - 17 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 33,
   },
   {
-    id: 'post33',
-    topicId: 'topic12', 
-    author: mockUsers.find(u => u.id === 'user31')!, 
-    content: 'Yeni gemi tasarımları ve özelleştirme seçenekleri de gelmiş, hemen denemem lazım!',
-    createdAt: new Date(2024, 7, 18, 17, 45, 0).toISOString(), 
-    likes: 15,
+    id: 'post-strateji-1-1',
+    topicId: 'topic-strateji-1',
+    author: strategyKingUser,
+    content: 'Strateji oyunlarında zafer için en önemli faktör nedir? Ekonomi mi, askeri güç mü, yoksa diplomasi mi?',
+    createdAt: new Date(now - 20 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 28,
   },
   {
-    id: 'post34',
-    topicId: 'topic16', 
-    author: mockUsers.find(u => u.id === 'user18')!, 
-    content: 'Karakter gelişiminde sadece istatistikler değil, hikaye ile entegrasyonu da çok önemli bence. Karakterimizin yaptığı seçimler gelişimini etkilemeli.',
-    createdAt: new Date(2024, 7, 18, 19, 0, 0).toISOString(), 
-    likes: 22,
+    id: 'post-strateji-1-2',
+    topicId: 'topic-strateji-1',
+    author: gamerGodUser,
+    content: 'Bence duruma göre değişir ama güçlü bir ekonomi genellikle diğer her şeyin temelini oluşturur.',
+    createdAt: new Date(now - 19 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 19,
   },
   {
-    id: 'post35',
-    topicId: 'topic23', 
-    author: mockUsers.find(u => u.id === 'user2')!, 
-    content: '> **StorySeeker yazdı:**\n> Arkadaşlar, yeni çıkan bağımsız RPG oyunu "Aetherium: Echoes of the Void" oyununu denedim ve kesinlikle bayıldım!\n\nİncelemeni okudum @StorySeeker, harika olmuş! Oyunu hemen istek listeme ekledim.',
-    createdAt: new Date(2024, 7, 19, 12, 0, 0).toISOString(), 
-    likes: 10,
-    quotedPostId: 'post15'
+    id: 'post-pc-1-1',
+    topicId: 'topic-pc-1',
+    author: hardwareGuruUser,
+    content: 'Oyun bilgisayarınız için bir sonraki donanım yükseltmeniz ne olacak? Ben yeni bir ekran kartı düşünüyorum.',
+    createdAt: new Date(now - 25 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 50,
   },
-   {
-    id: 'post36',
-    topicId: 'topic2', 
-    author: mockUsers.find(u => u.id === 'user35')!, 
-    content: 'Helldivers 2\'de arkadaşlarımla zorlu bir görevi son saniyede tamamlamak kesinlikle bu yılki favori anılarımdan biriydi!',
-    createdAt: new Date(2024, 6, 17, 11, 20, 0).toISOString(),
+  {
+    id: 'post-pc-1-2',
+    topicId: 'topic-pc-1',
+    author: cyberNinjaUser,
+    content: 'Kesinlikle daha hızlı bir NVMe SSD! Yükleme süreleri canımı sıkmaya başladı.',
+    createdAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 35,
+  },
+  {
+    id: 'post-konsol-1-1',
+    topicId: 'topic-konsol-1',
+    author: eSportsNutUser,
+    content: 'PS5 ve Xbox Series X\'te geriye uyumluluk özelliği sayesinde hangi eski oyunları tekrar oynuyorsunuz?',
+    createdAt: new Date(now - 22 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 20,
+  },
+  {
+    id: 'post-mobil-1-1',
+    topicId: 'topic-mobil-1',
+    author: mobileMasterUser,
+    content: 'Reklamsız, gerçekten keyif veren mobil oyun önerilerinizi bekliyorum. Tür fark etmez!',
+    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 40,
+  },
+  {
+    id: 'post-retro-1-1',
+    topicId: 'topic-retro-1',
+    author: retroGamerUser,
+    content: 'Atari salonlarında en çok hangi oyuna jeton harcardınız? Benim favorim Street Fighter II idi!',
+    createdAt: new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 25,
+  },
+  {
+    id: 'post-gelistirme-1-1',
+    topicId: 'topic-gelistirme-1',
+    author: modMakerUser,
+    content: 'Oyun geliştirmeye yeni başlıyorum. Unity mi Unreal Engine mi daha iyi bir başlangıç olur? Basit bir 2D platform oyunu yapmak istiyorum.',
+    createdAt: new Date(now - 35 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 55,
   },
   {
-    id: 'post37',
-    topicId: 'topic1',
-    author: mockUsers.find(u => u.id === 'user4')!,
-    content: 'Harika bir topluluk! Katıldığım için mutluyum.',
-    createdAt: new Date(2024, 7, 18, 9,0,0).toISOString(),
-    likes: 5,
+    id: 'post-espor-1-1',
+    topicId: 'topic-espor-1',
+    author: eSportsNutUser,
+    content: 'Türkiye\'deki e-spor takımlarından hangilerini destekliyorsunuz ve neden?',
+    createdAt: new Date(now - 40 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 30,
   },
   {
-    id: 'post38',
-    topicId: 'topic23',
-    author: mockUsers.find(u => u.id === 'user7')!,
-    content: 'Aetherium gerçekten de yılın sürprizlerinden biri olabilir. İndirimleri takip ediyorum!',
-    createdAt: new Date(2024, 6, 18, 10,15,0).toISOString(),
-    likes: 7,
+    id: 'post-haber-1-1',
+    topicId: 'topic-haber-1',
+    author: gamerGodUser,
+    content: 'İddialara göre Rockstar Games, GTA 6 için yeni bir fragman yayınlamaya hazırlanıyor! Detaylar ve söylentiler burada.',
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 70,
   },
   {
-    id: 'post39',
-    topicId: 'topic4',
-    author: mockUsers.find(u => u.id === 'user12')!,
-    content: 'Mystic Realms\'de Necromancer build\'i deneyen var mı? PvP\'de nasıl performans gösteriyor merak ediyorum.',
-    createdAt: new Date(2024, 6, 18, 11,30,0).toISOString(),
-    likes: 11,
+    id: 'post-rehber-1-1',
+    topicId: 'topic-rehber-1',
+    author: pixelPrincessUser,
+    content: 'Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde!',
+    createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 90,
   },
   {
-    id: 'post40',
-    topicId: 'topic3',
-    author: mockUsers.find(u => u.id === 'user21')!,
-    content: 'CyberRush\'ın yeni yamasıyla gelen performans iyileştirmeleri gerçekten fark ediliyor. Artık daha akıcı!',
-    createdAt: new Date(2024, 6, 18, 12,45,0).toISOString(),
-    likes: 9,
+    id: 'post-valorant-yeni-harita-1',
+    topicId: 'topic-valorant-yeni-harita',
+    author: gamerGodUser,
+    content: 'Valorant\'ın yeni haritası Abyss hakkındaki ilk izlenimlerim: Karmaşık ama eğlenceli! Sizin düşünceleriniz neler?',
+    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 40,
   },
   {
-    id: 'post41',
-    topicId: 'topic5',
-    author: mockUsers.find(u => u.id === 'user26')!,
-    content: 'PC toplama konusunda RAM hızları ne kadar önemli? 3200 MHz ile 3600 MHz arasında büyük fark olur mu?',
-    createdAt: new Date(2024, 6, 18, 14,0,0).toISOString(),
-    likes: 6,
+    id: 'post-lol-meta-analizi-1',
+    topicId: 'topic-lol-meta-analizi',
+    author: strategyKingUser,
+    content: 'Son yamadan sonra orta koridorda hangi şampiyonlar öne çıkıyor? Detaylı bir meta analizi ve şampiyon önerileri.',
+    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 35,
+  },
+   {
+    id: 'post23', // Existing post, ensure it's linked if part of a demo topic
+    topicId: 'topic3', 
+    author: pixelPrincessUser, 
+    content: 'Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(), // Updated date
+    likes: 22,
   },
   {
-    id: 'post42',
-    topicId: 'topic7',
-    author: mockUsers.find(u => u.id === 'user30')!,
-    content: 'PS5\'in DualSense kontrolcüsü gerçekten oyun deneyimini farklı bir boyuta taşıyor bence.',
-    createdAt: new Date(2024, 6, 18, 15,15,0).toISOString(),
-    likes: 14,
+    id: 'post24', // Existing post
+    topicId: 'topic3', 
+    author: cyberNinjaUser, 
+    content: '> **PixelPrincess yazdı:**\n> Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.\n\nEvet, yeni görevler oldukça sürükleyici! Özellikle karakter etkileşimleri çok hoşuma gitti.',
+    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),  // Updated date
+    likes: 18,
+    quotedPostId: 'post23'
   },
-  {
-    id: 'post43',
-    topicId: 'topic10',
-    author: mockUsers.find(u => u.id === 'user18')!,
-    content: 'Oyun geliştirmede ses tasarımı hakkında daha fazla kaynak ve tartışma görmek isterim.',
-    createdAt: new Date(2024, 6, 18, 16,30,0).toISOString(),
-    likes: 8,
-  },
-  {
-    id: 'post44',
-    topicId: 'topic12',
-    author: mockUsers.find(u => u.id === 'user34')!,
-    content: 'Star Voyager Online\'da hangi fraksiyonu seçtiniz? Ben galaktik imparatorluğa katıldım!',
-    createdAt: new Date(2024, 6, 18, 17,45,0).toISOString(),
-    likes: 5,
-  },
-  {
-    id: 'post45',
-    topicId: 'topic16',
-    author: mockUsers.find(u => u.id === 'user37')!,
-    content: 'RPG oyunlarında seçimlerin hikayeye etkisi benim için en önemli unsur.',
-    createdAt: new Date(2024, 6, 18, 19,0,0).toISOString(),
-    likes: 10,
-  },
-  {
-    id: 'post46',
-    topicId: 'topic11',
-    author: mockUsers.find(u => u.id === 'user40')!,
-    content: 'Apex Legends\'daki ping sistemi hala diğer FPS oyunları için bir standart olmalı.',
-    createdAt: new Date(2024, 6, 18, 20,15,0).toISOString(),
-    likes: 12,
-  },
-  {
-    id: 'post47',
-    topicId: 'topic1',
-    author: mockUsers.find(u => u.id === 'user43')!,
-    content: 'Selamlar, SigmaScribe ben. Forumda güzel tartışmalar dönüyor gibi, takipteyim!',
-    createdAt: new Date(2024, 7, 19, 9,30,0).toISOString(),
-    likes: 3,
-  },
-  {
-    id: 'post48',
-    topicId: 'topic2',
-    author: mockUsers.find(u => u.id === 'user45')!,
-    content: 'Benim için bu yılki en iyi oyun anı, Stardew Valley\'de ilk dev mahsulümü almak oldu. Küçük ama tatmin edici!',
-    createdAt: new Date(2024, 6, 19, 10,45,0).toISOString(),
-    likes: 17,
-  },
-  {
-    id: 'post49',
-    topicId: 'topic23',
-    author: mockUsers.find(u => u.id === 'user47')!,
-    content: 'Aetherium\'u kesinlikle deneyeceğim. Bağımsız yapımlara her zaman destek olmak lazım.',
-    createdAt: new Date(2024, 6, 19, 12,0,0).toISOString(),
-    likes: 6,
-  },
-  {
-    id: 'post50',
-    topicId: 'topic19',
-    author: mockUsers.find(u => u.id === 'user50')!,
-    content: 'eFootball\'un mobil versiyonu şaşırtıcı derecede iyi. Konsoldaki kadar olmasa da keyif veriyor.',
-    createdAt: new Date(2024, 7, 19, 13, 15, 0).toISOString(),
-    likes: 8,
-  },
-  {
-    id: 'post51',
-    topicId: 'topic9',
-    author: mockUsers.find(u => u.id === 'user52')!,
-    content: 'Retro oyunlardan Monkey Island serisinin yeri bende ayrıdır. O mizah, o bulmacalar...',
-    createdAt: new Date(2024, 6, 19, 14,30,0).toISOString(),
-    likes: 11,
-  }
 ];
 
 export const mockContests: Contest[] = [
@@ -1211,20 +882,22 @@ export const rankSets: RankSet[] = [
 
 // API-like functions
 export const getCategories = async (): Promise<Category[]> => {
-  // Calculate topic and post counts for parent categories
   const calculateCounts = (category: Category): Category => {
+    let directTopicCount = mockTopics.filter(t => t.categoryId === category.id).length;
+    let directPostCount = mockTopics
+      .filter(t => t.categoryId === category.id)
+      .reduce((sum, topic) => sum + (mockPosts.filter(p => p.topicId === topic.id).length || 0), 0);
+
     if (category.subCategories && category.subCategories.length > 0) {
-      let totalTopicCount = 0;
-      let totalPostCount = 0;
       const processedSubCategories = category.subCategories.map(sub => {
         const processedSub = calculateCounts(sub);
-        totalTopicCount += processedSub.topicCount;
-        totalPostCount += processedSub.postCount;
+        directTopicCount += processedSub.topicCount; // Add subcategory topic counts to parent
+        directPostCount += processedSub.postCount;   // Add subcategory post counts to parent
         return processedSub;
       });
-      return { ...category, topicCount: totalTopicCount, postCount: totalPostCount, subCategories: processedSubCategories };
+      return { ...category, topicCount: directTopicCount, postCount: directPostCount, subCategories: processedSubCategories };
     }
-    return category;
+    return { ...category, topicCount: directTopicCount, postCount: directPostCount };
   };
   const categoriesWithCounts = mockCategories.map(calculateCounts);
   return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 100));
@@ -1232,7 +905,7 @@ export const getCategories = async (): Promise<Category[]> => {
 
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  const categoriesWithCounts = await getCategories();
+  const categoriesWithCounts = await getCategories(); // Ensure counts are calculated first
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -1248,33 +921,15 @@ export const getCategoryBySlug = async (slug: string): Promise<Category | undefi
 
 
 export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]> => {
-  const allCategories = await getCategories();
-  let relevantCategoryIds: string[] = [categoryId];
-
-  // Function to find all subcategory IDs recursively
-  const findSubCategoryIds = (catId: string, allCats: Category[]): string[] => {
-    let ids: string[] = [];
-    const parentCat = allCats.find(c => c.id === catId);
-    if (parentCat && parentCat.subCategories) {
-      for (const subCat of parentCat.subCategories) {
-        ids.push(subCat.id);
-        ids = ids.concat(findSubCategoryIds(subCat.id, subCat.subCategories || [])); // Pass subCat.subCategories or empty array
-      }
-    }
-    return ids;
-  };
-
-  const categoryToList = allCategories.find(c => c.id === categoryId) || 
-                        allCategories.flatMap(c => c.subCategories || []).find(sc => sc.id === categoryId);
-
-  if (categoryToList && categoryToList.subCategories && categoryToList.subCategories.length > 0) {
-     relevantCategoryIds = relevantCategoryIds.concat(findSubCategoryIds(categoryId, allCategories));
-  }
-
-
-  const filteredTopics = mockTopics.filter(topic => relevantCategoryIds.includes(topic.categoryId))
-    .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
-
+  // This function correctly returns topics *directly* in the given categoryId.
+  // The CategoryList component handles showing topics from subcategories if needed,
+  // or the calling page logic should aggregate topics from parent and subcategories.
+  const filteredTopics = mockTopics.filter(topic => topic.categoryId === categoryId)
+    .sort((a, b) => {
+      if (a.isPinned && !b.isPinned) return -1;
+      if (!a.isPinned && b.isPinned) return 1;
+      return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime();
+    });
   return new Promise(resolve => setTimeout(() => resolve(filteredTopics), 100));
 };
 
@@ -1287,7 +942,13 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockTopics.find(topic => topic.id === topicId)), 50));
+  // Ensure topic's postCount is up-to-date before returning
+  const topic = mockTopics.find(t => t.id === topicId);
+  if (topic) {
+    const relevantPosts = mockPosts.filter(post => post.topicId === topic.id);
+    topic.postCount = relevantPosts.length; // Update postCount
+  }
+  return new Promise(resolve => setTimeout(() => resolve(topic), 50));
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
@@ -1409,7 +1070,7 @@ export const flattenCategoriesForSelect = (categories: Category[], depth = 0): {
 
 // New helper for TopicPage's "Move Topic" Dialog
 export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: string; name: string; depth: number }[]> => {
-  const allCategories = await getCategories();
+  const allCategories = await getCategories(); // This will have calculated counts.
   return flattenCategoriesForSelect(allCategories);
 };
 
@@ -1431,37 +1092,15 @@ mockTopics.forEach(topic => {
     topic.lastReplyAuthorId = lastReply.author.id; 
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
+    // If no posts, use topic creation time for lastReplyAt and topic title for snippet
     topic.lastReplyAt = topic.createdAt; 
-    topic.firstPostSnippet = topic.title; 
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
     topic.likeCount = 0; 
   }
   topic.postCount = relevantPosts.length; 
 });
     
-
-// Update topic counts for all categories including subcategories
-const updateCategoryCounts = (categories: Category[]): void => {
-  categories.forEach(category => {
-    if (category.subCategories && category.subCategories.length > 0) {
-      updateCategoryCounts(category.subCategories);
-      category.topicCount = category.subCategories.reduce((sum, subCat) => sum + subCat.topicCount, 0);
-      category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
-
-    } else {
-      const topicsInCat = mockTopics.filter(t => t.categoryId === category.id);
-      category.topicCount = topicsInCat.length;
-      category.postCount = topicsInCat.reduce((sum, topic) => sum + (topic.postCount || 0), 0);
-    }
-  });
-};
-updateCategoryCounts(mockCategories);
-
-const recalculateParentPostCounts = (categories: Category[]): void => {
-  categories.forEach(category => {
-    if (category.subCategories && category.subCategories.length > 0) {
-      recalculateParentPostCounts(category.subCategories); 
-      category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
-    }
-  });
-};
-recalculateParentPostCounts(mockCategories);
+// Note: The Category count calculation is now primarily handled within getCategories.
+// The explicit calls to updateCategoryCounts and recalculateParentPostCounts were removed
+// as they were redundant and could lead to inconsistencies if not perfectly ordered.
+// getCategories should be the single source of truth for category counts.
