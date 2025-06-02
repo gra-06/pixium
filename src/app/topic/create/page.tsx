@@ -1,3 +1,4 @@
+
 import CreateTopicForm from '@/components/forum/CreateTopicForm';
 import { getCategories } from '@/lib/placeholder-data';
 import type { Category } from '@/types';

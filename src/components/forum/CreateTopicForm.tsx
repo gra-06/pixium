@@ -17,7 +17,7 @@ import { PlusCircle, Send } from 'lucide-react';
 
 const topicSchema = z.object({
   title: z.string().min(5, { message: "Başlık en az 5 karakter olmalıdır." }).max(100),
-  categoryId: z.string({ required_error: "Lütfen bir kategori seçin." }),
+  categoryId: z.string({ required_error: "Lütfen bir kategori seçin." }).min(1, { message: "Lütfen bir kategori seçin." }),
   content: z.string().min(20, { message: "İçerik en az 20 karakter olmalıdır." }).max(10000),
   tags: z.string().optional().transform(val => val ? val.split(',').map(tag => tag.trim()).filter(tag => tag) : []),
 });
@@ -27,7 +27,7 @@ type TopicFormValues = z.infer<typeof topicSchema>;
 interface CreateTopicFormProps {
   categories: { id: string; name: string; depth: number }[];
   initialCategoryId?: string;
-  initialTitle?: string; // Added to accept initialTitle
+  initialTitle?: string;
 }
 
 const CreateTopicForm = ({ categories, initialCategoryId, initialTitle }: CreateTopicFormProps) => {
@@ -39,7 +39,7 @@ const CreateTopicForm = ({ categories, initialCategoryId, initialTitle }: Create
   const form = useForm<TopicFormValues>({
     resolver: zodResolver(topicSchema),
     defaultValues: {
-      title: initialTitle || '', // Use initialTitle if provided
+      title: initialTitle || '',
       categoryId: initialCategoryId || '',
       content: '',
       tags: [],
