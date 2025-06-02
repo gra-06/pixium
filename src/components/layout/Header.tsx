@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, LayoutDashboard } from 'lucide-react';
+import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, LayoutDashboard, Component } from 'lucide-react'; // Added Component
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -51,6 +51,7 @@ const Header = () => {
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Üyeler', icon: Users },
     { href: '/platform-features', label: 'Platform Özellikleri', icon: LayoutDashboard },
+    { href: '/ux-ui-features', label: 'UX/UI Özellikleri', icon: Component },
   ];
   
   const adminNavItems: NavItem[] = [
