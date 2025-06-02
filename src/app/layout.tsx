@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import CookieConsentBanner from '@/components/layout/CookieConsentBanner'; // Import
 
 export const metadata: Metadata = {
   title: 'Nexus Hub - Oyuncu Topluluğu',
@@ -28,6 +29,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <CookieConsentBanner /> {/* Add banner here */}
         <Toaster />
       </body>
     </html>
