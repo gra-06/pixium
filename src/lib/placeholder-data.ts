@@ -1,10 +1,21 @@
 
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban } from 'lucide-react';
 
 const Car = LucideCarIcon || Gamepad2;
 
 export const mockUsers: User[] = [
+  {
+    id: 'userDebugger', // New user for debugging
+    username: 'DebuggerUser',
+    avatarUrl: 'https://placehold.co/160x160.png?text=DB',
+    dataAiHint: 'debugger avatar',
+    points: 10,
+    badges: [],
+    role: 'user',
+    rank: 'Acemi Kaşif',
+    createdAt: new Date().toISOString(),
+  },
   {
     id: 'userReviewer',
     username: 'ReviewerPerson',
@@ -92,7 +103,6 @@ export const mockUsers: User[] = [
     totalPosts: 5,
     totalTopics: 1,
   },
-  // Adding more users
   { id: 'user4', username: 'CyberNinja', points: 2300, 
     badges: [
         {id: 'badge-active', name: 'Aktif Katılımcı', icon: 'MessageSquare', description: 'Düzenli olarak katkıda bulunuyor.'},
@@ -167,14 +177,30 @@ export const mockUsers: User[] = [
   { id: 'user53', username: 'JustAUser53', points: 250, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 7, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=U53', dataAiHint: 'simple avatar', totalPosts: 8, totalTopics: 1 },
 ];
 
+const userDebugger = mockUsers.find(u => u.id === 'userDebugger')!;
+const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!;
+const gamerGodUser = mockUsers.find(u => u.id === 'user1')!;
+const pixelPrincessUser = mockUsers.find(u => u.id === 'user2')!;
+const noobMasterUser = mockUsers.find(u => u.id === 'user3')!;
+const cyberNinjaUser = mockUsers.find(u => u.id === 'user4')!;
+const retroGamerUser = mockUsers.find(u => u.id === 'user5')!;
+const strategyKingUser = mockUsers.find(u => u.id === 'user6')!;
+const rpgQueenUser = mockUsers.find(u => u.id === 'user7')!;
+const hardwareGuruUser = mockUsers.find(u => u.id === 'user14')!;
+const storySeekerUser = mockUsers.find(u => u.id === 'user15')!;
+const modMakerUser = mockUsers.find(u => u.id === 'user16')!;
+const eSportsNutUser = mockUsers.find(u => u.id === 'user12')!;
+const mobileMasterUser = mockUsers.find(u => u.id === 'user10')!;
+
+
 export const mockCategories: Category[] = [
   {
     id: 'cat-genel',
     name: 'Genel Tartışma',
     description: 'Oyunlarla ilgili her şey hakkında konuşun, haberleri paylaşın!',
     slug: 'genel-tartisma',
-    topicCount: 0, // Recalculated
-    postCount: 0,  // Recalculated
+    topicCount: 0, 
+    postCount: 0,  
     icon: MessageSquare,
   },
   {
@@ -354,23 +380,21 @@ export const mockCategories: Category[] = [
   },
 ];
 
-const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!;
-const gamerGodUser = mockUsers.find(u => u.id === 'user1')!;
-const pixelPrincessUser = mockUsers.find(u => u.id === 'user2')!;
-const noobMasterUser = mockUsers.find(u => u.id === 'user3')!;
-const cyberNinjaUser = mockUsers.find(u => u.id === 'user4')!;
-const retroGamerUser = mockUsers.find(u => u.id === 'user5')!;
-const strategyKingUser = mockUsers.find(u => u.id === 'user6')!;
-const rpgQueenUser = mockUsers.find(u => u.id === 'user7')!;
-const hardwareGuruUser = mockUsers.find(u => u.id === 'user14')!;
-const storySeekerUser = mockUsers.find(u => u.id === 'user15')!;
-const modMakerUser = mockUsers.find(u => u.id === 'user16')!;
-const eSportsNutUser = mockUsers.find(u => u.id === 'user12')!;
-const mobileMasterUser = mockUsers.find(u => u.id === 'user10')!;
-
 const now = Date.now();
 
 export const mockTopics: Topic[] = [
+  {
+    id: 'topic-debug-test', // New test topic
+    title: 'Hata Ayıklama Test Konusu - Lütfen Bu Konuya Girin',
+    categoryId: 'cat-genel',
+    author: userDebugger,
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
+    lastReplyAt: new Date(now - 30 * 60 * 1000).toISOString(), // 30 mins ago
+    postCount: 0, // will be recalculated
+    viewCount: 5,
+    tags: ['test', 'debug', 'görünürlük'],
+    isFeatured: true,
+  },
   {
     id: 'topicReview',
     title: 'İnceleme için Yeni Konu: Zaman Akışı Görünümü',
@@ -419,7 +443,6 @@ export const mockTopics: Topic[] = [
     viewCount: 1220,
     tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
-  // ... (existing topics with updated lastReplyAt if needed) ...
   {
     id: 'topic-aksiyon-1',
     title: 'En İyi Aksiyon & Macera Oyunları Hangileri?',
@@ -437,6 +460,15 @@ export const mockTopics: Topic[] = [
     createdAt: new Date(now - 12 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
     postCount: 0, viewCount: 220, tags: ['fps', 'rehber', 'nişan alma'],
+  },
+  {
+    id: 'topic-fps-crosshair', // New topic for FPS category
+    title: 'En İyi Crosshair Ayarları Nelerdir? (Valorant, CS2)',
+    categoryId: 'tur-fps',
+    author: cyberNinjaUser,
+    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 180, tags: ['crosshair', 'valorant', 'cs2', 'ayarlar'],
   },
   {
     id: 'topic-rpg-1',
@@ -464,6 +496,15 @@ export const mockTopics: Topic[] = [
     createdAt: new Date(now - 25 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
     postCount: 0, viewCount: 450, tags: ['pc', 'donanım', 'yükseltme', 'performans'], isFeatured: true
+  },
+  {
+    id: 'topic-pc-monitor', // New topic for PC category
+    title: '2024 İçin İdeal F/P Oyuncu Monitörü Önerileri',
+    categoryId: 'platform-pc',
+    author: hardwareGuruUser,
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 250, tags: ['monitör', 'oyuncu', 'tavsiye', 'fiyat-performans'],
   },
   {
     id: 'topic-konsol-1',
@@ -521,7 +562,7 @@ export const mockTopics: Topic[] = [
   },
   {
     id: 'topic-rehber-1',
-    title: 'En Zor Boss\'u Kesmek İçin Kapsamlı Rehber',
+    title: 'En Zor Boss\'u Kesmek İçin Kapsamlı Rehber (Elden Ring Örneği)',
     categoryId: 'cat-rehberler',
     author: pixelPrincessUser,
     createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
@@ -550,6 +591,31 @@ export const mockTopics: Topic[] = [
 
 export const mockPosts: Post[] = [
   {
+    id: 'post-debug-test-1', // Post for the new test topic
+    topicId: 'topic-debug-test',
+    author: userDebugger,
+    content: 'Bu, hata ayıklama için oluşturulmuş basit bir test konusunun ilk gönderisidir. Umarım bu sefer konu detayları doğru yüklenir!',
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
+    likes: 2,
+  },
+  {
+    id: 'post-debug-test-2',
+    topicId: 'topic-debug-test',
+    author: gamerGodUser,
+    content: 'Test konusuna bir cevap yazıyorum. Bakalım zaman akışında nasıl görünecek.',
+    createdAt: new Date(now - 45 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  {
+    id: 'post-debug-test-3',
+    topicId: 'topic-debug-test',
+    author: pixelPrincessUser,
+    content: '> **DebuggerUser yazdı:**\n> Bu, hata ayıklama için oluşturulmuş basit bir test konusunun ilk gönderisidir.\n\nAlıntılama da çalışıyor mu diye kontrol ediyorum!',
+    createdAt: new Date(now - 30 * 60 * 1000).toISOString(),
+    likes: 3,
+    quotedPostId: 'post-debug-test-1'
+  },
+  {
     id: 'postReview1',
     topicId: 'topicReview',
     author: reviewerUser,
@@ -565,6 +631,14 @@ export const mockPosts: Post[] = [
     createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
     likes: 2,
     quotedPostId: 'postReview1',
+  },
+  {
+    id: 'postReview3',
+    topicId: 'topicReview',
+    author: pixelPrincessUser,
+    content: 'Yeni zaman akışı görünümü çok daha modern ve kullanışlı olmuş. Beğendim!',
+    createdAt: new Date(now - 50 * 60 * 1000).toISOString(),
+    likes: 7,
   },
   {
     id: 'post1',
@@ -584,6 +658,14 @@ export const mockPosts: Post[] = [
     quotedPostId: 'post1'
   },
   {
+    id: 'post2_1', // Additional reply to topic1
+    topicId: 'topic1',
+    author: noobMasterUser,
+    content: 'Merhaba herkese! Yeni üyeyim, umarım güzel vakit geçiririz.',
+    createdAt: new Date(2023, 0, 16, 9, 0, 0).toISOString(),
+    likes: 10,
+  },
+  {
     id: 'post3',
     topicId: 'topic2',
     author: pixelPrincessUser,
@@ -598,6 +680,31 @@ export const mockPosts: Post[] = [
     content: "Kesinlikle Baldur's Gate 3'ün ana hikayesini bitirmek. Ne epik bir yolculuktu! Karakterler, hikaye, her şey mükemmeldi.",
     createdAt: new Date(now - 199 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 118,
+  },
+  {
+    id: 'post_cyberrush_1',
+    topicId: 'topic3',
+    author: cyberNinjaUser,
+    content: 'CyberRush 2088 için yeni yama (2.5) yayında! Yeni özellikler ve hata düzeltmeleri hakkındaki düşünceleriniz neler? Bence araç kullanımı çok daha iyi olmuş.',
+    createdAt: new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 70,
+  },
+  {
+    id: 'post_cyberrush_2',
+    topicId: 'topic3',
+    author: pixelPrincessUser,
+    content: 'Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 22,
+  },
+  {
+    id: 'post_cyberrush_3',
+    topicId: 'topic3',
+    author: gamerGodUser,
+    content: '> **PixelPrincess yazdı:**\n> Yama 2.5 ile gelen yeni görevleri deneyen oldu mu?\n\nEvet, yeni görevler oldukça sürükleyici! Özellikle karakter etkileşimleri çok hoşuma gitti.',
+    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 18,
+    quotedPostId: 'post_cyberrush_2'
   },
   {
     id: 'post-aksiyon-1-1',
@@ -632,6 +739,31 @@ export const mockPosts: Post[] = [
     likes: 22,
     isSolution: true,
     quotedPostId: 'post-fps-1-1',
+  },
+  {
+    id: 'post-fps-crosshair-1', // New post for new topic
+    topicId: 'topic-fps-crosshair',
+    author: cyberNinjaUser,
+    content: 'Selam millet! Valorant ve CS2 gibi oyunlarda kullandığınız en iyi crosshair ayarlarını paylaşabilir misiniz? Benimki nokta şeklinde ama farklı şeyler denemek istiyorum.',
+    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 15,
+  },
+  {
+    id: 'post-fps-crosshair-2',
+    topicId: 'topic-fps-crosshair',
+    author: gamerGodUser,
+    content: 'Valorant için `0;P;c;1;h;0;f;0;0l;4;0o;0;0a;1;0f;0;1b;0` kullanıyorum, küçük ve net.',
+    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000 - 10000).toISOString(),
+    likes: 8,
+  },
+  {
+    id: 'post-fps-crosshair-3',
+    topicId: 'topic-fps-crosshair',
+    author: pixelPrincessUser,
+    content: '> **GamerGod yazdı:**\n> Valorant için `0;P;c;1;h;0;f;0;0l;4;0o;0;0a;1;0f;0;1b;0` kullanıyorum, küçük ve net.\n\nTeşekkürler! Ben de daha çok statik crosshair tercih ediyorum.',
+    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 5,
+    quotedPostId: 'post-fps-crosshair-2'
   },
   {
     id: 'post-rpg-1-1',
@@ -680,6 +812,30 @@ export const mockPosts: Post[] = [
     content: 'Kesinlikle daha hızlı bir NVMe SSD! Yükleme süreleri canımı sıkmaya başladı.',
     createdAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 35,
+  },
+  {
+    id: 'post-pc-monitor-1', // New post for new topic
+    topicId: 'topic-pc-monitor',
+    author: hardwareGuruUser,
+    content: 'Selamlar, 1080p veya 1440p çözünürlükte, yüksek yenileme hızına sahip (144Hz+) ve uygun fiyatlı oyuncu monitörü arıyorum. Önerileriniz nelerdir?',
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 20,
+  },
+  {
+    id: 'post-pc-monitor-2',
+    topicId: 'topic-pc-monitor',
+    author: gamerGodUser,
+    content: 'ASUS TUF Gaming VG27AQ modeline bakabilirsin. 1440p, 165Hz ve IPS panel. Fiyatı da makul sayılır.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000 - 20000).toISOString(),
+    likes: 12,
+  },
+  {
+    id: 'post-pc-monitor-3',
+    topicId: 'topic-pc-monitor',
+    author: cyberNinjaUser,
+    content: 'ViewSonic XG2431 de 1080p için harika bir seçenek, özellikle rekabetçi oyunlar için çok iyi tepki süresi var.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 7,
   },
   {
     id: 'post-konsol-1-1',
@@ -733,9 +889,26 @@ export const mockPosts: Post[] = [
     id: 'post-rehber-1-1',
     topicId: 'topic-rehber-1',
     author: pixelPrincessUser,
-    content: 'Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde!',
+    content: 'Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde! Gerçekten sabır isteyen bir savaş ama doğru strateji ile mümkün.',
     createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 90,
+  },
+  {
+    id: 'post-rehber-1-2',
+    topicId: 'topic-rehber-1',
+    author: noobMasterUser,
+    content: '> **PixelPrincess yazdı:**\n> Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde!\n\nBu rehber hayatımı kurtardı! Teşekkürler PixelPrincess!',
+    createdAt: new Date(now - 49 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 15,
+    quotedPostId: 'post-rehber-1-1'
+  },
+  {
+    id: 'post-rehber-1-3',
+    topicId: 'topic-rehber-1',
+    author: gamerGodUser,
+    content: 'Harika bir rehber olmuş, tebrikler! Ben de birkaç ekleme yapmak isterim...',
+    createdAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 25,
   },
   {
     id: 'post-valorant-yeni-harita-1',
@@ -752,23 +925,6 @@ export const mockPosts: Post[] = [
     content: 'Son yamadan sonra orta koridorda hangi şampiyonlar öne çıkıyor? Detaylı bir meta analizi ve şampiyon önerileri.',
     createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 35,
-  },
-   {
-    id: 'post23', // Existing post, ensure it's linked if part of a demo topic
-    topicId: 'topic3', 
-    author: pixelPrincessUser, 
-    content: 'Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.',
-    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(), // Updated date
-    likes: 22,
-  },
-  {
-    id: 'post24', // Existing post
-    topicId: 'topic3', 
-    author: cyberNinjaUser, 
-    content: '> **PixelPrincess yazdı:**\n> Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.\n\nEvet, yeni görevler oldukça sürükleyici! Özellikle karakter etkileşimleri çok hoşuma gitti.',
-    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),  // Updated date
-    likes: 18,
-    quotedPostId: 'post23'
   },
 ];
 
@@ -880,7 +1036,6 @@ export const rankSets: RankSet[] = [
 ];
 
 
-// API-like functions
 export const getCategories = async (): Promise<Category[]> => {
   const calculateCounts = (category: Category): Category => {
     let directTopicCount = mockTopics.filter(t => t.categoryId === category.id).length;
@@ -891,8 +1046,8 @@ export const getCategories = async (): Promise<Category[]> => {
     if (category.subCategories && category.subCategories.length > 0) {
       const processedSubCategories = category.subCategories.map(sub => {
         const processedSub = calculateCounts(sub);
-        directTopicCount += processedSub.topicCount; // Add subcategory topic counts to parent
-        directPostCount += processedSub.postCount;   // Add subcategory post counts to parent
+        directTopicCount += processedSub.topicCount; 
+        directPostCount += processedSub.postCount;   
         return processedSub;
       });
       return { ...category, topicCount: directTopicCount, postCount: directPostCount, subCategories: processedSubCategories };
@@ -905,7 +1060,7 @@ export const getCategories = async (): Promise<Category[]> => {
 
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  const categoriesWithCounts = await getCategories(); // Ensure counts are calculated first
+  const categoriesWithCounts = await getCategories(); 
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -921,9 +1076,6 @@ export const getCategoryBySlug = async (slug: string): Promise<Category | undefi
 
 
 export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]> => {
-  // This function correctly returns topics *directly* in the given categoryId.
-  // The CategoryList component handles showing topics from subcategories if needed,
-  // or the calling page logic should aggregate topics from parent and subcategories.
   const filteredTopics = mockTopics.filter(topic => topic.categoryId === categoryId)
     .sort((a, b) => {
       if (a.isPinned && !b.isPinned) return -1;
@@ -942,11 +1094,10 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  // Ensure topic's postCount is up-to-date before returning
   const topic = mockTopics.find(t => t.id === topicId);
   if (topic) {
     const relevantPosts = mockPosts.filter(post => post.topicId === topic.id);
-    topic.postCount = relevantPosts.length; // Update postCount
+    topic.postCount = relevantPosts.length; 
   }
   return new Promise(resolve => setTimeout(() => resolve(topic), 50));
 };
@@ -967,12 +1118,12 @@ export const searchTopics = async (
   categoryFilter?: string,
   tagFilter?: string,
   authorUsername?: string,
-  sortBy: string = 'alaka_duzeyi' // Default sort order
+  sortBy: string = 'alaka_duzeyi'
 ): Promise<Topic[]> => {
   const lowerQuery = query.toLowerCase().trim();
 
   let results = mockTopics.filter(topic => {
-    let matchesQuery = true; // Assume true if query is empty
+    let matchesQuery = true; 
 
     if (lowerQuery) {
       const titleMatch = topic.title.toLowerCase().includes(lowerQuery);
@@ -984,10 +1135,10 @@ export const searchTopics = async (
       matchesQuery = titleMatch || tagQueryMatch || authorQueryMatch || contentQueryMatch;
     }
 
-    if (categoryFilter && categoryFilter !== '_ALL_') { // Check for _ALL_
+    if (categoryFilter && categoryFilter !== '_ALL_') { 
       matchesQuery = matchesQuery && topic.categoryId === categoryFilter;
     }
-    if (tagFilter && tagFilter !== '_ALL_') { // Check for _ALL_
+    if (tagFilter && tagFilter !== '_ALL_') { 
       matchesQuery = matchesQuery && !!topic.tags?.includes(tagFilter);
     }
     if (authorUsername && authorUsername.trim()) {
@@ -996,7 +1147,6 @@ export const searchTopics = async (
     return matchesQuery;
   });
 
-  // Sorting logic
   switch (sortBy) {
     case 'tarih_yeni':
       results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
@@ -1032,12 +1182,11 @@ export const searchTopics = async (
                 (b.author.username.toLowerCase().includes(lowerQuery) ? 10 : 0);
 
             if (puanA !== puanB) {
-                return puanB - puanA; // Higher score first
+                return puanB - puanA; 
             }
-            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime(); // Then by date
+            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime(); 
         });
       } else {
-        // If no query and relevance is chosen, sort by most recent
         results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
       }
       break;
@@ -1056,7 +1205,6 @@ export const getAllRankSets = async (): Promise<RankSet[]> => {
 };
 
 
-// Helper function for hierarchical category select
 export const flattenCategoriesForSelect = (categories: Category[], depth = 0): { id: string; name: string; depth: number }[] => {
   const flattened: { id: string; name: string; depth: number }[] = [];
   for (const cat of categories) {
@@ -1068,13 +1216,11 @@ export const flattenCategoriesForSelect = (categories: Category[], depth = 0): {
   return flattened;
 };
 
-// New helper for TopicPage's "Move Topic" Dialog
 export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: string; name: string; depth: number }[]> => {
-  const allCategories = await getCategories(); // This will have calculated counts.
+  const allCategories = await getCategories(); 
   return flattenCategoriesForSelect(allCategories);
 };
 
-// Populate last reply snippets, first post snippets, and like counts for topics
 mockTopics.forEach(topic => {
   const relevantPosts = mockPosts
     .filter(post => post.topicId === topic.id)
@@ -1092,7 +1238,6 @@ mockTopics.forEach(topic => {
     topic.lastReplyAuthorId = lastReply.author.id; 
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
-    // If no posts, use topic creation time for lastReplyAt and topic title for snippet
     topic.lastReplyAt = topic.createdAt; 
     topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
     topic.likeCount = 0; 
@@ -1100,7 +1245,5 @@ mockTopics.forEach(topic => {
   topic.postCount = relevantPosts.length; 
 });
     
-// Note: The Category count calculation is now primarily handled within getCategories.
-// The explicit calls to updateCategoryCounts and recalculateParentPostCounts were removed
-// as they were redundant and could lead to inconsistencies if not perfectly ordered.
-// getCategories should be the single source of truth for category counts.
+
+    
