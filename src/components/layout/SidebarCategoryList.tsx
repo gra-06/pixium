@@ -44,29 +44,40 @@ export default async function SidebarCategoryList() {
     return <p className="px-3 text-sm text-muted-foreground">Kategori bulunamadı.</p>;
   }
 
-  // Grouping categories as per the image's sections (approximate)
-  // This is a simplified grouping. For a more robust solution, categories might need a 'group' field.
-  const mainCategories = categories.filter(c => ['Genel Tartışma', 'Teknik Destek', 'Rehberler & Çözümler'].includes(c.name));
-  const gameCategories = categories.filter(c => ['Oyuna Özel Merkezler', 'Retro Oyunlar', 'E-Spor Köşesi'].includes(c.name) || c.slug.startsWith('oyun-merkezleri')); // crude way to catch game hubs
-  const otherCategories = categories.filter(c => !mainCategories.includes(c) && !gameCategories.includes(c) && ['Klan & Takım Alımı'].includes(c.name)); // Example
-
-  const renderCategoryGroup = (title: string, cats: Category[]) => (
-    <div className="mb-3">
-      <h4 className="px-3 mb-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">{title}</h4>
-      <ul className="space-y-0.5">
-        {cats.map((category) => (
-          <CategoryItemDisplay key={category.id} category={category} level={0} />
-        ))}
-      </ul>
-    </div>
+  const mainCategories = categories.filter(c => 
+    ['Genel Tartışma', 'Teknik Destek', 'Rehberler & Çözümler'].includes(c.name)
   );
 
+  const gameCategories = categories.filter(c => 
+    ['Popüler Oyunlar ve Seriler', 'Retro Oyunlar', 'E-Spor Köşesi', 'Oyun Türleri', 'Oyun Platformları'].includes(c.name)
+  );
+  
+  const otherCategories = categories.filter(c => 
+    !mainCategories.some(mc => mc.id === c.id) && 
+    !gameCategories.some(gc => gc.id === c.id) &&
+    ['Klan & Takım Alımı'].includes(c.name) // Ensure only specific 'other' categories are included
+  );
+
+
+  const renderCategoryGroup = (title: string, cats: Category[]) => {
+    if (cats.length === 0) return null;
+    return (
+      <div className="mb-3">
+        <h4 className="px-3 mb-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">{title}</h4>
+        <ul className="space-y-0.5">
+          {cats.map((category) => (
+            <CategoryItemDisplay key={category.id} category={category} level={0} />
+          ))}
+        </ul>
+      </div>
+    );
+  };
+  
   return (
     <nav className="flex-grow overflow-y-auto">
       {renderCategoryGroup('Ana Kategoriler', mainCategories)}
       {renderCategoryGroup('Oyun Kategorileri', gameCategories)}
       {renderCategoryGroup('Diğer Kategoriler', otherCategories)}
-      {/* Add more groups if needed */}
     </nav>
   );
 }
