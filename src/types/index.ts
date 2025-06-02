@@ -8,6 +8,7 @@ export interface User {
   points: number;
   badges: Badge[];
   role: 'user' | 'moderator' | 'admin';
+  rank?: string; // Added for user rank/title
   createdAt: string;
   dataAiHint?: string; 
 }

@@ -1,7 +1,7 @@
 import type { User } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CalendarDays, Gamepad2, ExternalLink } from 'lucide-react';
+import { CalendarDays, Gamepad2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
@@ -12,6 +12,7 @@ interface UserProfileCardProps {
 }
 
 const UserProfileCard = ({ user }: UserProfileCardProps) => {
+  const roleText = user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Değerli Üye';
   return (
     <Card className="overflow-hidden shadow-xl">
       <div className="bg-gradient-to-r from-primary via-purple-500 to-accent h-32 md:h-40 relative">
@@ -29,8 +30,14 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
         </Avatar>
         <CardTitle className="font-headline text-4xl mt-4 text-primary">{user.username}</CardTitle>
         <CardDescription className="text-muted-foreground text-sm">
-          {user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Değerli Üye'}
+          {roleText}
         </CardDescription>
+        {user.rank && (
+          <div className="mt-1 flex items-center text-sm text-accent font-semibold">
+            <ShieldCheck className="h-4 w-4 mr-1.5" />
+            {user.rank}
+          </div>
+        )}
         <div className="mt-2">
           <PointsDisplay points={user.points} large />
         </div>

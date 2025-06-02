@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input'; // For potential search/filter later
-import { Users as UsersIcon, Star } from 'lucide-react';
+import { Users as UsersIcon, Star, ShieldCheck } from 'lucide-react';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 
 // This is a server component, so client-side filtering won't work directly here without re-fetching or client component.
@@ -42,7 +42,15 @@ export default async function UsersPage() {
               <Link href={`/profile/${user.id}`}>
                 <h3 className="font-headline text-xl text-foreground hover:text-primary transition-colors">{user.username}</h3>
               </Link>
-              <p className="text-xs text-muted-foreground mt-0.5 capitalize">{user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 capitalize">
+                {user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}
+              </p>
+              {user.rank && (
+                <p className="text-xs text-accent mt-0.5 font-medium flex items-center">
+                  <ShieldCheck className="h-3 w-3 mr-1" />
+                  {user.rank}
+                </p>
+              )}
               <div className="mt-2">
                 <PointsDisplay points={user.points} />
               </div>

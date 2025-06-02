@@ -6,7 +6,7 @@ export const mockUsers: User[] = [
     id: 'user1',
     username: 'GamerGod', // Kept as is
     avatarUrl: 'https://placehold.co/160x160.png',
-    coverImageUrl: 'https://placehold.co/1200x300.png',
+    coverImageUrl: 'https://placehold.co/1200x300.png?text=GamerGod+Cover',
     dataAiHint: 'gaming avatar space',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
     linkedGameAccounts: [
@@ -19,29 +19,34 @@ export const mockUsers: User[] = [
       { id: 'badge2', name: 'En İyi Katkıda Bulunan', icon: 'Star', description: 'Geçen ay en yardımcı gönderiler.' },
     ],
     role: 'admin',
+    rank: 'Efsanevi Oyuncu',
     createdAt: new Date(2023, 0, 15).toISOString(),
   },
   {
     id: 'user2',
     username: 'PixelPrincess', // Kept as is
-    avatarUrl: 'https://placehold.co/160x160.png',
+    avatarUrl: 'https://placehold.co/160x160.png?text=PP',
+    coverImageUrl: 'https://placehold.co/1200x300.png?text=PixelPrincess+Cover',
     dataAiHint: 'female avatar fantasy',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
     linkedGameAccounts: [{ platform: 'Nintendo', accountId: 'PixelP' }],
     points: 800,
     badges: [{ id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' }],
     role: 'moderator',
+    rank: 'Usta Oyuncu',
     createdAt: new Date(2023, 1, 20).toISOString(),
   },
   {
     id: 'user3',
     username: 'NoobMaster69', // Kept as is
-    avatarUrl: 'https://placehold.co/160x160.png',
+    avatarUrl: 'https://placehold.co/160x160.png?text=NM',
+    coverImageUrl: 'https://placehold.co/1200x300.png?text=NoobMaster+Cover',
     dataAiHint: 'anonymous avatar',
     description: 'Sadece öğrenmek için buradayım!',
     points: 50,
     badges: [],
     role: 'user',
+    rank: 'Acemi Oyuncu',
     createdAt: new Date(2024, 5, 1).toISOString(),
   },
 ];

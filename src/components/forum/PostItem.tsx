@@ -5,7 +5,7 @@ import type { Post } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle } from 'lucide-react';
+import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { marked } from 'marked'; // Import marked
+import { marked } from 'marked'; 
 
 
 interface PostItemProps {
@@ -51,10 +51,12 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
   };
 
   const canMarkAsSolution = currentUser && 
+                            !isOriginalPost && // Original post cannot be marked as solution by this logic
+                            !post.isSolution &&
                             (currentUser.id === topicAuthorId || currentUser.role === 'admin');
   
-  // Parse markdown content. For production, ensure proper sanitization if marked doesn't suffice.
   const parsedContent = marked.parse(post.content || '');
+  const roleText = author.role === 'admin' ? 'Yönetici' : author.role === 'moderator' ? 'Moderatör' : 'Üye';
 
   return (
     <Card id={`post-${post.id}`} className={`bg-card shadow-md ${post.isSolution ? 'border-2 border-green-500' : ''}`}>
@@ -71,9 +73,15 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
               <h4 className="font-headline text-lg text-foreground hover:text-primary transition-colors">{author.username}</h4>
             </Link>
             <p className="text-xs text-muted-foreground">
-              {author.role === 'admin' ? 'Yönetici' : author.role === 'moderator' ? 'Moderatör' : 'Üye'}
-              {author.id === topicAuthorId && !isOriginalPost && <span className="ml-1 text-accent">(Konu Sahibi)</span>}
+              {roleText}
+              {author.id === topicAuthorId && !isOriginalPost && <span className="ml-1 text-accent font-medium">(Konu Sahibi)</span>}
             </p>
+            {author.rank && (
+              <p className="text-xs text-accent font-medium flex items-center mt-0.5">
+                <ShieldCheck className="h-3 w-3 mr-1" />
+                {author.rank}
+              </p>
+            )}
             <div className="mt-1">
               <PointsDisplay points={author.points} />
               <BadgeDisplay badges={author.badges} />
@@ -109,7 +117,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
               <CheckCircle className="h-4 w-4 mr-1" /> Çözüm
             </span>
           )}
-          { canMarkAsSolution && !post.isSolution && !isOriginalPost && (
+          { canMarkAsSolution && (
             <Button variant="outline" size="sm" onClick={handleMarkAsSolution} className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">
               <CheckCircle className="h-4 w-4 mr-1.5" /> Çözüm Olarak İşaretle
             </Button>
