@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield } from 'lucide-react'; // Removed LayoutDashboard, Component, Accessibility, Zap, LayoutList
+import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy } from 'lucide-react'; // Removed LayoutDashboard, Component, Accessibility, Zap, LayoutList. Added Trophy
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -47,6 +47,7 @@ const Header = () => {
   const otherNavItems: NavItem[] = [
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Üyeler', icon: Users },
+    { href: '/contests', label: 'Yarışmalar', icon: Trophy },
   ];
   
   const adminNavItems: NavItem[] = [

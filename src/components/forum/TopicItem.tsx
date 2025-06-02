@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Topic } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquare, Eye, ThumbsUp, Tag, Pin, Lock } from 'lucide-react';
+import { MessageSquare, Eye, ThumbsUp, Tag, Pin, Lock, Star } from 'lucide-react'; // Added Star
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
@@ -16,16 +16,23 @@ const TopicItem = ({ topic }: TopicItemProps) => {
   const iconColor = topic.isPinned ? 'text-accent' : topic.isLocked ? 'text-destructive' : 'text-primary';
 
   return (
-    <Card className="hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden">
+    <Card className={`hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden ${topic.isFeatured ? 'border-2 border-accent/70 shadow-accent/10' : ''}`}>
       <CardContent className="p-4 flex flex-col sm:flex-row items-start justify-between gap-4">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <IconComponent className={`h-7 w-7 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
           <div className="flex-1 min-w-0">
-            <Link href={`/topic/${topic.id}`} className="block">
-              <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
-                {topic.title}
-              </h3>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href={`/topic/${topic.id}`} className="block">
+                <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
+                  {topic.title}
+                </h3>
+              </Link>
+              {topic.isFeatured && (
+                <Badge variant="outline" className="border-accent text-accent text-xs px-1.5 py-0.5">
+                  <Star className="h-3 w-3 mr-1" /> Öne Çıkan
+                </Badge>
+              )}
+            </div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
               <span>Başlatan:</span>
               <Link href={`/profile/${topic.author.id}`} className="flex items-center gap-1 hover:text-accent">

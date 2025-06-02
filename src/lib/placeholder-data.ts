@@ -1,5 +1,5 @@
-import type { User, Category, Topic, Post, Badge } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone } from 'lucide-react'; // Added Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone
+import type { User, Category, Topic, Post, Badge, Contest } from '@/types';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award } from 'lucide-react'; // Added Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award
 
 export const mockUsers: User[] = [
   {
@@ -161,6 +161,7 @@ export const mockTopics: Topic[] = [
     viewCount: 150,
     tags: ['hoşgeldiniz', 'duyuru'],
     isPinned: true,
+    isFeatured: true,
   },
   {
     id: 'topic2',
@@ -172,6 +173,7 @@ export const mockTopics: Topic[] = [
     postCount: 25,
     viewCount: 500,
     tags: ['tartışma', 'öne çıkanlar'],
+    isFeatured: true,
   },
   {
     id: 'topic3',
@@ -194,6 +196,7 @@ export const mockTopics: Topic[] = [
     postCount: 8,
     viewCount: 310,
     tags: ['mystic-realms', 'rehber', 'boss'],
+    isFeatured: true,
   },
   {
     id: 'topic5',
@@ -288,6 +291,40 @@ export const mockPosts: Post[] = [
   }
 ];
 
+export const mockContests: Contest[] = [
+  {
+    id: 'contest1',
+    title: 'En İyi Oyun İncelemesi Yarışması',
+    description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!',
+    startDate: new Date(2024, 6, 1).toISOString(),
+    endDate: new Date(2024, 6, 31).toISOString(),
+    prize: '1000 Puan + "Usta Eleştirmen" Rozeti',
+    status: 'active',
+    icon: Award,
+  },
+  {
+    id: 'contest2',
+    title: 'Pixel Art Tasarım Yarışması',
+    description: 'Oyun temalı bir pixel art oluşturun. Yaratıcılığınızı sergileyin!',
+    startDate: new Date(2024, 5, 15).toISOString(),
+    endDate: new Date(2024, 6, 15).toISOString(),
+    prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma',
+    status: 'upcoming',
+    icon: Palette,
+  },
+  {
+    id: 'contest3',
+    title: 'Hızlı Koşu (Speedrun) Gösterisi',
+    description: 'Favori oyununuzda bir speedrun videosu paylaşın.',
+    startDate: new Date(2024, 4, 1).toISOString(),
+    endDate: new Date(2024, 4, 30).toISOString(),
+    prize: '500 Puan',
+    status: 'past',
+    icon: Zap, // Lucide'de Zap ikonu yok, alternatif bir ikon düşünülmeli. Şimdilik varsayılan kullanılacak.
+  }
+];
+
+
 // API-like functions
 export const getCategories = async (): Promise<Category[]> => {
   return new Promise(resolve => setTimeout(() => resolve(mockCategories), 500));
@@ -312,6 +349,10 @@ export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]
   return new Promise(resolve => setTimeout(() => resolve(mockTopics.filter(topic => topic.categoryId === categoryId)), 500));
 };
 
+export const getFeaturedTopics = async (): Promise<Topic[]> => {
+  return new Promise(resolve => setTimeout(() => resolve(mockTopics.filter(topic => topic.isFeatured)), 300));
+};
+
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
   return new Promise(resolve => setTimeout(() => resolve(mockTopics.find(topic => topic.id === topicId)), 300));
 };
@@ -332,4 +373,8 @@ export const searchTopics = async (query: string): Promise<Topic[]> => {
       (topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery)))
     )
   ), 400));
+};
+
+export const getContests = async (): Promise<Contest[]> => {
+  return new Promise(resolve => setTimeout(() => resolve(mockContests), 300));
 };

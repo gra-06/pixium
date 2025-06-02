@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { mockUsers } from '@/lib/placeholder-data';
 import type { User } from '@/types';
-import { ChevronRight, Users, Info, Send, Megaphone, Palette, Building, UserCircle } from 'lucide-react';
+import { ChevronRight, Users, Info, Send, Megaphone, Palette, Building, UserCircle, MessageCircleQuestion } from 'lucide-react'; // Added MessageCircleQuestion
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -47,6 +47,24 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
              <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
              <p className="mt-1"><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Haftanın Konu Çağrısı */}
+      <Card className="bg-card shadow-md">
+        <CardHeader className="p-4 pb-2">
+          <CardTitle className="text-lg font-headline text-primary flex items-center">
+            <MessageCircleQuestion className="h-5 w-5 mr-2 text-accent" />
+            Haftanın Konu Çağrısı
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-4 pt-2">
+          <p className="text-sm text-foreground mb-2">
+            Bu hafta en unutulmaz oyun sonlarınızı ve nedenlerini tartışıyoruz! Hangi oyunun finali sizi en çok etkiledi?
+          </p>
+          <Button asChild size="sm" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Link href="/topic/create?title=En%20Unutulmaz%20Oyun%20Sonları">Tartışmaya Katıl!</Link>
+          </Button>
         </CardContent>
       </Card>
 

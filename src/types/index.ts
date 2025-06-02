@@ -43,6 +43,7 @@ export interface Topic {
   tags?: string[];
   isLocked?: boolean;
   isPinned?: boolean;
+  isFeatured?: boolean; // Added for featured content
 }
 
 export interface Post {
@@ -63,4 +64,15 @@ export interface NavItem {
   icon?: React.ElementType;
   authRequired?: boolean; // Does this link require authentication?
   adminRequired?: boolean; // Does this link require admin role?
+}
+
+export interface Contest {
+  id: string;
+  title: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  prize: string;
+  status: 'active' | 'past' | 'upcoming';
+  icon?: React.ElementType;
 }
