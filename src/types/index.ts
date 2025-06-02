@@ -3,25 +3,25 @@ export interface User {
   id: string;
   username: string;
   avatarUrl?: string;
-  coverImageUrl?: string; // Added for profile cover image
+  coverImageUrl?: string; 
   description?: string;
-  linkedGameAccounts?: { platform: string; accountId: string; url?: string; }[]; // Added URL for direct linking
+  linkedGameAccounts?: { platform: string; accountId: string; url?: string; }[]; 
   points: number;
   badges: Badge[];
   role: 'user' | 'moderator' | 'admin';
-  rank?: string; // Existing rank field, will use names from Genel Epik set
+  rank?: string; 
   createdAt: string;
-  dataAiHint?: string; // For avatar
-  coverDataAiHint?: string; // For cover image
-  totalPosts?: number; // Added for user stats
-  totalTopics?: number; // Added for user stats
-  isVip?: boolean; // Added for VIP status
+  dataAiHint?: string; 
+  coverDataAiHint?: string; 
+  totalPosts?: number; 
+  totalTopics?: number; 
+  isVip?: boolean; 
 }
 
 export interface Badge {
   id: string;
   name: string;
-  icon: string; // Could be a Lucide icon name or URL
+  icon: string; 
   description: string;
 }
 
@@ -29,10 +29,10 @@ export interface Category {
   id: string;
   name: string;
   description: string;
-  slug: string; // For URL generation
+  slug: string; 
   topicCount: number;
   postCount: number;
-  icon?: React.ElementType; // Lucide icon component
+  icon?: React.ElementType; 
   subCategories?: Category[];
 }
 
@@ -48,14 +48,14 @@ export interface Topic {
   tags?: string[];
   isLocked?: boolean;
   isPinned?: boolean;
-  isFeatured?: boolean; // Added for featured content
+  isFeatured?: boolean; 
   lastReplyAuthorUsername?: string; 
   lastReplyAuthorAvatarUrl?: string; 
-  lastReplyAuthorId?: string; // Added for direct linking to last reply author's profile
+  lastReplyAuthorId?: string; 
   lastReplySnippet?: string; 
-  isHidden?: boolean; // Added for moderation
-  firstPostSnippet?: string; // Snippet of the first post
-  likeCount?: number; // Likes for the topic/first post
+  isHidden?: boolean; 
+  firstPostSnippet?: string; 
+  likeCount?: number; 
 }
 
 export interface Post {
@@ -67,15 +67,15 @@ export interface Post {
   updatedAt?: string;
   likes: number;
   isSolution?: boolean;
-  quotedPostId?: string; // ID of the post being quoted
+  quotedPostId?: string; 
 }
 
 export interface NavItem {
   href: string;
   label: string;
   icon?: React.ElementType;
-  authRequired?: boolean; // Does this link require authentication?
-  adminRequired?: boolean; // Does this link require admin role?
+  authRequired?: boolean; 
+  adminRequired?: boolean; 
 }
 
 export interface Contest {
@@ -89,7 +89,7 @@ export interface Contest {
   icon?: React.ElementType;
 }
 
-export interface RankInfo { // Changed from Rank to RankInfo to avoid conflict
+export interface RankInfo { 
   name: string;
   description?: string;
 }
@@ -99,4 +99,26 @@ export interface RankSet {
   title: string;
   icon?: React.ElementType;
   ranks: RankInfo[];
+}
+
+// Notification System Types
+export type NotificationType = 
+  | 'generic_primary'   // Purple
+  | 'generic_secondary' // Orange
+  | 'generic_warning'   // Yellow
+  | 'generic_danger'    // Red
+  | 'generic_info'      // Blue
+  | 'default';          // Gray / Muted
+
+export interface Notification {
+  id: string;
+  type: NotificationType;
+  avatarUrl?: string;
+  avatarHint?: string; // data-ai-hint for avatar
+  title: string; // Main subject of the notification
+  message: string; // Shorter message part
+  link?: string;
+  timestamp: string; // ISO date string
+  isRead: boolean;
+  triggerUser?: Pick<User, 'id' | 'username' | 'avatarUrl'>; // User who triggered the notification
 }

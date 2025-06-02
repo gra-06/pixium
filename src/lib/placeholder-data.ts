@@ -1,5 +1,5 @@
 
-import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
+import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo, Notification } from '@/types';
 import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban, TestTube2, FlaskConical, Bug } from 'lucide-react';
 
 const Car = LucideCarIcon || Gamepad2; // Fallback
@@ -23,7 +23,7 @@ export const mockUsers: User[] = [
     role: 'admin',
     rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
   {
     id: 'user2',
@@ -38,7 +38,7 @@ export const mockUsers: User[] = [
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
   {
     id: 'user3',
@@ -53,7 +53,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
   { 
     id: 'user4', 
@@ -67,7 +67,7 @@ export const mockUsers: User[] = [
     role: 'user', 
     rank: 'Deneyimli Maceracı', 
     createdAt: new Date(2023, 3, 10).toISOString(), 
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
   {
     id: 'userReviewer',
@@ -82,7 +82,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Kıdemli Analist',
     createdAt: new Date(2023, 4, 5).toISOString(),
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
   {
     id: 'userDebugger',
@@ -97,7 +97,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Sistem Analisti',
     createdAt: new Date(2022, 10, 10).toISOString(),
-    isVip: true, // Artık tüm kullanıcılar VIP
+    isVip: true, 
   },
 ];
 
@@ -161,7 +161,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, // Manuel olarak ayarlandı
+    postCount: 2, 
     viewCount: 5,
     tags: ['debug', 'test', 'basit'],
     isFeatured: true,
@@ -173,7 +173,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 3, // Manuel olarak ayarlandı
+    postCount: 3, 
     viewCount: 150,
     tags: ['topluluk', 'tanışma', 'hoşgeldiniz'],
     isPinned: true,
@@ -185,7 +185,7 @@ export let mockTopics: Topic[] = [
     author: pixelPrincessUser,
     createdAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, // Manuel olarak ayarlandı
+    postCount: 2, 
     viewCount: 75,
     tags: ['oyunlar', 'haftalık', 'sohbet'],
   },
@@ -196,7 +196,7 @@ export let mockTopics: Topic[] = [
     author: cyberNinjaUser,
     createdAt: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString(),
-    postCount: 3, // Manuel olarak ayarlandı
+    postCount: 3, 
     viewCount: 220,
     tags: ['valorant', 'yeni ajan', 'eclipse', 'tartışma'],
   },
@@ -207,7 +207,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 2, // Manuel olarak ayarlandı
+    postCount: 2, 
     viewCount: 310,
     tags: ['pc toplama', 'rehber', 'donanım', 'başlangıç'],
     isFeatured: true,
@@ -215,7 +215,6 @@ export let mockTopics: Topic[] = [
 ];
 
 export let mockPosts: Post[] = [
-  // topic-kral-test gönderileri
   {
     id: 'post-kral-test-1',
     topicId: 'topic-kral-test',
@@ -233,7 +232,6 @@ export let mockPosts: Post[] = [
     likes: 1,
     quotedPostId: 'post-kral-test-1'
   },
-  // topic-genel-1 gönderileri
   {
     id: 'post-genel-1-1',
     topicId: 'topic-genel-1',
@@ -258,7 +256,6 @@ export let mockPosts: Post[] = [
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 5,
   },
-  // topic-genel-2 gönderileri
   {
     id: 'post-genel-2-1',
     topicId: 'topic-genel-2',
@@ -276,7 +273,6 @@ export let mockPosts: Post[] = [
     likes: 12,
     quotedPostId: 'post-genel-2-1',
   },
-  // topic-valorant-1 gönderileri
   {
     id: 'post-valorant-1-1',
     topicId: 'topic-valorant-1',
@@ -302,7 +298,6 @@ export let mockPosts: Post[] = [
     likes: 19,
     quotedPostId: 'post-valorant-1-1',
   },
-  // topic-rehber-pc gönderileri
   {
     id: 'post-rehber-pc-1-1',
     topicId: 'topic-rehber-pc',
@@ -321,11 +316,80 @@ export let mockPosts: Post[] = [
   },
 ];
 
+export const mockNotifications: Notification[] = [
+  {
+    id: 'notif1',
+    type: 'generic_primary', // Purple
+    avatarUrl: pixelPrincessUser.avatarUrl,
+    avatarHint: pixelPrincessUser.dataAiHint,
+    title: `${pixelPrincessUser.username} konunuza cevap verdi!`,
+    message: "'Bu Hafta Hangi Oyunları Oynuyorsunuz?'",
+    link: `/topic/topic-genel-2#post-genel-2-2`,
+    timestamp: new Date(now.getTime() - 30 * 60 * 1000).toISOString(), // 30 mins ago
+    isRead: false,
+    triggerUser: pixelPrincessUser,
+  },
+  {
+    id: 'notif2',
+    type: 'generic_secondary', // Orange
+    avatarUrl: gamerGodUser.avatarUrl,
+    avatarHint: gamerGodUser.dataAiHint,
+    title: `${gamerGodUser.username} gönderinizi beğendi.`,
+    message: "Süper Basit Test Konusu'ndaki yorumunuz.",
+    link: `/topic/topic-kral-test#post-kral-test-2`,
+    timestamp: new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+    isRead: false,
+    triggerUser: gamerGodUser,
+  },
+  {
+    id: 'notif3',
+    type: 'generic_warning', // Yellow
+    title: 'Yeni Başarım Kazandınız!',
+    message: "Forum Kaşifi - 10 farklı konuya göz attınız.",
+    link: `/profile/${cyberNinjaUser.id}/achievements`, // Assuming current user is cyberNinja
+    timestamp: new Date(now.getTime() - 5 * 60 * 60 * 1000).toISOString(), // 5 hours ago
+    isRead: true,
+  },
+  {
+    id: 'notif4',
+    type: 'generic_danger', // Red
+    title: 'Uyarı: Mesajınız Silindi',
+    message: "Forum kurallarını ihlal ettiğiniz için bir mesajınız silindi.",
+    link: `/rules`,
+    timestamp: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
+    isRead: false,
+  },
+  {
+    id: 'notif5',
+    type: 'generic_info', // Blue
+    avatarUrl: gamerGodUser.avatarUrl,
+    avatarHint: gamerGodUser.dataAiHint,
+    title: 'PixiumGame Sistem Güncellemesi',
+    message: "Platformumuzda yeni özellikler ve iyileştirmeler yapıldı!",
+    link: `/articles/platform-updates-june-2024`,
+    timestamp: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
+    isRead: true,
+  },
+  {
+    id: 'notif6',
+    type: 'default', // Gray
+    title: 'Hoş Geldiniz NoobMaster69!',
+    message: "PixiumGame topluluğuna katıldığınız için teşekkürler.",
+    timestamp: new Date(noobMasterUser.createdAt).toISOString(),
+    isRead: true,
+  }
+];
+
+export const getNotifications = async (): Promise<Notification[]> => {
+  return new Promise(resolve => setTimeout(() => resolve(
+    [...mockNotifications].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+  ), 10));
+};
+
 
 // --- API Benzeri Fonksiyonlar ---
 
 export const getCategories = async (): Promise<Category[]> => {
-  // console.log("[DEBUG getCategories] Çağrıldı.");
   const calculateCounts = (category: Category): Category => {
     let directTopicCount = mockTopics.filter(t => t.categoryId === category.id).length;
     let directPostCount = mockTopics
@@ -348,7 +412,6 @@ export const getCategories = async (): Promise<Category[]> => {
 };
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  // console.log(`[DEBUG getCategoryBySlug] Çağrıldı. Aranan slug: "${slug}"`);
   const categoriesWithCounts = await getCategories();
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
@@ -361,24 +424,20 @@ export const getCategoryBySlug = async (slug: string): Promise<Category | undefi
     return undefined;
   }
   const foundCategory = findInCategory(categoriesWithCounts);
-  // console.log(`[DEBUG getCategoryBySlug] Slug "${slug}" için bulunan kategori: `, foundCategory ? foundCategory.name : 'Bulunamadı');
   return new Promise(resolve => setTimeout(() => resolve(foundCategory), 10));
 };
 
 export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]> => {
-  // console.log(`[DEBUG getTopicsByCategoryId] Çağrıldı. Aranan categoryId: "${categoryId}"`);
   const filteredTopics = mockTopics.filter(topic => topic.categoryId === categoryId)
     .sort((a, b) => {
       if (a.isPinned && !b.isPinned) return -1;
       if (!a.isPinned && b.isPinned) return 1;
       return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime();
     });
-  // console.log(`[DEBUG getTopicsByCategoryId] Category ID "${categoryId}" için bulunan konu sayısı: ${filteredTopics.length}`);
   return new Promise(resolve => setTimeout(() => resolve(filteredTopics), 10));
 };
 
 export const getFeaturedTopics = async (): Promise<Topic[]> => {
-  // console.log("[DEBUG getFeaturedTopics] Çağrıldı.");
   return new Promise(resolve => setTimeout(() => resolve(
     mockTopics.filter(topic => topic.isFeatured)
       .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime())
@@ -386,27 +445,17 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  // console.log(`[DEBUG getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
-  // console.log(`[DEBUG getTopicById] Mevcut mockTopics ID'leri: ${mockTopics.map(t => t.id).join(', ')}`);
   const topic = mockTopics.find(t => t.id === topicId);
-  // if (!topic) {
-  //   console.warn(`[DEBUG getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
-  // } else {
-  //   console.log(`[DEBUG getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
-  // }
   return new Promise(resolve => setTimeout(() => resolve(topic), 10));
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
-  // console.log(`[DEBUG getPostsByTopicId] Çağrıldı. Aranan topicId: "${topicId}"`);
   const posts = mockPosts.filter(post => post.topicId === topicId)
       .sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() );
-  // console.log(`[DEBUG getPostsByTopicId] "${topicId}" için bulunan gönderi sayısı: ${posts.length}`);
   return new Promise(resolve => setTimeout(() => resolve(posts), 10));
 };
 
 export const getUserById = async (userId: string): Promise<User | undefined> => {
-  // console.log(`[DEBUG getUserById] Çağrıldı. Aranan userId: "${userId}"`);
   return new Promise(resolve => setTimeout(() => resolve(mockUsers.find(user => user.id === userId)), 10));
 };
 
@@ -484,9 +533,6 @@ const updateTopicCounts = () => {
       .filter(post => post.topicId === topic.id)
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
-    // topic.postCount burada doğrudan mockTopics içinde manuel ayarlandığı için bu satırı kaldırıyoruz
-    // topic.postCount = relevantPosts.length;
-
     if (relevantPosts.length > 0) {
       const firstPost = relevantPosts[0];
       if (firstPost && firstPost.content) {
@@ -508,7 +554,6 @@ const updateTopicCounts = () => {
       }
 
     } else { 
-      // topic.postCount = 0; // Eğer konu manuel olarak 0 ayarlanmışsa bu kalabilir
       topic.lastReplyAt = topic.createdAt; 
       topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
       topic.likeCount = 0;
@@ -521,15 +566,3 @@ const updateTopicCounts = () => {
 };
 
 updateTopicCounts(); 
-
-// Log to verify mockTopics structure after manual postCount setting and updates
-// console.log("[DEBUG placeholder-data.ts] Final mockTopics structure:", JSON.stringify(mockTopics, null, 2));
-
-// Example of how to ensure a specific topic exists for testing getTopicById
-// if (!mockTopics.find(t => t.id === 'topic-kral-test')) {
-//   console.error("[CRITICAL ERROR] topic-kral-test is MISSING from mockTopics before export!");
-// } else {
-//   console.log("[INFO] topic-kral-test IS PRESENT in mockTopics before export.");
-// }
-// console.log("[DEBUG placeholder-data.ts] Exporting mockTopics with IDs:", mockTopics.map(t=>t.id));
-// console.log("[DEBUG placeholder-data.ts] Exporting mockPosts for topic-kral-test:", mockPosts.filter(p=>p.topicId === 'topic-kral-test').map(p=>p.id));

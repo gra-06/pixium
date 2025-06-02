@@ -2,13 +2,14 @@
 'use client';
 
 import Link from 'next/link';
-import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react';
+import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette, Bell } from 'lucide-react'; // Added Bell
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
-import type { NavItem } from '@/types';
+import type { NavItem, Notification } from '@/types'; // Added Notification type
 import Logo from '@/components/shared/Logo';
 import { useRouter, usePathname } from 'next/navigation';
+import React, { useState, useEffect } from 'react'; // Added useState, useEffect
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,13 +26,58 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge"; // Added Badge for notification count
 import ThemeSwitcher from './ThemeSwitcher';
+import NotificationsPanel from '@/components/notifications/NotificationsPanel'; // Added NotificationsPanel
+import { getNotifications } from '@/lib/placeholder-data'; // Function to fetch mock notifications
 
 
 const Header = () => {
   const currentUser = useCurrentUser();
   const router = useRouter();
   const pathname = usePathname();
+
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    const fetchNotifications = async () => {
+      const fetchedNotifs = await getNotifications(); // Using mock data
+      setNotifications(fetchedNotifs);
+      setUnreadCount(fetchedNotifs.filter(n => !n.isRead).length);
+    };
+    if (currentUser) { // Only fetch notifications if user is logged in
+        fetchNotifications();
+    } else {
+        setNotifications([]);
+        setUnreadCount(0);
+    }
+  }, [currentUser]);
+
+  const handleMarkAsRead = (id: string) => {
+    setNotifications(prev =>
+      prev.map(n => (n.id === id ? { ...n, isRead: true } : n))
+    );
+    setUnreadCount(prev => (prev > 0 ? prev - 1 : 0));
+    // In a real app, you'd also make an API call here
+  };
+
+  const handleMarkAllAsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+    setUnreadCount(0);
+    // In a real app, you'd also make an API call here
+  };
+
+  const handleDismissNotification = (id: string) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+    // Re-calculate unread count if a dismissed notification was unread
+    const dismissedNotification = notifications.find(n => n.id === id);
+    if (dismissedNotification && !dismissedNotification.isRead) {
+        setUnreadCount(prev => (prev > 0 ? prev - 1 : 0));
+    }
+    // In a real app, you'd also make an API call here
+  };
+
 
   if (pathname.startsWith('/admin')) {
     return null;
@@ -124,6 +170,31 @@ const Header = () => {
           </div>
 
           <ThemeSwitcher />
+
+          {currentUser && (
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="relative">
+                        <Bell className="h-5 w-5" />
+                        {unreadCount > 0 && (
+                        <Badge className="absolute -top-1 -right-1 h-4 w-4 min-w-4 p-0 flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[10px]">
+                            {unreadCount > 9 ? '9+' : unreadCount}
+                        </Badge>
+                        )}
+                        <span className="sr-only">Bildirimler</span>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80 sm:w-96 p-0 bg-popover border-border shadow-lg">
+                    <NotificationsPanel 
+                        notifications={notifications} 
+                        onMarkAsRead={handleMarkAsRead}
+                        onMarkAllAsRead={handleMarkAllAsRead}
+                        onDismissNotification={handleDismissNotification}
+                    />
+                </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+
 
           {currentUser ? (
             <DropdownMenu>
