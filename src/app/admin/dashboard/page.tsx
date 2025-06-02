@@ -34,7 +34,7 @@ export default async function AdminDashboardPage() {
   const adminSections = [
     { title: 'Kullanıcı Yönetimi', description: 'Kullanıcıları görüntüleyin ve yönetin.', href: '/admin/users', icon: UserCog, color: 'text-indigo-500' },
     { title: 'AI İstem Önerileri', description: 'Forum için AI tabanlı istemler oluşturun.', href: '/admin/prompt-suggestions', icon: Lightbulb, color: 'text-teal-500' },
-    { title: 'Detaylı Raporlar (Yakında)', description: 'Platform kullanım analizleri ve raporları.', href: '#', icon: BarChart3, color: 'text-pink-500', disabled: true },
+    { title: 'Detaylı Raporlar', description: 'Platform kullanım analizleri ve raporları.', href: '/admin/reports/visitors', icon: BarChart3, color: 'text-pink-500', disabled: false },
     { title: 'Genel Ayarlar (Yakında)', description: 'Platform ayarlarını yapılandırın.', href: '#', icon: Settings, color: 'text-orange-500', disabled: true },
   ];
 
@@ -143,7 +143,7 @@ export default async function AdminDashboardPage() {
                 <CardContent>
                   <Button asChild variant="outline" className={`w-full border-${section.color.split('-')[1]}-500 text-${section.color.split('-')[1]}-500 hover:bg-${section.color.split('-')[1]}-500/10 hover:text-${section.color.split('-')[1]}-500`} disabled={section.disabled}>
                     <Link href={section.href}>
-                      {section.disabled ? 'Çok Yakında' : 'Sayfaya Git'}
+                      {section.disabled ? 'Çok Yakında' : section.title === 'Detaylı Raporlar' ? 'Raporlara Git' : 'Sayfaya Git'}
                     </Link>
                   </Button>
                 </CardContent>
@@ -155,5 +155,3 @@ export default async function AdminDashboardPage() {
     </div>
   );
 }
-
-    
