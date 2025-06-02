@@ -49,14 +49,40 @@ export const mockUsers: User[] = [
     createdAt: new Date(2024, 5, 1).toISOString(),
   },
   { id: 'user4', username: 'CyberNinja', points: 2300, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar' },
+  {
+    id: 'userReviewer',
+    username: 'ReviewerPerson',
+    avatarUrl: 'https://placehold.co/160x160.png?text=RP',
+    dataAiHint: 'reviewer avatar',
+    description: 'Tarafsız ve detaylı incelemeler.',
+    points: 1200,
+    badges: [{ id: 'badge-critic', name: 'Keskin Göz', icon: 'Eye', description: '5 detaylı inceleme yazdı.' }],
+    role: 'user',
+    rank: 'Kıdemli Analist',
+    createdAt: new Date(2023, 4, 5).toISOString(),
+  },
+  {
+    id: 'userDebugger',
+    username: 'DebugMaster',
+    avatarUrl: 'https://placehold.co/160x160.png?text=DM',
+    dataAiHint: 'code avatar',
+    description: 'Hataları bulur, sorunları çözer.',
+    points: 9999,
+    badges: [{ id: 'badge-bugfix', name: 'Hata Avcısı', icon: 'Bug', description: 'Kritik bir hata bildirdi.' }],
+    role: 'user',
+    rank: 'Sistem Mimarı',
+    createdAt: new Date(2022, 11, 1).toISOString(),
+  },
 ];
 
 const gamerGodUser = mockUsers.find(u => u.id === 'user1')!;
 const pixelPrincessUser = mockUsers.find(u => u.id === 'user2')!;
 const noobMasterUser = mockUsers.find(u => u.id === 'user3')!;
 const cyberNinjaUser = mockUsers.find(u => u.id === 'user4')!;
+const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!;
+const debuggerUser = mockUsers.find(u => u.id === 'userDebugger')!;
 
-// BASİTLEŞTİRİLMİŞ KATEGORİ LİSTESİ
+
 export const mockCategories: Category[] = [
   {
     id: 'cat-genel',
@@ -87,6 +113,7 @@ export const mockCategories: Category[] = [
     subCategories: [
       { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 0, postCount: 0, icon: ShieldCheck },
       { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 0, postCount: 0, icon: Columns },
+      { id: 'oyun-lol', name: 'League of Legends (LoL)', slug: 'league-of-legends', description: 'Şampiyonlar, rünler, e-spor ve taktikler.', topicCount: 0, postCount: 0, icon: Target },
     ]
   },
   {
@@ -98,220 +125,193 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: GuideIcon,
   },
+  {
+    id: 'cat-oyun-turleri',
+    name: 'Oyun Türleri',
+    description: 'Farklı oyun türlerine göre özel tartışma alanları.',
+    slug: 'oyun-turleri',
+    topicCount: 0,
+    postCount: 0,
+    icon: ListTree,
+    subCategories: [
+      { id: 'tur-aksiyon-macera', name: 'Aksiyon & Macera', slug: 'aksiyon-macera', description: 'Heyecan dolu anlar ve keşifler.', topicCount: 0, postCount: 0, icon: Ghost },
+      { id: 'tur-fps', name: 'FPS (Nişancı Oyunları)', slug: 'fps-nisanci', description: 'Rekabetçi ve hızlı tempolu çatışmalar.', topicCount: 0, postCount: 0, icon: Crosshair },
+      { id: 'tur-rpg', name: 'RPG (Rol Yapma Oyunları)', slug: 'rpg-rol-yapma', description: 'Karakter geliştirme ve epik hikayeler.', topicCount: 0, postCount: 0, icon: Brain },
+      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Zekanızı konuşturun, ordularınızı yönetin.', topicCount: 0, postCount: 0, icon: Target },
+    ]
+  },
+  {
+    id: 'cat-platformlar',
+    name: 'Oyun Platformları',
+    description: 'PC, konsol ve mobil oyunculuk üzerine tartışmalar.',
+    slug: 'oyun-platformlari',
+    topicCount: 0,
+    postCount: 0,
+    icon: Container,
+    subCategories: [
+      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Donanım, yazılım ve PC\'ye özel oyunlar.', topicCount: 0, postCount: 0, icon: Laptop },
+      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğerleri.', topicCount: 0, postCount: 0, icon: Gamepad2 },
+      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Android ve iOS için en iyi oyunlar.', topicCount: 0, postCount: 0, icon: Smartphone },
+    ]
+  },
+  {
+    id: 'cat-retro',
+    name: 'Retro Oyunlar',
+    description: 'Geçmişin efsane oyunları ve nostalji köşesi.',
+    slug: 'retro-oyunlar',
+    topicCount: 0,
+    postCount: 0,
+    icon: History,
+  },
+  {
+    id: 'cat-oyun-gelistirme',
+    name: 'Oyun Geliştirme',
+    description: 'Oyun yapımı, motorlar, tasarım ve kodlama.',
+    slug: 'oyun-gelistirme',
+    topicCount: 0,
+    postCount: 0,
+    icon: Code2,
+  },
+  {
+    id: 'cat-espor',
+    name: 'E-Spor Köşesi',
+    description: 'Turnuvalar, takımlar, oyuncular ve e-spor dünyası.',
+    slug: 'e-spor-kosesi',
+    topicCount: 0,
+    postCount: 0,
+    icon: Trophy,
+  },
+  {
+    id: 'cat-teknik-destek',
+    name: 'Teknik Destek ve Sorunlar',
+    description: 'Oyunlarda ve donanımlarda karşılaşılan sorunlar ve çözümleri.',
+    slug: 'teknik-destek',
+    topicCount: 0,
+    postCount: 0,
+    icon: Wrench,
+  },
+  {
+    id: 'cat-topluluk',
+    name: 'Topluluk Alanı',
+    description: 'Forumla ilgili duyurular, öneriler ve geri bildirimler.',
+    slug: 'topluluk-alani',
+    topicCount: 0,
+    postCount: 0,
+    icon: Users,
+    subCategories: [
+      { id: 'topluluk-duyurular', name: 'Duyurular', slug: 'duyurular', description: 'PixiumGame ile ilgili önemli duyurular.', topicCount: 0, postCount: 0, icon: MessageSquare },
+      { id: 'topluluk-geri-bildirim', name: 'Geri Bildirim ve Öneriler', slug: 'geri-bildirim-oneriler', description: 'Forumumuzu geliştirmemize yardımcı olun!', topicCount: 0, postCount: 0, icon: FeedbackIcon },
+    ]
+  },
+  {
+    id: 'cat-kulis',
+    name: 'Oyun Dünyası Kulisleri',
+    description: 'Dedikodular, sızıntılar ve oyun dünyasından perde arkası bilgiler.',
+    slug: 'oyun-kulisleri',
+    topicCount: 0,
+    postCount: 0,
+    icon: Mic2,
+  },
+  {
+    id: 'cat-kreatif',
+    name: 'Kreatif Köşe',
+    description: 'Fan art, hikayeler, oyun modları ve yaratıcı içerikleriniz.',
+    slug: 'kreatif-kose',
+    topicCount: 0,
+    postCount: 0,
+    icon: Feather,
+  },
+  {
+    id: 'cat-donanim',
+    name: 'Donanım ve Yazılım',
+    description: 'PC bileşenleri, çevre birimleri, sürücüler ve işletim sistemleri.',
+    slug: 'donanim-yazilim',
+    topicCount: 0,
+    postCount: 0,
+    icon: HardDrive,
+  },
+  {
+    id: 'cat-koleksiyon',
+    name: 'Koleksiyon ve Figürler',
+    description: 'Oyun koleksiyonlarınızı, figürlerinizi ve özel sürümlerinizi paylaşın.',
+    slug: 'koleksiyon-figurler',
+    topicCount: 0,
+    postCount: 0,
+    icon: FolderKanban,
+  },
+  {
+    id: 'cat-yarismalar',
+    name: 'Etkinlikler ve Yarışmalar',
+    description: 'Forumumuzda düzenlenen tüm etkinlikler ve yarışmalar.',
+    slug: 'yarismalar',
+    topicCount: 0,
+    postCount: 0,
+    icon: Sparkles,
+  },
+  {
+    id: 'cat-offtopic',
+    name: 'Konu Dışı (Off-Topic)',
+    description: 'Oyunlar dışında her türlü sohbet ve muhabbet için.',
+    slug: 'konu-disi',
+    topicCount: 0,
+    postCount: 0,
+    icon: ChatIcon,
+  },
+  {
+    id: 'cat-kariyernet',
+    name: 'Oyun Sektöründe Kariyer',
+    description: 'İş ilanları, staj fırsatları ve oyun sektöründe kariyer tavsiyeleri.',
+    slug: 'oyun-sektoru-kariyer',
+    topicCount: 0,
+    postCount: 0,
+    icon: Briefcase,
+  },
+  {
+    id: 'cat-kripto-oyun',
+    name: 'Kripto & Blockchain Oyunları',
+    description: 'NFT, Play-to-Earn ve Web3 tabanlı oyunlar hakkında tartışmalar.',
+    slug: 'kripto-blockchain-oyunlari',
+    topicCount: 0,
+    postCount: 0,
+    icon: GitFork,
+  },
+  {
+    id: 'cat-canli-yayin',
+    name: 'Canlı Yayın ve İçerik Üreticiliği',
+    description: 'Yayıncılar, yayın platformları, içerik üretme ipuçları ve ekipmanlar.',
+    slug: 'canli-yayin-icerik-ureticiligi',
+    topicCount: 0,
+    postCount: 0,
+    icon: Youtube,
+  },
+  {
+    id: 'cat-test-main',
+    name: 'Test Kategorisi Ana',
+    description: 'Bu ana test kategorisidir.',
+    slug: 'test-kategorisi-ana',
+    topicCount: 0,
+    postCount: 0,
+    icon: TestTube2,
+    subCategories: [
+      { id: 'cat-test-sub1', name: 'Test Alt Kategori 1', slug: 'test-alt-kategori-1', description: 'Bu birinci test alt kategorisidir.', topicCount: 0, postCount: 0, icon: FlaskConical },
+      { id: 'cat-test-sub2', name: 'Test Alt Kategori 2', slug: 'test-alt-kategori-2', description: 'Bu ikinci test alt kategorisidir.', topicCount: 0, postCount: 0, icon: FlaskConical },
+    ]
+  },
+  {
+    id: 'cat-test-independent',
+    name: 'Test Kategorisi Bağımsız',
+    description: 'Bu bağımsız bir test kategorisidir.',
+    slug: 'test-kategorisi-bagimsiz',
+    topicCount: 0,
+    postCount: 0,
+    icon: TestTube2,
+  },
 ];
 
 const now = Date.now();
 
-// YENİ, ÇALIŞAN PROTOTİP KONULAR
-export const mockTopics: Topic[] = [
-  {
-    id: 'topic-welcome',
-    title: 'PixiumGame Topluluğuna Hoş Geldiniz!',
-    categoryId: 'cat-genel',
-    author: gamerGodUser,
-    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5 days ago
-    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
-    postCount: 0,
-    viewCount: 1150,
-    tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
-    isPinned: true,
-    isFeatured: true,
-  },
-  {
-    id: 'topic-best-moments-2024',
-    title: '2024 Yılının En Unutulmaz Oyun Anları Nelerdi?',
-    categoryId: 'cat-genel',
-    author: pixelPrincessUser,
-    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
-    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    postCount: 0,
-    viewCount: 250,
-    tags: ['tartışma', '2024', 'oyun anları'],
-    isFeatured: true,
-  },
-  {
-    id: 'topic-valorant-new-agent',
-    title: 'Valorant\'a Gelecek Yeni Ajan Hakkında Sızıntılar!',
-    categoryId: 'oyun-valorant',
-    author: cyberNinjaUser,
-    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
-    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
-    postCount: 0,
-    viewCount: 310,
-    tags: ['valorant', 'yeni ajan', 'sızıntı'],
-  },
-  {
-    id: 'topic-minecraft-survival-guide',
-    title: 'Minecraft Hayatta Kalma Modu İçin İpuçları',
-    categoryId: 'oyun-minecraft', // Bu slug'a sahip bir kategori mockCategories'de olmalı
-    author: noobMasterUser,
-    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
-    lastReplyAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
-    postCount: 0,
-    viewCount: 150,
-    tags: ['minecraft', 'hayatta kalma', 'rehber'],
-  },
-  {
-    id: 'topic-elden-ring-boss-guide',
-    title: 'Elden Ring: En Zor Boss İçin Detaylı Rehber',
-    categoryId: 'cat-rehberler',
-    author: gamerGodUser,
-    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(), // 4 days ago
-    lastReplyAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
-    postCount: 0,
-    viewCount: 550,
-    tags: ['elden ring', 'boss', 'rehber', 'zor oyun'],
-    isFeatured: true,
-  },
-];
-
-// YENİ, ÇALIŞAN PROTOTİP GÖNDERİLER
-export const mockPosts: Post[] = [
-  // topic-welcome gönderileri
-  {
-    id: 'post-welcome-1',
-    topicId: 'topic-welcome',
-    author: gamerGodUser,
-    content: 'Herkese PixiumGame\'e hoş geldiniz! Burası tüm oyuncuların buluşma noktası. Lütfen forum kurallarımızı okuyun ve keyifli tartışmalara katılın!',
-    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 120,
-  },
-  {
-    id: 'post-welcome-2',
-    topicId: 'topic-welcome',
-    author: pixelPrincessUser,
-    content: 'Harika bir platform olmuş, emeği geçen herkese teşekkürler! Kuralları okudum, sabırsızlıkla tartışmalara katılmayı bekliyorum.',
-    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 75,
-    quotedPostId: 'post-welcome-1'
-  },
-  {
-    id: 'post-welcome-3',
-    topicId: 'topic-welcome',
-    author: noobMasterUser,
-    content: 'Selamlar! Yeni üye oldum, umarım burada çok şey öğrenirim.',
-    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 15,
-  },
-
-  // topic-best-moments-2024 gönderileri
-  {
-    id: 'post-moments-1',
-    topicId: 'topic-best-moments-2024',
-    author: pixelPrincessUser,
-    content: 'Sizce 2024 yılında yaşadığınız en unutulmaz oyun anı neydi? Benim için kesinlikle **Baldur\'s Gate 3**\'te yaptığım bir seçim ve sonuçlarıydı!',
-    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 55,
-  },
-  {
-    id: 'post-moments-2',
-    topicId: 'topic-best-moments-2024',
-    author: gamerGodUser,
-    content: '> **PixelPrincess yazdı:**\n> Benim için kesinlikle **Baldur\'s Gate 3**\'te yaptığım bir seçim ve sonuçlarıydı!\n\nBG3 gerçekten efsaneydi! Benim için de **Cyberpunk 2077: Phantom Liberty** finali çok etkileyiciydi.',
-    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 40,
-    quotedPostId: 'post-moments-1'
-  },
-  {
-    id: 'post-moments-3',
-    topicId: 'topic-best-moments-2024',
-    author: cyberNinjaUser,
-    content: 'Ben de **Alan Wake 2** oynarken yaşadığım gerilim dolu anları unutamıyorum.',
-    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
-    likes: 30,
-  },
-
-  // topic-valorant-new-agent gönderileri
-  {
-    id: 'post-valorant-1',
-    topicId: 'topic-valorant-new-agent',
-    author: cyberNinjaUser,
-    content: 'Valorant\'a gelecek yeni ajanla ilgili sızıntıları duydunuz mu? Yetenekleri çok ilginç görünüyor. Sizce meta_yı nasıl etkiler?',
-    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 65,
-  },
-  {
-    id: 'post-valorant-2',
-    topicId: 'topic-valorant-new-agent',
-    author: gamerGodUser,
-    content: 'Evet, sızıntıları gördüm. Eğer yetenekleri doğruysa, özellikle **savunma tarafında** çok güçlü olabilir. Bakalım resmi duyuru ne zaman gelecek.',
-    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 42,
-  },
-   {
-    id: 'post-valorant-3',
-    topicId: 'topic-valorant-new-agent',
-    author: pixelPrincessUser,
-    content: '> **CyberNinja yazdı:**\n> Valorant\'a gelecek yeni ajanla ilgili sızıntıları duydunuz mu?\n\nYeni bir düellocu mu yoksa kontrol uzmanı mı olacak acaba? Merakla bekliyorum!',
-    createdAt: new Date(now - 10 * 60 * 1000).toISOString(),
-    likes: 18,
-    quotedPostId: 'post-valorant-1'
-  },
-
-  // topic-minecraft-survival-guide gönderileri
-  {
-    id: 'post-minecraft-1',
-    topicId: 'topic-minecraft-survival-guide',
-    author: noobMasterUser,
-    content: 'Minecraft hayatta kalma moduna yeni başladım. İlk geceyi atlatmak için ne gibi ipuçları verebilirsiniz? Sürekli ölüyorum :(',
-    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 10,
-  },
-  {
-    id: 'post-minecraft-2',
-    topicId: 'topic-minecraft-survival-guide',
-    author: pixelPrincessUser,
-    content: 'Hoş geldin! İlk olarak hemen bir sığınak yapmalısın. Biraz odun topla, çalışma masası yap ve kendine basit bir kazma/balta üret. Gece olmadan önce etrafı biraz aydınlatmak için meşale yapmayı da unutma!',
-    createdAt: new Date(now - 23 * 60 * 60 * 1000).toISOString(),
-    likes: 25,
-  },
-  {
-    id: 'post-minecraft-3',
-    topicId: 'topic-minecraft-survival-guide',
-    author: gamerGodUser,
-    content: '> **NoobMaster69 yazdı:**\n> Minecraft hayatta kalma moduna yeni başladım.\n\nİlk sığınağın için en güvenli yerlerden biri bir dağın yamacını kazmak olabilir. Yatak yapmak için de koyun bulup yün toplaman gerekecek.',
-    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
-    likes: 18,
-    quotedPostId: 'post-minecraft-1'
-  },
-
-  // topic-elden-ring-boss-guide gönderileri
-  {
-    id: 'post-eldenring-1',
-    topicId: 'topic-elden-ring-boss-guide',
-    author: gamerGodUser,
-    content: 'Elden Ring\'deki Malenia, Blade of Miquella boss\'u için kapsamlı bir rehber hazırladım. Taktikler, build önerileri ve saldırı paternleri burada!\n\n```\n**Temel Taktikler:**\n1. Waterfowl Dance saldırısından kaçınmak için zamanlamaya dikkat edin.\n2. Kanama (Bleed) veya Donma (Frostbite) etkili silahlar kullanın.\n3. Mimic Tear ruhunu +10 yapmak işinizi çok kolaylaştırır.\n```',
-    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 90,
-  },
-  {
-    id: 'post-eldenring-2',
-    topicId: 'topic-elden-ring-boss-guide',
-    author: pixelPrincessUser,
-    content: 'Harika bir rehber olmuş, teşekkürler! Ben de bu boss\'ta çok zorlanmıştım. Black Knife Tiche ruhu da oldukça işe yarıyor ikinci fazda.',
-    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 33,
-  },
-  {
-    id: 'post-eldenring-3',
-    topicId: 'topic-elden-ring-boss-guide',
-    author: noobMasterUser,
-    content: '> **GamerGod yazdı:**\n> Kanama (Bleed) veya Donma (Frostbite) etkili silahlar kullanın.\n\nHangi silahları önerirsin kanama için? Rivers of Blood hala güçlü mü?',
-    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 12,
-    quotedPostId: 'post-eldenring-1'
-  },
-];
-
-// MEVCUT DİĞER VERİLER (Contest, RankSets) - Bunlara dokunmadım
-export const mockContests: Contest[] = [
-  { id: 'contest1', title: 'En İyi Oyun İncelemesi Yarışması', description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!', startDate: new Date(2024, 6, 1).toISOString(), endDate: new Date(2024, 7, 31).toISOString(), prize: '1000 Puan + "Usta Eleştirmen" Rozeti', status: 'active', icon: AwardIcon },
-  { id: 'contest2', title: 'Pixel Art Tasarım Yarışması: "Retro Gelecek"', description: 'Retro ve fütüristik temaları birleştiren bir pixel art oluşturun. Yaratıcılığınızı sergileyin!', startDate: new Date(2024, 7, 15).toISOString(), endDate: new Date(2024, 8, 15).toISOString(), prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma', status: 'upcoming', icon: PaletteIcon },
-];
-
-export const rankSets: RankSet[] = [
-  { id: 'general-epic', title: 'Genel Epik Oyun Temalı Rütbeler', icon: Shield, ranks: [ { name: 'Acemi Kaşif' }, { name: 'Yolcu' }, { name: 'Çırak Savaşçı' }, { name: 'Lonca Yoldaşı' }, { name: 'Deneyimli Maceracı' }, { name: 'Bilge Rehber' }, { name: 'Arena Şampiyonu' }, { name: 'Krallık Muhafızı' }, { name: 'Efsanevi Kahraman' }, { name: 'Diyar Lordu/Leydisi' }, { name: 'Yıldızların Fatihi' }, { name: 'Panteon Eliti' } ] },
-];
+export let mockTopics: Topic[] = [];
+export let mockPosts: Post[] = [];
 
 // --- API Benzeri Fonksiyonlar ---
 
@@ -338,7 +338,7 @@ export const getCategories = async (): Promise<Category[]> => {
 };
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  const categoriesWithCounts = await getCategories(); // Sayımları güncel kategorileri al
+  const categoriesWithCounts = await getCategories();
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -370,8 +370,15 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
+  // console.log(`[getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
+  // console.log(`[getTopicById] mockTopics içindeki mevcut ID'ler: `, mockTopics.map(t => t.id));
   const topic = mockTopics.find(t => t.id === topicId);
-  return new Promise(resolve => setTimeout(() => resolve(topic), 50));
+  // if (!topic) {
+  //   console.warn(`[getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
+  // } else {
+  //   console.log(`[getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
+  // }
+  return new Promise(resolve => setTimeout(() => resolve(topic), 20)); // Simüle edilmiş ağ gecikmesi
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
@@ -408,15 +415,27 @@ export const searchTopics = async (
     return matchesQuery;
   });
 
-  // Sıralama mantığı... (kısaltıldı)
   switch (sortBy) {
     case 'tarih_yeni': results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime()); break;
     case 'tarih_eski': results.sort((a, b) => new Date(a.lastReplyAt).getTime() - new Date(b.lastReplyAt).getTime()); break;
-    // Diğer sıralama ölçütleri eklenebilir
+    case 'baslik_az': results.sort((a, b) => a.title.localeCompare(b.title)); break;
+    case 'baslik_za': results.sort((a, b) => b.title.localeCompare(a.title)); break;
+    case 'cevap_sayisi_cok': results.sort((a, b) => (b.postCount || 0) - (a.postCount || 0)); break;
+    case 'cevap_sayisi_az': results.sort((a, b) => (a.postCount || 0) - (b.postCount || 0)); break;
     default: results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime()); break;
   }
   return new Promise(resolve => setTimeout(() => resolve(results), 50));
 };
+
+export const mockContests: Contest[] = [
+  { id: 'contest1', title: 'En İyi Oyun İncelemesi Yarışması', description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!', startDate: new Date(2024, 6, 1).toISOString(), endDate: new Date(2024, 7, 31).toISOString(), prize: '1000 Puan + "Usta Eleştirmen" Rozeti', status: 'active', icon: AwardIcon },
+  { id: 'contest2', title: 'Pixel Art Tasarım Yarışması: "Retro Gelecek"', description: 'Retro ve fütüristik temaları birleştiren bir pixel art oluşturun. Yaratıcılığınızı sergileyin!', startDate: new Date(2024, 7, 15).toISOString(), endDate: new Date(2024, 8, 15).toISOString(), prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma', status: 'upcoming', icon: PaletteIcon },
+];
+
+export const rankSets: RankSet[] = [
+  { id: 'general-epic', title: 'Genel Epik Oyun Temalı Rütbeler', icon: Shield, ranks: [ { name: 'Acemi Kaşif' }, { name: 'Yolcu' }, { name: 'Çırak Savaşçı' }, { name: 'Lonca Yoldaşı' }, { name: 'Deneyimli Maceracı' }, { name: 'Bilge Rehber' }, { name: 'Arena Şampiyonu' }, { name: 'Krallık Muhafızı' }, { name: 'Efsanevi Kahraman' }, { name: 'Diyar Lordu/Leydisi' }, { name: 'Yıldızların Fatihi' }, { name: 'Panteon Eliti' } ] },
+];
+
 
 export const getContests = async (): Promise<Contest[]> => new Promise(resolve => setTimeout(() => resolve(mockContests), 50));
 export const getAllRankSets = async (): Promise<RankSet[]> => new Promise(resolve => setTimeout(() => resolve(rankSets), 50));
@@ -436,6 +455,8 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
 };
 
 // --- OTOMATİK HESAPLAMALAR ---
+// Bu blok, mockTopics her değiştiğinde çalışacak şekilde ayarlanmalı veya getTopicsBy... fonksiyonları içinde ele alınmalı.
+// Şimdilik, bu blok sadece ilk yüklemede çalışır. Dinamik eklemeler için bu mantığın yeniden çağrılması gerekir.
 mockUsers.forEach(user => {
   user.totalPosts = mockPosts.filter(p => p.author.id === user.id).length;
   user.totalTopics = mockTopics.filter(t => t.author.id === user.id).length;
@@ -450,20 +471,28 @@ mockTopics.forEach(topic => {
 
   if (relevantPosts.length > 0) {
     const firstPost = relevantPosts[0];
-    topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
-    topic.likeCount = firstPost.likes || 0;
+    if (firstPost && firstPost.content) {
+        topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
+    } else {
+        topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
+    }
+    topic.likeCount = firstPost?.likes || 0;
 
     const lastReply = relevantPosts[relevantPosts.length - 1];
     topic.lastReplyAt = lastReply.createdAt;
     topic.lastReplyAuthorUsername = lastReply.author.username;
     topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
     topic.lastReplyAuthorId = lastReply.author.id;
-    topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+    if (lastReply && lastReply.content) {
+        topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+    } else {
+        topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
+    }
+
   } else {
-    // Gönderisi olmayan konular için varsayılan değerler
     topic.postCount = 0;
-    topic.lastReplyAt = topic.createdAt; // Son cevap zamanı, konu oluşturma zamanı olsun
-    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Başlıktan özet
+    topic.lastReplyAt = topic.createdAt;
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
     topic.likeCount = 0;
     topic.lastReplyAuthorUsername = undefined;
     topic.lastReplyAuthorAvatarUrl = undefined;
