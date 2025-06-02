@@ -48,7 +48,7 @@ const Header = () => {
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Üyeler', icon: Users },
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
-    { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, // Added Ranks page
+    { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, 
   ];
 
   const adminNavItems: NavItem[] = [
@@ -144,6 +144,12 @@ const Header = () => {
                   <Link href={`/profile/${currentUser.id}`} className="cursor-pointer">
                     <UserIcon className="mr-2 h-4 w-4" />
                     <span>Profil</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/profile/settings" className="cursor-pointer">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Ayarlar</span>
                   </Link>
                 </DropdownMenuItem>
                 {currentUser.role === 'admin' && (

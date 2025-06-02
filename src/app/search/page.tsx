@@ -1,16 +1,16 @@
 
 'use client'; 
 
-import { useSearchParams, useRouter } from 'next/navigation'; // Added useRouter
+import { useSearchParams, useRouter } from 'next/navigation'; 
 import { useEffect, useState, useCallback } from 'react';
 import TopicList from '@/components/forum/TopicList';
-import { searchTopics, getFlattenedCategoriesForMoveDialog as fetchMockCategories } from '@/lib/placeholder-data'; // Renamed to avoid confusion
+import { searchTopics, getFlattenedCategoriesForMoveDialog as fetchMockCategories } from '@/lib/placeholder-data'; 
 import type { Topic, Category as CategoryType } from '@/types';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { SearchIcon, Loader2, Filter, UserSearch as UserSearchIcon, SortAsc, SortDesc } from 'lucide-react'; // Added UserSearchIcon, SortAsc, SortDesc
+import { SearchIcon, Loader2, Filter, UserSearch as UserSearchIcon, SortAsc, SortDesc } from 'lucide-react'; 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'; // Added CardHeader, CardTitle for better structure
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'; 
 
 const ALL_ITEMS_FILTER_VALUE = "_ALL_"; 
 
@@ -56,7 +56,6 @@ export default function SearchPage() {
     const effectiveAuthor = authorFilter.trim();
     const effectiveSortBy = currentSortBy;
 
-    // Update URL without navigation if using Next.js 13+ App Router and client component
     const params = new URLSearchParams();
     if (effectiveQuery) params.set('q', effectiveQuery);
     if (effectiveCategory) params.set('category', effectiveCategory);
@@ -64,12 +63,6 @@ export default function SearchPage() {
     if (effectiveAuthor) params.set('author', effectiveAuthor);
     if (effectiveSortBy && effectiveSortBy !== 'alaka_duzeyi') params.set('sort', effectiveSortBy);
     
-    // Debounce or use a button if this causes too many re-renders or API calls
-    // For prototype, direct push is fine.
-    // router.push(`/search?${params.toString()}`, { scroll: false }); // This would navigate
-    // For just updating URL without re-fetching, window.history.replaceState might be an option,
-    // but for prototype, let's keep it simple. URL updates on explicit search actions.
-
     if (!effectiveQuery && !effectiveCategory && !effectiveTag && !effectiveAuthor) {
       setResults([]);
       setIsLoading(false);
@@ -79,7 +72,7 @@ export default function SearchPage() {
     const searchResults = await searchTopics(effectiveQuery, effectiveCategory, effectiveTag, effectiveAuthor, effectiveSortBy); 
     setResults(searchResults);
     setIsLoading(false);
-  }, [router]); // Removed router from deps if not navigating
+  }, []);
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -106,7 +99,7 @@ export default function SearchPage() {
       performSearch(initialQuery, initialCategory, initialTag, initialAuthor, initialSort);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, performSearch]); // Added performSearch to dependencies
+  }, [searchParams, performSearch]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +115,7 @@ export default function SearchPage() {
     if (authorQuery.trim()) params.set('author', authorQuery.trim());
     if (sortBy && sortBy !== 'alaka_duzeyi') params.set('sort', sortBy);
     router.push(`/search?${params.toString()}`, { scroll: false });
-  }
+  };
 
   const handleFilterChange = () => {
      performSearch(query, selectedCategory, selectedTag, authorQuery, sortBy);
@@ -131,8 +124,6 @@ export default function SearchPage() {
 
   const handleCategoryChange = (value: string) => {
     setSelectedCategory(value);
-    // Delay search slightly to allow other filters to be set by user if needed
-    // For prototype, instant search is fine.
     performSearch(query, value, selectedTag, authorQuery, sortBy);
     updateUrl();
   };
@@ -168,7 +159,6 @@ export default function SearchPage() {
     performSearch("", "", "", "", 'alaka_duzeyi'); 
     router.push('/search', { scroll: false });
   };
-
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -286,18 +276,22 @@ export default function SearchPage() {
           {(query || selectedCategory || selectedTag || authorQuery ) && 
             <p className="mb-4 text-muted-foreground">
               {`Arama sonuçları: `}
-              {query && <strong className="text-foreground">"{query}"</strong> sorgusu için`}
+              {query && <>"<strong className="text-foreground">{query}</strong>" sorgusu için</>}
               {query && (selectedCategory || selectedTag || authorQuery) && `, `}
-              {selectedCategory && allCategories.find(c => c.id === selectedCategory) && ` Kategori: `}
-              {selectedCategory && allCategories.find(c => c.id === selectedCategory) && <strong className="text-foreground">{allCategories.find(c => c.id === selectedCategory)?.name}</strong>}
+              {selectedCategory && allCategories.find(c => c.id === selectedCategory) && <> Kategori: <strong className="text-foreground">{allCategories.find(c => c.id === selectedCategory)?.name}</strong></>}
               {(query || selectedCategory) && (selectedTag || authorQuery) && `, `}
-              {selectedTag && ` Etiket: `}
-              {selectedTag && <strong className="text-foreground">{selectedTag.charAt(0).toUpperCase() + selectedTag.slice(1)}</strong>}
+              {selectedTag && <> Etiket: <strong className="text-foreground">{selectedTag.charAt(0).toUpperCase() + selectedTag.slice(1)}</strong></>}
               {(query || selectedCategory || selectedTag) && authorQuery && `, `}
-              {authorQuery && ` Yazar: `}
-              {authorQuery && <strong className="text-foreground">{authorQuery}</strong>}
-              {sortBy !== 'alaka_duzeyi' && `, Sıralama: <strong class="text-foreground">${sortOptions.find(s => s.value === sortBy)?.label || sortBy}</strong>`}
-              .
+              {authorQuery && <> Yazar: <strong className="text-foreground">{authorQuery}</strong></>}
+              {sortBy !== 'alaka_duzeyi' && (
+                <>
+                  {`, Sıralama: `}
+                  <strong className="text-foreground">
+                    {sortOptions.find(s => s.value === sortBy)?.label || sortBy}
+                  </strong>
+                  .
+                </>
+              )}
             </p>
           }
           {results.length > 0 ? (
