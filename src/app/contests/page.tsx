@@ -8,6 +8,7 @@ import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils'; // Import cn utility
 
 // Dummy icon for Trophy if not available in lucide-react or to ensure it's always defined
 const TrophyIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -93,7 +94,13 @@ export default async function ContestsPage() {
           const StatusIcon = getStatusIcon(contest.status);
           const isActive = contest.status === 'active';
           return (
-            <Card key={contest.id} className="bg-card shadow-lg hover:shadow-accent/20 transition-shadow duration-300 flex flex-col">
+            <Card 
+              key={contest.id} 
+              className={cn(
+                "bg-card shadow-lg hover:shadow-accent/20 transition-all duration-300 flex flex-col",
+                isActive && "ring-2 ring-primary shadow-primary/30 hover:shadow-primary/40"
+              )}
+            >
               <CardHeader>
                 <div className="flex justify-between items-start mb-2">
                     <ContestIcon className="h-10 w-10 text-accent flex-shrink-0 mr-3" />
@@ -113,7 +120,7 @@ export default async function ContestsPage() {
                   </div>
                   <div className="flex items-center text-muted-foreground">
                     <AwardIcon className="h-4 w-4 mr-2 text-primary" />
-                    <span className="font-semibold text-foreground">{contest.prize}</span>
+                    <span className="font-bold text-accent">{contest.prize}</span>
                   </div>
                 </div>
               </CardContent>
