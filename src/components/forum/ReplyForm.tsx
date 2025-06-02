@@ -9,11 +9,12 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
-import { useCurrentUser } from '@/hooks/useCurrentUser'; 
+import { Send, Paperclip, Smile, Camera } from 'lucide-react'; // Added Paperclip, Smile, Camera
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const replySchema = z.object({
-  content: z.string().min(10, { message: "Cevap en az 10 karakter uzunluğunda olmalıdır." }).max(5000),
+  content: z.string().min(1, { message: "Cevap boş olamaz." }).max(5000), // Min length reduced for quicker replies
 });
 
 type ReplyFormValues = z.infer<typeof replySchema>;
@@ -39,14 +40,14 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
   useEffect(() => {
     if (initialQuotedText) {
       const currentContent = form.getValues('content');
-      if (!currentContent || currentContent === initialQuotedText.substring(0, currentContent.length)) { 
+      if (!currentContent || currentContent === initialQuotedText.substring(0, currentContent.length)) {
          form.setValue('content', initialQuotedText, { shouldValidate: true });
       } else if (currentContent !== initialQuotedText) {
          form.setValue('content', `${currentContent}\n\n${initialQuotedText}`, { shouldValidate: true });
       }
       const textarea = document.getElementById('reply-content') as HTMLTextAreaElement;
       textarea?.focus();
-      textarea?.setSelectionRange(textarea.value.length, textarea.value.length); 
+      textarea?.setSelectionRange(textarea.value.length, textarea.value.length);
     }
   }, [initialQuotedText, form]);
 
@@ -67,14 +68,14 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
       title: 'Cevap Gönderildi (Mock)',
       description: 'Cevabınız başarıyla gönderildi.',
     });
-    form.reset({ content: '' }); 
+    form.reset({ content: '' });
     setIsSubmitting(false);
-    onReplySubmitted?.(); 
+    onReplySubmitted?.();
   };
 
   if (!currentUser) {
     return (
-      <div className="p-6 bg-card rounded-lg shadow text-center">
+      <div className="p-4 sm:p-6 bg-card rounded-lg shadow text-center">
         <p className="text-muted-foreground">Lütfen cevap yazmak için <a href="/login" className="text-primary hover:underline">giriş yapın</a> veya <a href="/signup" className="text-primary hover:underline">kayıt olun</a>.</p>
       </div>
     );
@@ -82,34 +83,54 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 p-6 bg-card rounded-lg shadow">
-        <FormField
-          control={form.control}
-          name="content"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel htmlFor="reply-content" className="sr-only">Cevabınız</FormLabel>
-              <FormControl>
-                <Textarea
-                  id="reply-content"
-                  placeholder="Cevabınızı buraya yazın... Saygılı ve yapıcı olun. @kullaniciadi ile bahsedebilirsiniz."
-                  className="min-h-[150px] bg-background text-base"
-                  {...field}
-                />
-              </FormControl>
-              <FormDescription>
-                 Temel Markdown desteklenir: **kalın**, *italik*, `kod satırı`, ```kod bloğu```, > alıntı, - liste, 1. sıralı liste, ![resim](resim-url), [bağlantı](url), ~~üstü çizili~~, --- (yatay çizgi).
-              </FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting} className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Send className="h-4 w-4 mr-2" />
-            {isSubmitting ? 'Gönderiliyor...' : 'Cevap Yaz'}
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 p-3 sm:p-4 bg-card rounded-lg shadow-md">
+        <div className="flex items-start space-x-3">
+          <Avatar className="h-10 w-10 flex-shrink-0 mt-1">
+            <AvatarImage src={currentUser.avatarUrl || `https://placehold.co/40x40.png`} alt={currentUser.username} data-ai-hint={currentUser.dataAiHint || "user avatar"} />
+            <AvatarFallback>{currentUser.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+          </Avatar>
+          <FormField
+            control={form.control}
+            name="content"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel htmlFor="reply-content" className="sr-only">Cevabınız</FormLabel>
+                <FormControl>
+                  <Textarea
+                    id="reply-content"
+                    placeholder={`${currentUser.username} olarak cevap yaz...`}
+                    className="min-h-[80px] bg-background text-sm sm:text-base border-border focus:border-primary"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-xs" />
+              </FormItem>
+            )}
+          />
+        </div>
+        <div className="flex justify-between items-center pl-13"> {/* pl-13 = avatar width (10) + space (3) */}
+           <div className="flex items-center space-x-1.5">
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Dosya Ekle"})}>
+              <Paperclip className="h-4 w-4" />
+              <span className="sr-only">Dosya ekle</span>
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Emoji Ekle"})}>
+              <Smile className="h-4 w-4" />
+              <span className="sr-only">Emoji ekle</span>
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Resim Ekle"})}>
+              <Camera className="h-4 w-4" />
+              <span className="sr-only">Resim ekle</span>
+            </Button>
+          </div>
+          <Button type="submit" disabled={isSubmitting} className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 text-sm h-9">
+            <Send className="h-4 w-4 mr-1.5" />
+            {isSubmitting ? 'Gönderiliyor...' : 'Gönder'}
           </Button>
         </div>
+         <FormDescription className="text-xs text-muted-foreground pl-13">
+            Temel Markdown desteklenir.
+         </FormDescription>
       </form>
     </Form>
   );

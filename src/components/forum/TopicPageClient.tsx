@@ -6,8 +6,8 @@ import PostList from '@/components/forum/PostList';
 import ReplyForm from '@/components/forum/ReplyForm';
 import { getTopicById, getPostsByTopicId, getFlattenedCategoriesForMoveDialog } from '@/lib/placeholder-data';
 import type { Topic, Post } from '@/types';
-import { Badge } from '@/components/ui/badge';
-import { Tag, Lock, Pin, CalendarDays, User, MoveVertical, Trash2, Edit2, Star, EyeOff, Twitter, Facebook, Share2 } from 'lucide-react'; // Added Twitter, Facebook, Share2
+import { Badge as ShadBadge } from '@/components/ui/badge'; // Renamed to avoid conflict
+import { Tag, Lock, Pin, CalendarDays, User, MoveVertical, Trash2, Edit2, Star, EyeOff, Twitter, Facebook, Share2, FolderKanban, MessageSquareText } from 'lucide-react';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import Link from 'next/link';
@@ -26,7 +26,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Separator } from '@/components/ui/separator'; // Added Separator
+import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface TopicPageClientProps {
   params: { topicId: string };
@@ -46,7 +47,9 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   const [currentUrl, setCurrentUrl] = useState('');
 
   useEffect(() => {
-    setCurrentUrl(window.location.href);
+    if (typeof window !== 'undefined') {
+      setCurrentUrl(window.location.href);
+    }
     async function fetchData() {
       setIsLoading(true);
       try {
@@ -77,11 +80,17 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     document.getElementById('reply-form-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleReplySubmitted = () => {
+  const handleReplySubmitted = async () => {
     setQuotedTextForReply('');
-    // Potentially re-fetch posts or optimistically update UI
+    // Re-fetch posts to show the new reply
+    if (topic) {
+      setIsLoading(true); // Optional: show loading state for posts
+      const postsData = await getPostsByTopicId(topic.id);
+      setPosts(postsData);
+      setIsLoading(false);
+    }
   };
-
+  
   const handleMoveTopic = async () => {
     if (!selectedCategoryForMove || selectedCategoryForMove === topic?.categoryId) {
       toast({
@@ -91,7 +100,6 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       });
       return;
     }
-    // Mock API call
     console.log(`Mock: Moving topic ${topic?.id} to category ${selectedCategoryForMove}`);
     await new Promise(resolve => setTimeout(resolve, 500));
     toast({
@@ -110,7 +118,6 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     if (action === "Sabitle/Kaldır") actionText = currentStatus ? "Sabitlemeyi Kaldır" : "Sabitle";
     if (action === "Gizle/Göster") actionText = currentStatus ? "Görünür Yap" : "Gizle";
     if (action === "Öne Çıkar/Kaldır") actionText = currentStatus ? "Öne Çıkarmayı Kaldır" : "Öne Çıkar";
-
 
     toast({
       title: `Konu Moderasyon Eylemi (${actionText})`,
@@ -137,54 +144,52 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   };
 
 
-  if (isLoading) {
-    return <p className="text-center text-muted-foreground">Yükleniyor...</p>;
+  if (isLoading && !topic) { // Show full page skeleton only if topic data is not yet loaded
+    return (
+      <div className="space-y-6">
+        <div className="p-4 sm:p-6 bg-card rounded-lg shadow-md">
+          <Skeleton className="h-8 w-3/4 mb-3" />
+          <Skeleton className="h-4 w-1/2 mb-1" />
+          <Skeleton className="h-4 w-1/3 mb-3" />
+          <div className="flex flex-wrap gap-2">
+            <Skeleton className="h-5 w-16 rounded-full" />
+            <Skeleton className="h-5 w-20 rounded-full" />
+          </div>
+        </div>
+        <div className="space-y-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="flex space-x-4 p-4 bg-card rounded-lg shadow-md">
+              <Skeleton className="h-10 w-10 rounded-full" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-1/4" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   }
 
+
   if (!topic) {
-    return <p className="text-center text-destructive">Konu bulunamadı.</p>;
+    return <p className="text-center text-destructive py-10">Konu bulunamadı veya yüklenirken bir sorun oluştu.</p>;
   }
 
   const canManageTopic = currentUser && (currentUser.role === 'admin' || currentUser.role === 'moderator');
 
   return (
     <div className="space-y-6">
-      <header className="p-6 bg-card rounded-lg shadow">
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
-            <div>
-                <div className="flex items-center gap-2 mb-2 flex-wrap">
-                {topic.isPinned && <Badge variant="outline" className="border-accent text-accent"><Pin className="h-3 w-3 mr-1" /> Sabitlenmiş</Badge>}
-                {topic.isLocked && <Badge variant="destructive"><Lock className="h-3 w-3 mr-1" /> Kilitli</Badge>}
-                {topic.isFeatured && <Badge variant="outline" className="border-yellow-500 text-yellow-500"><Star className="h-3 w-3 mr-1" /> Öne Çıkan</Badge>}
-                {topic.isHidden && <Badge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</Badge>}
-                </div>
-                <h1 className="text-4xl font-headline text-primary mb-3">{topic.title}</h1>
-                <div className="text-sm text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 items-center">
-                    <div className="flex items-center">
-                        <User className="h-4 w-4 mr-1.5" />
-                        Yazan: <Link href={`/profile/${topic.author.id}`} className="ml-1 font-medium text-foreground hover:text-accent">{topic.author.username}</Link>
-                    </div>
-                    <div className="flex items-center">
-                        <CalendarDays className="h-4 w-4 mr-1.5" />
-                        Oluşturulma: {format(new Date(topic.createdAt), "d MMMM yyyy, HH:mm", { locale: tr })}
-                    </div>
-                </div>
-                {topic.tags && topic.tags.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                    {topic.tags.map(tag => (
-                    <Badge key={tag} variant="secondary" className="bg-muted hover:bg-muted/80">
-                        <Tag className="h-3 w-3 mr-1"/> {tag}
-                    </Badge>
-                    ))}
-                </div>
-                )}
-            </div>
+      <header className="p-4 sm:p-6 bg-card rounded-lg shadow-md">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-3">
+            <h1 className="text-2xl sm:text-3xl font-headline text-primary">{topic.title}</h1>
             {canManageTopic && (
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 mt-2 sm:mt-0 self-start sm:self-center">
+                <div className="flex flex-wrap gap-2 items-center self-start sm:self-center">
                     <AlertDialog open={isMoveTopicDialogOpen} onOpenChange={setIsMoveTopicDialogOpen}>
                         <AlertDialogTrigger asChild>
-                            <Button variant="outline" size="sm">
-                                <MoveVertical className="h-4 w-4 mr-2" /> Konu Taşı
+                            <Button variant="outline" size="sm" className="text-xs">
+                                <MoveVertical className="h-3.5 w-3.5 mr-1.5" /> Taşı
                             </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
@@ -217,54 +222,33 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
                             </AlertDialogFooter>
                         </AlertDialogContent>
                     </AlertDialog>
-                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Düzenle')}>
-                        <Edit2 className="h-4 w-4 mr-2" /> Düzenle
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Düzenle')} className="text-xs">
+                        <Edit2 className="h-3.5 w-3.5 mr-1.5" /> Düzenle
                     </Button>
                 </div>
             )}
         </div>
 
-        <Separator className="my-4" />
-
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
-                <span className="text-sm text-muted-foreground">Paylaş:</span>
-                <Button variant="outline" size="icon" onClick={() => handleSocialShare('twitter')} aria-label="Twitter'da paylaş">
-                    <Twitter className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" size="icon" onClick={() => handleSocialShare('facebook')} aria-label="Facebook'ta paylaş">
-                    <Facebook className="h-4 w-4" />
-                </Button>
-                {/* Add more share buttons if needed */}
-            </div>
-
-            {canManageTopic && (
-                <div className="flex flex-wrap gap-2">
-                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Kilitle/Aç', topic.isLocked)}>
-                        <Lock className="h-4 w-4 mr-2" /> {topic.isLocked ? 'Kilidi Aç' : 'Kilitle'}
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Sabitle/Kaldır', topic.isPinned)}>
-                        <Pin className="h-4 w-4 mr-2" /> {topic.isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle'}
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Öne Çıkar/Kaldır', topic.isFeatured)}>
-                        <Star className="h-4 w-4 mr-2" /> {topic.isFeatured ? 'Öne Çıkarmayı Kaldır' : 'Öne Çıkar'}
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Gizle/Göster', topic.isHidden)}>
-                        <EyeOff className="h-4 w-4 mr-2" /> {topic.isHidden ? 'Görünür Yap' : 'Gizle'}
-                    </Button>
-                    <Button variant="destructive" size="sm" onClick={() => handleTopicModerationAction('Konuyu Sil')}>
-                        <Trash2 className="h-4 w-4 mr-2" /> Konuyu Sil
-                    </Button>
-                </div>
-            )}
+        <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-muted-foreground items-center mb-3">
+            {topic.isPinned && <ShadBadge variant="outline" className="border-accent text-accent"><Pin className="h-3 w-3 mr-1" /> Sabitlenmiş</ShadBadge>}
+            {topic.isLocked && <ShadBadge variant="destructive"><Lock className="h-3 w-3 mr-1" /> Kilitli</ShadBadge>}
+            {topic.isFeatured && <ShadBadge variant="outline" className="border-yellow-500 text-yellow-500"><Star className="h-3 w-3 mr-1" /> Öne Çıkan</ShadBadge>}
+            {topic.isHidden && <ShadBadge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</ShadBadge>}
         </div>
+        
+        {/* Moved social share and moderation to a less prominent spot or integrate differently if needed */}
       </header>
 
-      <PostList posts={posts} topicAuthorId={topic.author.id} onQuote={handleQuote} />
+      <PostList
+        posts={posts}
+        topicAuthorId={topic.author.id}
+        topicTitle={topic.title} // Pass topic title
+        topicTags={topic.tags}   // Pass topic tags
+        onQuote={handleQuote}
+      />
 
       {!topic.isLocked && (
-        <section id="reply-form-section" aria-labelledby="reply-to-topic">
-          <h2 id="reply-to-topic" className="text-2xl font-headline text-foreground mb-4">Cevap Yaz</h2>
+        <section id="reply-form-section" aria-labelledby="reply-to-topic" className="mt-8">
           <ReplyForm
             topicId={topic.id}
             initialQuotedText={quotedTextForReply}
@@ -273,9 +257,9 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
         </section>
       )}
       {topic.isLocked && (
-         <p className="text-center text-muted-foreground p-4 bg-card rounded-lg shadow flex items-center justify-center">
+         <div className="text-center text-muted-foreground p-6 bg-card rounded-lg shadow flex items-center justify-center mt-8">
             <Lock className="h-5 w-5 mr-2"/> Bu konu kilitlidir. Yeni cevap yazılamaz.
-        </p>
+        </div>
       )}
     </div>
   );
