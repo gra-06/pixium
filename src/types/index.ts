@@ -2,13 +2,14 @@ export interface User {
   id: string;
   username: string;
   avatarUrl?: string;
+  coverImageUrl?: string; // Added for profile cover image
   description?: string;
-  linkedGameAccounts?: { platform: string; accountId: string }[];
+  linkedGameAccounts?: { platform: string; accountId: string; url?: string; }[]; // Added URL for direct linking
   points: number;
   badges: Badge[];
   role: 'user' | 'moderator' | 'admin';
   createdAt: string;
-  dataAiHint?: string; // Added for placeholder images
+  dataAiHint?: string; 
 }
 
 export interface Badge {

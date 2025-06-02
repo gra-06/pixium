@@ -1,3 +1,4 @@
+
 // src/components/layout/RightSidebar.tsx
 import Link from 'next/link';
 import Image from 'next/image';
@@ -35,16 +36,16 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
           <div className="flex items-center space-x-3">
             <Image src="https://placehold.co/60x60.png" alt="Cerberus Logosu" width={60} height={60} className="rounded-md" data-ai-hint="logo abstract" />
             <div>
-              <h4 className="font-headline text-lg text-[hsl(var(--custom-green))]">Cerberus</h4>
-              <p className="text-lg font-bold text-[hsl(var(--custom-green))]">1 850 000 P</p>
+              <h4 className="font-headline text-lg text-accent">Cerberus</h4>
+              <p className="text-lg font-bold text-accent">1 850 000 P</p>
             </div>
           </div>
           <p className="text-xs text-muted-foreground mt-3 leading-relaxed break-words">
             Cerberus - her göreve hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Teknoloji yığını: C++, Go, Assembler, WEB (React, Electron..) ve daha fazlası.
           </p>
           <div className="mt-4 space-y-1.5 text-xs">
-             <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-[hsl(var(--custom-green))] hover:underline">https://zelenka.guru/threads/6928567/</a></p>
-             <p className="mt-1"><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-[hsl(var(--custom-green))] hover:underline">https://t.me/cerberuso</a></p>
+             <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
+             <p className="mt-1"><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
         </CardContent>
       </Card>
@@ -62,7 +63,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
             {onlineUsers.map((user: User) => (
               <li key={user.id} className="flex items-center space-x-2.5">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src={user.avatarUrl || `https://placehold.co/32x32.png`} alt={user.username} data-ai-hint="avatar gaming" />
+                  <AvatarImage src={user.avatarUrl || `https://placehold.co/32x32.png`} alt={user.username} data-ai-hint={user.dataAiHint || "avatar gaming"} />
                   <AvatarFallback>{user.username.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">

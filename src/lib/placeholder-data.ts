@@ -5,10 +5,14 @@ export const mockUsers: User[] = [
   {
     id: 'user1',
     username: 'GamerGod', // Kept as is
-    avatarUrl: 'https://placehold.co/100x100.png',
-    dataAiHint: 'gaming avatar',
+    avatarUrl: 'https://placehold.co/160x160.png',
+    coverImageUrl: 'https://placehold.co/1200x300.png',
+    dataAiHint: 'gaming avatar space',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
-    linkedGameAccounts: [{ platform: 'Steam', accountId: 'gamergod123' }, { platform: 'PSN', accountId: 'GamerGod_PS' }],
+    linkedGameAccounts: [
+      { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' }, 
+      { platform: 'PSN', accountId: 'GamerGod_PS' }
+    ],
     points: 1250,
     badges: [
       { id: 'badge1', name: 'Forum Öncüsü', icon: 'Award', description: 'İlk hafta katıldı!' },
@@ -20,9 +24,10 @@ export const mockUsers: User[] = [
   {
     id: 'user2',
     username: 'PixelPrincess', // Kept as is
-    avatarUrl: 'https://placehold.co/100x100.png',
-    dataAiHint: 'female avatar',
+    avatarUrl: 'https://placehold.co/160x160.png',
+    dataAiHint: 'female avatar fantasy',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
+    linkedGameAccounts: [{ platform: 'Nintendo', accountId: 'PixelP' }],
     points: 800,
     badges: [{ id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' }],
     role: 'moderator',
@@ -31,6 +36,8 @@ export const mockUsers: User[] = [
   {
     id: 'user3',
     username: 'NoobMaster69', // Kept as is
+    avatarUrl: 'https://placehold.co/160x160.png',
+    dataAiHint: 'anonymous avatar',
     description: 'Sadece öğrenmek için buradayım!',
     points: 50,
     badges: [],
@@ -78,17 +85,16 @@ export const mockCategories: Category[] = [
     ]
   },
   {
-    id: 'cat2', // Bu ID'yi koruyalım ama adını "Popüler Oyunlar" olarak değiştirebiliriz
-    name: 'Popüler Oyunlar ve Seriler', // Önceki "Oyuna Özel Merkezler"
+    id: 'cat2', 
+    name: 'Popüler Oyunlar ve Seriler', 
     description: 'Geniş kitlelere hitap eden oyunlar için özel alanlar.',
-    slug: 'populer-oyunlar', // Slug da güncellendi
+    slug: 'populer-oyunlar', 
     topicCount: 5,
     postCount: 25,
-    icon: Gamepad2, // İkon kalabilir veya daha genel bir şey seçilebilir
+    icon: Gamepad2, 
     subCategories: [
       { id: 'subcat2-1', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 2, postCount: 10, icon: Target},
       { id: 'subcat2-2', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 3, postCount: 15, icon: Shield},
-      // Buraya daha fazla popüler oyun eklenebilir
     ]
   },
   {
@@ -107,7 +113,7 @@ export const mockCategories: Category[] = [
     slug: 'rehberler',
     topicCount: 75,
     postCount: 600,
-    icon: Brain, // Strateji ile aynı ikonu kullanıyor, çeşitlendirilebilir
+    icon: Brain, 
   },
   {
     id: 'cat5',
@@ -165,7 +171,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 1.5 Tartışması',
-    categoryId: 'subcat2-1', // Popüler oyunlar alt kategorisi
+    categoryId: 'subcat2-1', 
     author: mockUsers[0],
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
     lastReplyAt: new Date(2024, 4, 11, 11,0,0).toISOString(),
@@ -176,7 +182,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic4',
     title: 'Mystic Realms - Gizli Boss Rehberi',
-    categoryId: 'subcat2-2', // Popüler oyunlar alt kategorisi
+    categoryId: 'subcat2-2', 
     author: mockUsers[1],
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
     lastReplyAt: new Date(2024, 3, 7, 18,0,0).toISOString(),
@@ -187,7 +193,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic5',
     title: 'PC Toplama Yardımı - RTX 4090 Aşırı Isınıyor',
-    categoryId: 'platform-pc', // Artık PC platformu kategorisinde
+    categoryId: 'platform-pc', 
     author: mockUsers[2],
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 5, 2, 10,0,0).toISOString(),
@@ -198,7 +204,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic6',
     title: 'En İyi Strateji Oyunu Hangisi?',
-    categoryId: 'tur-strateji', // Strateji oyunları kategorisi
+    categoryId: 'tur-strateji', 
     author: mockUsers[0],
     createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 5, 4, 10,0,0).toISOString(),
