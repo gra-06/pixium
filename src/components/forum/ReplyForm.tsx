@@ -98,7 +98,7 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
                 />
               </FormControl>
               <FormDescription>
-                 Temel Markdown desteklenir: **kalın**, *italik*, `kod satırı`, ```kod bloğu```, > alıntı, - liste, 1. sıralı liste, ![resim alt metni](resim-url), [bağlantı metni](url).
+                 Temel Markdown desteklenir: **kalın**, *italik*, `kod satırı`, ```kod bloğu```, > alıntı, - liste, 1. sıralı liste, ![resim](resim-url), [bağlantı](url), ~~üstü çizili~~, --- (yatay çizgi).
               </FormDescription>
               <FormMessage />
             </FormItem>
