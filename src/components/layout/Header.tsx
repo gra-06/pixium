@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog } from 'lucide-react';
+import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard } from 'lucide-react'; // Added LayoutDashboard
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -51,15 +51,18 @@ const Header = () => {
     { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, 
   ];
 
-  const adminNavItems: NavItem[] = [
-     { href: '/admin/prompt-suggestions', label: 'AI İstemleri', icon: Sparkles, adminRequired: true },
-     { href: '/admin/users', label: 'Kullanıcı Yönetimi', icon: UserCog, adminRequired: true }, // Added User Management
+  // Admin navigation items will be handled separately in the user dropdown
+  const adminSpecificNavItems: NavItem[] = [
+     { href: '/admin/dashboard', label: 'Admin Kontrol Paneli', icon: LayoutDashboard, adminRequired: true }, // New Dashboard link
+     { href: '/admin/users', label: 'Kullanıcı Yönetimi', icon: UserCog, adminRequired: true },
+     { href: '/admin/prompt-suggestions', label: 'AI İstem Önerileri', icon: Sparkles, adminRequired: true },
+     // Add other admin-specific links here in the future
   ];
 
-  const allNavItems = currentUser?.role === 'admin' ? [...baseNavItems, ...otherNavItems, ...adminNavItems] : [...baseNavItems, ...otherNavItems];
+  const allNavItems = [...baseNavItems, ...otherNavItems]; // Removed admin items for general nav rendering
 
-  const regularNavItemsForDisplay = currentUser?.role === 'admin' ? baseNavItems : baseNavItems;
-  const dropdownNavItemsForDisplay = currentUser?.role === 'admin' ? [...otherNavItems, ...adminNavItems] : otherNavItems;
+  const regularNavItemsForDisplay = baseNavItems;
+  const dropdownNavItemsForDisplay = otherNavItems;
 
 
   const renderNavItems = (isMobile: boolean) => (
@@ -131,7 +134,7 @@ const Header = () => {
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-popover text-popover-foreground border-border shadow-lg" align="end" forceMount>
+              <DropdownMenuContent className="w-60 bg-popover text-popover-foreground border-border shadow-lg" align="end" forceMount> {/* Increased width to w-60 */}
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none font-headline">{currentUser.username}</p>
@@ -156,21 +159,18 @@ const Header = () => {
                 {currentUser.role === 'admin' && (
                   <>
                     <DropdownMenuSeparator />
-                    <DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5">Admin Paneli</DropdownMenuLabel>
-                    <DropdownMenuItem asChild>
-                      <Link href="/admin/prompt-suggestions" className="cursor-pointer">
-                        <Sparkles className="mr-2 h-4 w-4" />
-                        <span>AI İstemleri</span>
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/admin/users" className="cursor-pointer">
-                        <UserCog className="mr-2 h-4 w-4" />
-                        <span>Kullanıcı Yönetimi</span>
-                      </Link>
-                    </DropdownMenuItem>
+                    <DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5">Admin Araçları</DropdownMenuLabel>
+                    {adminSpecificNavItems.map(item => (
+                      <DropdownMenuItem key={item.label} asChild>
+                        <Link href={item.href} className="cursor-pointer">
+                          {item.icon && <item.icon className="mr-2 h-4 w-4" />}
+                          <span>{item.label}</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
                   </>
                 )}
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive-foreground focus:bg-destructive">
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Çıkış Yap</span>
@@ -202,6 +202,23 @@ const Header = () => {
               <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-card border-l-border p-4">
                 <nav className="flex flex-col space-y-3 mt-6">
                    {renderNavItems(true)}
+                   {/* Mobile Admin Links */}
+                   {currentUser && currentUser.role === 'admin' && (
+                     <>
+                        <DropdownMenuSeparator className="my-2 bg-border"/>
+                        <p className="px-2 text-xs font-semibold text-muted-foreground">Admin Araçları</p>
+                        {adminSpecificNavItems.map(item => (
+                           <SheetClose key={item.label} asChild>
+                             <Button variant="ghost" asChild className="justify-start w-full">
+                               <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
+                                 {item.icon && <item.icon className="h-4 w-4" />}
+                                 <span>{item.label}</span>
+                               </Link>
+                             </Button>
+                           </SheetClose>
+                        ))}
+                     </>
+                   )}
                   <DropdownMenuSeparator className="my-2 bg-border"/>
                    {!currentUser && (
                     <>
@@ -232,4 +249,3 @@ const Header = () => {
 };
 
 export default Header;
-
