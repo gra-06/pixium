@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import CategoryList from './CategoryList'; // For subcategories
 import { ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface CategoryItemProps {
   category: Category;
@@ -13,7 +14,10 @@ const CategoryItem = ({ category }: CategoryItemProps) => {
   const IconComponent = category.icon;
 
   return (
-    <Card className="hover:shadow-accent/20 hover:shadow-lg transition-shadow duration-300 ease-in-out flex flex-col">
+    <Card className={cn(
+      "border hover:shadow-accent/30 hover:shadow-xl hover:border-accent/70 transition-all duration-300 ease-in-out flex flex-col",
+      "border-border/50" // Default border
+      )}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="font-headline text-2xl text-primary flex items-center">

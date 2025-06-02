@@ -22,22 +22,22 @@
     --muted: 220 20% 20%; /* Muted backgrounds */
     --muted-foreground: 220 15% 65%; /* Muted text */
 
-    --accent: 330 100% 58%; /* Vibrant Neon Pink/Magenta */
-    --accent-foreground: 330 100% 97%; /* Very light pink/white for text on accent */
+    --accent: 145 90% 45%; /* Vibrant Neon Green */
+    --accent-foreground: 145 100% 10%; /* Dark Green for text on accent */
 
     --destructive: 0 70% 55%; /* A standard red for destructive actions */
     --destructive-foreground: 0 0% 98%;
 
     --border: 220 25% 18%; /* Subtle border */
     --input: 220 25% 14%; /* Input background */
-    --ring: 210 100% 60%; /* Accent for rings, slightly brighter primary */
+    --ring: 145 90% 50%; /* Accent for rings, slightly brighter accent green */
 
     --radius: 0.5rem;
 
     --chart-1: hsl(var(--primary));
     --chart-2: hsl(var(--accent));
     --chart-3: 210 70% 65%; /* Lighter Primary */
-    --chart-4: 330 70% 70%; /* Lighter Accent */
+    --chart-4: 145 70% 60%; /* Lighter Accent Green */
     --chart-5: 210 50% 75%; /* Even Lighter Primary */
     
     /* Sidebar specific theming */
@@ -46,7 +46,7 @@
     --sidebar-primary: hsl(var(--primary));
     --sidebar-primary-foreground: hsl(var(--primary-foreground));
     --sidebar-accent: 220 30% 18%; 
-    --sidebar-accent-foreground: hsl(var(--accent-foreground)); 
+    --sidebar-accent-foreground: 145 80% 85%; /* Light green for text on dark blue sidebar accent */
     --sidebar-border: 220 25% 15%;
     --sidebar-ring: hsl(var(--ring));
   }

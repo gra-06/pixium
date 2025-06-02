@@ -22,8 +22,8 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 
   return (
     <Card className={cn(
-      "bg-card shadow-sm hover:shadow-md transition-shadow duration-200 ease-in-out",
-      topic.isFeatured && "border-2 border-accent/50 shadow-accent/10"
+      "bg-card shadow-md hover:shadow-lg hover:shadow-accent/20 hover:border-accent/50 border border-border/30 transition-all duration-300 ease-in-out",
+      topic.isFeatured && "border-2 border-accent shadow-accent/25"
     )}>
       <CardContent className="p-3 flex flex-row gap-3"> {/* Reduced padding and gap */}
         {/* Author Avatar - Left Side */}
@@ -125,4 +125,3 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 };
 
 export default TopicItem;
-
