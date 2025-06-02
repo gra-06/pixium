@@ -9,9 +9,10 @@ export const mockUsers: User[] = [
   {
     id: 'user1',
     username: 'GamerGod',
-    avatarUrl: '/placeholder-images/gamergod-avatar.png',
-    coverImageUrl: '/placeholder-images/gamergod-cover.jpg',
+    avatarUrl: '/placeholder-images/gamergod-avatar.png', // Assuming this local image exists
+    coverImageUrl: 'https://placehold.co/600x200.png',
     dataAiHint: 'gaming avatar space',
+    coverDataAiHint: 'gaming background abstract',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
     linkedGameAccounts: [
       { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' },
@@ -27,9 +28,10 @@ export const mockUsers: User[] = [
   {
     id: 'user2',
     username: 'PixelPrincess',
-    avatarUrl: '/placeholder-images/pixelprincess-avatar.png',
-    coverImageUrl: '/placeholder-images/pixelprincess-cover.jpg',
+    avatarUrl: '/placeholder-images/pixelprincess-avatar.png', // Assuming this local image exists
+    coverImageUrl: 'https://placehold.co/600x200.png',
     dataAiHint: 'female avatar fantasy',
+    coverDataAiHint: 'fantasy landscape magical',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
     points: 8500,
     badges: [ { id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' } ],
@@ -42,7 +44,9 @@ export const mockUsers: User[] = [
     id: 'user3',
     username: 'NoobMaster69',
     avatarUrl: 'https://placehold.co/160x160.png?text=NM',
+    coverImageUrl: 'https://placehold.co/288x80.png',
     dataAiHint: 'anonymous avatar',
+    coverDataAiHint: 'simple pattern geometric',
     description: 'Sadece öğrenmek için buradayım!',
     points: 50,
     badges: [ { id: 'badge-welcome', name: 'Hoş Geldin!', icon: 'Smile', description: 'Foruma katıldı.'} ],
@@ -51,12 +55,27 @@ export const mockUsers: User[] = [
     createdAt: new Date(2024, 5, 1).toISOString(),
     isVip: false,
   },
-  { id: 'user4', username: 'CyberNinja', points: 2300, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', isVip: false },
+  { 
+    id: 'user4', 
+    username: 'CyberNinja', 
+    avatarUrl: 'https://placehold.co/160x160.png?text=CN',
+    coverImageUrl: 'https://placehold.co/288x80.png',
+    dataAiHint: 'cyberpunk avatar',
+    coverDataAiHint: 'neon city night',
+    points: 2300, 
+    badges: [], 
+    role: 'user', 
+    rank: 'Deneyimli Maceracı', 
+    createdAt: new Date(2023, 3, 10).toISOString(), 
+    isVip: false 
+  },
   {
     id: 'userReviewer',
     username: 'ReviewerPerson',
     avatarUrl: 'https://placehold.co/160x160.png?text=RP',
+    coverImageUrl: 'https://placehold.co/288x80.png',
     dataAiHint: 'reviewer avatar',
+    coverDataAiHint: 'books notes paper',
     description: 'Tarafsız ve detaylı incelemeler.',
     points: 1200,
     badges: [{ id: 'badge-critic', name: 'Keskin Göz', icon: 'Eye', description: '5 detaylı inceleme yazdı.' }],
@@ -69,7 +88,9 @@ export const mockUsers: User[] = [
     id: 'userDebugger',
     username: 'DebuggerMan',
     avatarUrl: 'https://placehold.co/160x160.png?text=DB',
+    coverImageUrl: 'https://placehold.co/288x80.png',
     dataAiHint: 'code avatar tech',
+    coverDataAiHint: 'circuit board matrix',
     description: 'Hataları ayıklar, sorunları çözer.',
     points: 7777,
     badges: [{ id: 'badge-bugfinder', name: 'Bug Kaşifi', icon: 'Bug', description: 'Önemli bir hata buldu.' }],
@@ -140,7 +161,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 0, // Will be updated by updateTopicCounts
     viewCount: 5,
     tags: ['debug', 'test', 'basit'],
     isFeatured: true,
@@ -194,11 +215,12 @@ export let mockTopics: Topic[] = [
 ];
 
 export let mockPosts: Post[] = [
+  // topic-kral-test gönderileri
   {
     id: 'post-kral-test-1',
     topicId: 'topic-kral-test',
     author: gamerGodUser,
-    content: "Bu, süper basit test konusunun ilk ve ana gönderisidir. Eğer bunu görüyorsanız, konu ve ilk gönderi yüklemesi temel düzeyde çalışıyor demektir.",
+    content: "Bu, süper basit test konusunun ilk ve ana gönderisidir. Eğer bunu görüyorsanız, konu ve ilk gönderi yüklemesi temel düzeyde çalışıyor demektir. Bu konunun öne çıkan olarak işaretlenmiş olması gerekiyor.",
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 2,
   },
@@ -206,7 +228,7 @@ export let mockPosts: Post[] = [
     id: 'post-kral-test-2',
     topicId: 'topic-kral-test',
     author: pixelPrincessUser,
-    content: "Harika! Test konusunu görebiliyorum. Umarım bu sefer çalışır.",
+    content: "Harika! Test konusunu görebiliyorum. Umarım bu sefer sorunsuz çalışır. Herkese selam!",
     createdAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 1,
     quotedPostId: 'post-kral-test-1'
@@ -364,22 +386,22 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  console.log(`[DEBUG getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
-  // console.log(`[DEBUG getTopicById] Çağrı anındaki mockTopics ID'leri: `, mockTopics.map(t => t.id));
+  // console.log(`[DEBUG getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
+  // console.log(`[DEBUG getTopicById] Mevcut mockTopics ID'leri: ${mockTopics.map(t => t.id).join(', ')}`);
   const topic = mockTopics.find(t => t.id === topicId);
-  if (!topic) {
-    console.warn(`[DEBUG getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
-  } else {
-    console.log(`[DEBUG getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
-  }
+  // if (!topic) {
+  //   console.warn(`[DEBUG getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
+  // } else {
+  //   console.log(`[DEBUG getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
+  // }
   return new Promise(resolve => setTimeout(() => resolve(topic), 10));
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
-  console.log(`[DEBUG getPostsByTopicId] Çağrıldı. Aranan topicId: "${topicId}"`);
+  // console.log(`[DEBUG getPostsByTopicId] Çağrıldı. Aranan topicId: "${topicId}"`);
   const posts = mockPosts.filter(post => post.topicId === topicId)
       .sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() );
-  console.log(`[DEBUG getPostsByTopicId] "${topicId}" için bulunan gönderi sayısı: ${posts.length}`);
+  // console.log(`[DEBUG getPostsByTopicId] "${topicId}" için bulunan gönderi sayısı: ${posts.length}`);
   return new Promise(resolve => setTimeout(() => resolve(posts), 10));
 };
 
@@ -469,10 +491,9 @@ const updateTopicCounts = () => {
       if (firstPost && firstPost.content) {
           topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
       } else {
-          // Eğer ilk gönderi yoksa veya içeriği boşsa, konunun başlığını snippet olarak kullan
           topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
       }
-      topic.likeCount = firstPost?.likes || 0; // İlk gönderinin beğenisi
+      topic.likeCount = firstPost?.likes || 0; 
 
       const lastReply = relevantPosts[relevantPosts.length - 1];
       topic.lastReplyAt = lastReply.createdAt;
@@ -485,10 +506,10 @@ const updateTopicCounts = () => {
           topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
       }
 
-    } else { // Konunun hiç gönderisi yoksa
+    } else { 
       topic.postCount = 0;
-      topic.lastReplyAt = topic.createdAt; // Son cevap zamanı, konu oluşturma zamanı olsun
-      topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Başlığı snippet yap
+      topic.lastReplyAt = topic.createdAt; 
+      topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
       topic.likeCount = 0;
       topic.lastReplyAuthorUsername = undefined;
       topic.lastReplyAuthorAvatarUrl = undefined;
@@ -498,4 +519,4 @@ const updateTopicCounts = () => {
   });
 };
 
-updateTopicCounts(); // Veri tanımlamalarından hemen sonra çağır
+updateTopicCounts(); 

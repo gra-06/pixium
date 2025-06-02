@@ -25,7 +25,7 @@ const UserProfilePopup = ({ user }: UserProfilePopupProps) => {
     'hsl(var(--primary))',
     'hsl(var(--accent))',
     'hsl(var(--secondary))',
-    'hsl(var(--destructive))',
+    // 'hsl(var(--destructive))', // Destructive might not fit the "VIP" feel
     'hsl(145 90% 45%)', // Neon Green
     'hsl(190 100% 50%)', // Electric Cyan
     'hsl(45 100% 60%)',  // Bright Yellow
@@ -45,28 +45,29 @@ const UserProfilePopup = ({ user }: UserProfilePopupProps) => {
 
       setGradientStyle({
         backgroundImage: `linear-gradient(to right, ${c1}, ${c2}, ${c3})`,
-        backgroundSize: '400% auto', // For the animate-background-pan to work
+        backgroundSize: '400% auto', 
       });
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isVip, user.id]); // user.id ensures it re-runs if a different user's popup is shown
 
   return (
     <div
       className={cn(
-        "w-72", // Base width for all popups
-        isVip ? "rounded-lg p-0.5 animate-background-pan shadow-[0_0_15px_2px_hsl(var(--accent)/0.5)]" : "" // VIP: padding for border, animation, glow
+        "w-72", 
+        isVip ? "rounded-lg p-0.5 animate-background-pan shadow-[0_0_15px_2px_hsl(var(--accent)/0.5)]" : ""
       )}
       style={isVip ? gradientStyle : {}}
     >
       <div className={cn(
         "flex flex-col bg-card overflow-hidden",
-        isVip ? "rounded-md" : "rounded-lg border border-border shadow-xl" // Inner card takes full rounded if VIP, else standard card look
+        isVip ? "rounded-md" : "rounded-lg border border-border shadow-xl" 
       )}>
         <div className="relative h-20 w-full">
           <Image
             src={user.coverImageUrl || "https://placehold.co/288x80.png"}
             alt={`${user.username} kullanıcısının kapak fotoğrafı`}
-            data-ai-hint={user.coverImageUrl ? "user cover" : "abstract banner"}
+            data-ai-hint={user.coverDataAiHint || (user.coverImageUrl && user.coverImageUrl.includes('placehold.co') ? "abstract banner" : undefined)}
             layout="fill"
             objectFit="cover"
             priority

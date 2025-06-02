@@ -11,7 +11,8 @@ export interface User {
   role: 'user' | 'moderator' | 'admin';
   rank?: string; // Existing rank field, will use names from Genel Epik set
   createdAt: string;
-  dataAiHint?: string;
+  dataAiHint?: string; // For avatar
+  coverDataAiHint?: string; // For cover image
   totalPosts?: number; // Added for user stats
   totalTopics?: number; // Added for user stats
   isVip?: boolean; // Added for VIP status
