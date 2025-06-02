@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
+import Image from 'next/image';
 
 interface UserProfileCardProps {
   user: User;
@@ -17,11 +18,13 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
   return (
     <Card className="overflow-hidden shadow-xl">
       <div className="bg-gradient-to-r from-primary via-purple-500 to-accent h-32 md:h-40 relative">
-         <img 
+         <Image 
             src={user.coverImageUrl || "https://placehold.co/1200x300.png"} 
             alt={`${user.username} profil kapağı`}
             data-ai-hint={user.coverImageUrl ? "user cover" : "abstract gaming"}
             className="w-full h-full object-cover opacity-70"
+            layout="fill"
+            objectFit="cover"
           />
       </div>
       <CardHeader className="flex flex-col items-center text-center -mt-20 md:-mt-24 relative z-10">

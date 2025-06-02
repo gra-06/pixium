@@ -38,18 +38,15 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
 
   useEffect(() => {
     if (initialQuotedText) {
-      // Check if the current content is empty or already the quote to avoid overwriting user input
       const currentContent = form.getValues('content');
-      if (!currentContent || currentContent === initialQuotedText.substring(0, currentContent.length)) { // basic check
+      if (!currentContent || currentContent === initialQuotedText.substring(0, currentContent.length)) { 
          form.setValue('content', initialQuotedText, { shouldValidate: true });
       } else if (currentContent !== initialQuotedText) {
-         // If user started typing something else, append the new quote
          form.setValue('content', `${currentContent}\n\n${initialQuotedText}`, { shouldValidate: true });
       }
-      // Focus the textarea
       const textarea = document.getElementById('reply-content') as HTMLTextAreaElement;
       textarea?.focus();
-      textarea?.setSelectionRange(textarea.value.length, textarea.value.length); // Move cursor to end
+      textarea?.setSelectionRange(textarea.value.length, textarea.value.length); 
     }
   }, [initialQuotedText, form]);
 
@@ -63,7 +60,6 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
       return;
     }
     setIsSubmitting(true);
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     console.log('Cevap gönderildi:', { topicId, userId: currentUser.id, ...values });
     
@@ -71,10 +67,9 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
       title: 'Cevap Gönderildi (Mock)',
       description: 'Cevabınız başarıyla gönderildi.',
     });
-    form.reset({ content: '' }); // Reset form with empty content
+    form.reset({ content: '' }); 
     setIsSubmitting(false);
-    onReplySubmitted?.(); // Notify parent to clear the quote state
-    // In a real app, you would revalidate the posts data here
+    onReplySubmitted?.(); 
   };
 
   if (!currentUser) {
@@ -97,13 +92,13 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
               <FormControl>
                 <Textarea
                   id="reply-content"
-                  placeholder="Cevabınızı buraya yazın... Saygılı ve yapıcı olun."
+                  placeholder="Cevabınızı buraya yazın... Saygılı ve yapıcı olun. @kullaniciadi ile bahsedebilirsiniz."
                   className="min-h-[150px] bg-background text-base"
                   {...field}
                 />
               </FormControl>
               <FormDescription>
-                 Temel Markdown desteklenir: **kalın**, *italik*, [bağlantı](url).
+                 Temel Markdown desteklenir: **kalın**, *italik*, `kod satırı`, ```kod bloğu```, > alıntı, - liste, 1. sıralı liste, ![resim alt metni](resim-url), [bağlantı metni](url).
               </FormDescription>
               <FormMessage />
             </FormItem>

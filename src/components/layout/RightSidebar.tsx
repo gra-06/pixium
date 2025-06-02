@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { mockUsers } from '@/lib/placeholder-data';
 import type { User } from '@/types';
-import { ChevronRight, Users, Info, Send, Megaphone, Palette, Building, UserCircle, MessageCircleQuestion } from 'lucide-react'; // Added MessageCircleQuestion
+import { ChevronRight, Users, Info, Send, Megaphone, Palette, Building, UserCircle, MessageCircleQuestion } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 

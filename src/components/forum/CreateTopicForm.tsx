@@ -135,7 +135,7 @@ const CreateTopicForm = ({ categories, initialCategoryId, initialTitle }: Create
                 />
               </FormControl>
               <FormDescription>
-                Temel Markdown desteklenir: **kalın**, *italik*, [bağlantı](url).
+                Temel Markdown desteklenir: **kalın**, *italik*, `kod satırı`, ```kod bloğu```, > alıntı, - liste, 1. sıralı liste, ![resim alt metni](resim-url), [bağlantı metni](url).
               </FormDescription>
               <FormMessage />
             </FormItem>

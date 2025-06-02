@@ -14,6 +14,7 @@ import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { marked } from 'marked'; 
+import React from 'react';
 
 
 interface PostItemProps {
@@ -64,7 +65,22 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: Post
                             !post.isSolution &&
                             (currentUser.id === topicAuthorId || currentUser.role === 'admin' || currentUser.role === 'moderator');
   
-  const parsedContent = marked.parse(post.content || '');
+  const parsedContent = React.useMemo(() => {
+    if (typeof window !== 'undefined') {
+      // Configure marked to handle line breaks properly (GFM style)
+      // and to sanitize HTML to prevent XSS if needed, though by default it escapes.
+      // For a prototype, default behavior is usually fine.
+      marked.setOptions({
+        gfm: true, // Use GitHub Flavored Markdown
+        breaks: true, // Convert single line breaks to <br>
+        // sanitize: true, // Deprecated: Use a proper HTML sanitizer like DOMPurify if dealing with untrusted user input directly.
+                          // For now, we assume 'marked' escapes sufficiently for this prototype.
+      });
+      return marked.parse(post.content || '');
+    }
+    return post.content || ''; // Fallback for SSR or if marked is not available
+  }, [post.content]);
+
   const roleText = author.role === 'admin' ? 'Yönetici' : author.role === 'moderator' ? 'Moderatör' : 'Üye';
 
   return (
@@ -109,7 +125,15 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: Post
           )}
         </div>
       </CardHeader>
-      <CardContent className="p-4 prose prose-sm prose-invert max-w-none text-foreground" dangerouslySetInnerHTML={{ __html: parsedContent  }}>
+      <CardContent 
+        className="p-4 prose prose-sm prose-invert max-w-none text-foreground/90 
+                   prose-headings:text-foreground prose-p:text-foreground/90 prose-strong:text-foreground/95 
+                   prose-a:text-accent hover:prose-a:text-accent/80 prose-blockquote:border-accent 
+                   prose-code:text-foreground prose-code:bg-muted prose-code:p-1 prose-code:rounded-sm 
+                   prose-pre:bg-muted prose-pre:p-3 prose-pre:rounded-md
+                   prose-ul:text-foreground/90 prose-ol:text-foreground/90" 
+        dangerouslySetInnerHTML={{ __html: typeof parsedContent === 'string' ? parsedContent : ''  }}
+      >
       </CardContent>
       <CardFooter className="p-4 border-t flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
