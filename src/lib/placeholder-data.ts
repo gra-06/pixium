@@ -1,5 +1,5 @@
 import type { User, Category, Topic, Post, Badge, Contest } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award } from 'lucide-react'; // Added Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap } from 'lucide-react'; // Added Palette, Zap
 
 export const mockUsers: User[] = [
   {
@@ -320,7 +320,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 4, 30).toISOString(),
     prize: '500 Puan',
     status: 'past',
-    icon: Zap, // Lucide'de Zap ikonu yok, alternatif bir ikon düşünülmeli. Şimdilik varsayılan kullanılacak.
+    icon: Zap,
   }
 ];
 
