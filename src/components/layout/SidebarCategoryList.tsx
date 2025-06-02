@@ -1,5 +1,4 @@
 // src/components/layout/SidebarCategoryList.tsx
-'use server';
 
 import type { Category } from '@/types';
 import Link from 'next/link';

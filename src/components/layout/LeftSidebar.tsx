@@ -1,7 +1,8 @@
-// src/components/layout/LeftSidebar.tsx
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Search, MessageSquareText } from 'lucide-react';
+import { Search, MessageSquareText, Edit3 } from 'lucide-react'; // Added Edit3 for new topic
 import SidebarCategoryList from './SidebarCategoryList';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
@@ -9,20 +10,20 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 interface LeftSidebarProps extends ComponentProps<'aside'> {}
 
-
-// This component needs to be a client component to use useCurrentUser hook
-// or pass currentUser as a prop if it's fetched in a parent server component.
-// For simplicity here, let's assume it could be made a client component if needed
-// or this logic moved. For now, this example doesn't use currentUser but the button text implies it.
-
 export default function LeftSidebar({ className, ...props }: LeftSidebarProps) {
-  // const currentUser = useCurrentUser(); // Would make this a client component
+  const currentUser = useCurrentUser();
+
+  const buttonLink = currentUser ? "/topic/create" : "/login";
+  const buttonText = currentUser ? "Yeni Konu Oluştur" : "Giriş Yap & Tartış";
+  const ButtonIcon = currentUser ? Edit3 : MessageSquareText; // Or keep MessageSquareText for login
 
   return (
     <aside className={cn("p-4 bg-card rounded-lg shadow-md flex flex-col space-y-4", className)} {...props}>
-      <Button asChild className="w-full bg-[hsl(var(--custom-green))] hover:bg-[hsl(var(--custom-green)/0.9)] text-[hsl(var(--custom-green-foreground))] py-3 text-base">
-        {/* Logic for this button text could depend on currentUser state */}
-        <Link href="/login">Giriş Yap & Tartış</Link> 
+      <Button asChild className="w-full bg-[hsl(var(--custom-green))] hover:bg-[hsl(var(--custom-green)/0.9)] text-[hsl(var(--custom-green-foreground))] py-3 text-base flex items-center justify-center">
+        <Link href={buttonLink}>
+          <ButtonIcon className="h-5 w-5 mr-2" />
+          {buttonText}
+        </Link>
       </Button>
       <Link
         href="/search?q=all" // Example link, adjust as needed
