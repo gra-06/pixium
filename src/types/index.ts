@@ -1,3 +1,4 @@
+
 export interface User {
   id: string;
   username: string;
@@ -11,6 +12,8 @@ export interface User {
   rank?: string; // Existing rank field, will use names from Genel Epik set
   createdAt: string;
   dataAiHint?: string;
+  totalPosts?: number; // Added for user stats
+  totalTopics?: number; // Added for user stats
 }
 
 export interface Badge {
@@ -46,6 +49,7 @@ export interface Topic {
   isFeatured?: boolean; // Added for featured content
   lastReplyAuthorUsername?: string; // Added for tooltip
   lastReplySnippet?: string; // Added for tooltip
+  isHidden?: boolean; // Added for moderation
 }
 
 export interface Post {

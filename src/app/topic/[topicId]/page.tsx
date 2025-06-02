@@ -7,7 +7,7 @@ import ReplyForm from '@/components/forum/ReplyForm';
 import { getTopicById, getPostsByTopicId, getFlattenedCategoriesForMoveDialog } from '@/lib/placeholder-data';
 import type { Topic, Post, Category } from '@/types';
 import { Badge } from '@/components/ui/badge';
-import { Tag, Lock, Pin, CalendarDays, User, MoveVertical } from 'lucide-react';
+import { Tag, Lock, Pin, CalendarDays, User, MoveVertical, Trash2, Edit2, Star, EyeOff } from 'lucide-react';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import Link from 'next/link';
@@ -77,7 +77,7 @@ export default function TopicPage({ params }: TopicPageProps) {
   };
 
   const handleReplySubmitted = () => {
-    setQuotedTextForReply(''); 
+    setQuotedTextForReply('');
     // Potentially re-fetch posts or optimistically update UI
     // For mock, we can assume posts list updates if a real API call was made.
     // To see immediate effect on mock:
@@ -108,6 +108,22 @@ export default function TopicPage({ params }: TopicPageProps) {
     }
   };
 
+  const handleTopicModerationAction = (action: string, currentStatus?: boolean) => {
+    let actionText = action;
+    if (action === "Kilitle/Aç") actionText = currentStatus ? "Kilidi Aç" : "Kilitle";
+    if (action === "Sabitle/Kaldır") actionText = currentStatus ? "Sabitlemeyi Kaldır" : "Sabitle";
+    if (action === "Gizle/Göster") actionText = currentStatus ? "Görünür Yap" : "Gizle";
+    if (action === "Öne Çıkar/Kaldır") actionText = currentStatus ? "Öne Çıkarmayı Kaldır" : "Öne Çıkar";
+
+
+    toast({
+      title: `Konu Moderasyon Eylemi (${actionText})`,
+      description: "Bu özellik prototipte aktif değildir.",
+      variant: "default",
+    });
+  };
+
+
   if (isLoading) {
     return <p className="text-center text-muted-foreground">Yükleniyor...</p>;
   }
@@ -123,9 +139,11 @@ export default function TopicPage({ params }: TopicPageProps) {
       <header className="p-6 bg-card rounded-lg shadow">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2 mb-2 flex-wrap">
                 {topic.isPinned && <Badge variant="outline" className="border-accent text-accent"><Pin className="h-3 w-3 mr-1" /> Sabitlenmiş</Badge>}
                 {topic.isLocked && <Badge variant="destructive"><Lock className="h-3 w-3 mr-1" /> Kilitli</Badge>}
+                {topic.isFeatured && <Badge variant="outline" className="border-yellow-500 text-yellow-500"><Star className="h-3 w-3 mr-1" /> Öne Çıkan</Badge>}
+                {topic.isHidden && <Badge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</Badge>}
                 </div>
                 <h1 className="text-4xl font-headline text-primary mb-3">{topic.title}</h1>
                 <div className="text-sm text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 items-center">
@@ -149,56 +167,79 @@ export default function TopicPage({ params }: TopicPageProps) {
                 )}
             </div>
             {canManageTopic && (
-                 <AlertDialog open={isMoveTopicDialogOpen} onOpenChange={setIsMoveTopicDialogOpen}>
-                    <AlertDialogTrigger asChild>
-                        <Button variant="outline" size="sm">
-                            <MoveVertical className="h-4 w-4 mr-2" />
-                            Konu Taşı
-                        </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                        <AlertDialogHeader>
-                        <AlertDialogTitle>Konuyu Taşı: "{topic.title}"</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            Bu konu için yeni bir kategori seçin.
-                        </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <Select
-                            value={selectedCategoryForMove}
-                            onValueChange={setSelectedCategoryForMove}
-                        >
-                            <SelectTrigger className="w-full mt-2">
-                                <SelectValue placeholder="Kategori Seçin" />
-                            </SelectTrigger>
-                            <SelectContent>
-                            {allCategories.filter(cat => cat.id !== topic.categoryId).map(cat => (
-                                <SelectItem key={cat.id} value={cat.id} style={{ paddingLeft: `${cat.depth * 1.5 + 1}rem` }}>
-                                {cat.name}
-                                </SelectItem>
-                            ))}
-                            </SelectContent>
-                        </Select>
-                        <AlertDialogFooter className="mt-4">
-                        <AlertDialogCancel>İptal</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleMoveTopic} disabled={!selectedCategoryForMove}>
-                            Taşı
-                        </AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 mt-2 sm:mt-0 self-start sm:self-center">
+                    <AlertDialog open={isMoveTopicDialogOpen} onOpenChange={setIsMoveTopicDialogOpen}>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline" size="sm">
+                                <MoveVertical className="h-4 w-4 mr-2" /> Konu Taşı
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Konuyu Taşı: "{topic.title}"</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                Bu konu için yeni bir kategori seçin.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <Select
+                                value={selectedCategoryForMove}
+                                onValueChange={setSelectedCategoryForMove}
+                            >
+                                <SelectTrigger className="w-full mt-2">
+                                    <SelectValue placeholder="Kategori Seçin" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                {allCategories.filter(cat => cat.id !== topic.categoryId).map(cat => (
+                                    <SelectItem key={cat.id} value={cat.id} style={{ paddingLeft: `${cat.depth * 1.5 + 1}rem` }}>
+                                    {cat.name}
+                                    </SelectItem>
+                                ))}
+                                </SelectContent>
+                            </Select>
+                            <AlertDialogFooter className="mt-4">
+                            <AlertDialogCancel>İptal</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleMoveTopic} disabled={!selectedCategoryForMove}>
+                                Taşı
+                            </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Düzenle')}>
+                        <Edit2 className="h-4 w-4 mr-2" /> Düzenle
+                    </Button>
+                </div>
             )}
         </div>
+        {canManageTopic && (
+            <div className="mt-4 pt-4 border-t border-border/50 flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Kilitle/Aç', topic.isLocked)}>
+                    <Lock className="h-4 w-4 mr-2" /> {topic.isLocked ? 'Kilidi Aç' : 'Kilitle'}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Sabitle/Kaldır', topic.isPinned)}>
+                    <Pin className="h-4 w-4 mr-2" /> {topic.isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle'}
+                </Button>
+                 <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Öne Çıkar/Kaldır', topic.isFeatured)}>
+                    <Star className="h-4 w-4 mr-2" /> {topic.isFeatured ? 'Öne Çıkarmayı Kaldır' : 'Öne Çıkar'}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Gizle/Göster', topic.isHidden)}>
+                    <EyeOff className="h-4 w-4 mr-2" /> {topic.isHidden ? 'Görünür Yap' : 'Gizle'}
+                </Button>
+                <Button variant="destructive" size="sm" onClick={() => handleTopicModerationAction('Konuyu Sil')}>
+                    <Trash2 className="h-4 w-4 mr-2" /> Konuyu Sil
+                </Button>
+            </div>
+        )}
       </header>
-      
+
       <PostList posts={posts} topicAuthorId={topic.author.id} onQuote={handleQuote} />
-      
+
       {!topic.isLocked && (
         <section id="reply-form-section" aria-labelledby="reply-to-topic">
           <h2 id="reply-to-topic" className="text-2xl font-headline text-foreground mb-4">Cevap Yaz</h2>
-          <ReplyForm 
-            topicId={topic.id} 
+          <ReplyForm
+            topicId={topic.id}
             initialQuotedText={quotedTextForReply}
-            onReplySubmitted={handleReplySubmitted} 
+            onReplySubmitted={handleReplySubmitted}
           />
         </section>
       )}
@@ -210,12 +251,3 @@ export default function TopicPage({ params }: TopicPageProps) {
     </div>
   );
 }
-
-// For Client Components, metadata should be exported from the page or layout directly
-// or fetched and set dynamically if absolutely necessary, though static export is preferred.
-// The metadata export that was causing the error has been removed.
-// Dynamic metadata for client components (if needed for SEO) would typically be handled 
-// by having a parent Server Component generate it, or by using a library 
-// that updates document.title etc. on the client side after data fetching.
-// For this prototype, removing the static export is the direct fix for the error.
-    
