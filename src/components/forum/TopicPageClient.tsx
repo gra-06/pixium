@@ -7,7 +7,7 @@ import ReplyForm from '@/components/forum/ReplyForm';
 import { getTopicById, getPostsByTopicId, getFlattenedCategoriesForMoveDialog } from '@/lib/placeholder-data';
 import type { Topic, Post } from '@/types';
 import { Badge } from '@/components/ui/badge';
-import { Tag, Lock, Pin, CalendarDays, User, MoveVertical, Trash2, Edit2, Star, EyeOff } from 'lucide-react';
+import { Tag, Lock, Pin, CalendarDays, User, MoveVertical, Trash2, Edit2, Star, EyeOff, Twitter, Facebook, Share2 } from 'lucide-react'; // Added Twitter, Facebook, Share2
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import Link from 'next/link';
@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator'; // Added Separator
 
 interface TopicPageClientProps {
   params: { topicId: string };
@@ -42,9 +43,10 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   const [isMoveTopicDialogOpen, setIsMoveTopicDialogOpen] = useState(false);
   const [allCategories, setAllCategories] = useState<{ id: string; name: string; depth: number }[]>([]);
   const [selectedCategoryForMove, setSelectedCategoryForMove] = useState<string>('');
-
+  const [currentUrl, setCurrentUrl] = useState('');
 
   useEffect(() => {
+    setCurrentUrl(window.location.href);
     async function fetchData() {
       setIsLoading(true);
       try {
@@ -115,6 +117,23 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       description: "Bu özellik prototipte aktif değildir.",
       variant: "default",
     });
+  };
+
+  const handleSocialShare = (platform: 'twitter' | 'facebook') => {
+    if (!topic) return;
+    const encodedTitle = encodeURIComponent(topic.title);
+    const encodedUrl = encodeURIComponent(currentUrl);
+    let shareUrl = '';
+
+    if (platform === 'twitter') {
+      shareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+    } else if (platform === 'facebook') {
+      shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+    }
+
+    if (shareUrl) {
+      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
 
@@ -204,25 +223,41 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
                 </div>
             )}
         </div>
-        {canManageTopic && (
-            <div className="mt-4 pt-4 border-t border-border/50 flex flex-wrap gap-2">
-                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Kilitle/Aç', topic.isLocked)}>
-                    <Lock className="h-4 w-4 mr-2" /> {topic.isLocked ? 'Kilidi Aç' : 'Kilitle'}
+
+        <Separator className="my-4" />
+
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Paylaş:</span>
+                <Button variant="outline" size="icon" onClick={() => handleSocialShare('twitter')} aria-label="Twitter'da paylaş">
+                    <Twitter className="h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Sabitle/Kaldır', topic.isPinned)}>
-                    <Pin className="h-4 w-4 mr-2" /> {topic.isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle'}
+                <Button variant="outline" size="icon" onClick={() => handleSocialShare('facebook')} aria-label="Facebook'ta paylaş">
+                    <Facebook className="h-4 w-4" />
                 </Button>
-                 <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Öne Çıkar/Kaldır', topic.isFeatured)}>
-                    <Star className="h-4 w-4 mr-2" /> {topic.isFeatured ? 'Öne Çıkarmayı Kaldır' : 'Öne Çıkar'}
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Gizle/Göster', topic.isHidden)}>
-                    <EyeOff className="h-4 w-4 mr-2" /> {topic.isHidden ? 'Görünür Yap' : 'Gizle'}
-                </Button>
-                <Button variant="destructive" size="sm" onClick={() => handleTopicModerationAction('Konuyu Sil')}>
-                    <Trash2 className="h-4 w-4 mr-2" /> Konuyu Sil
-                </Button>
+                {/* Add more share buttons if needed */}
             </div>
-        )}
+
+            {canManageTopic && (
+                <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Kilitle/Aç', topic.isLocked)}>
+                        <Lock className="h-4 w-4 mr-2" /> {topic.isLocked ? 'Kilidi Aç' : 'Kilitle'}
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Sabitle/Kaldır', topic.isPinned)}>
+                        <Pin className="h-4 w-4 mr-2" /> {topic.isPinned ? 'Sabitlemeyi Kaldır' : 'Sabitle'}
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Öne Çıkar/Kaldır', topic.isFeatured)}>
+                        <Star className="h-4 w-4 mr-2" /> {topic.isFeatured ? 'Öne Çıkarmayı Kaldır' : 'Öne Çıkar'}
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => handleTopicModerationAction('Gizle/Göster', topic.isHidden)}>
+                        <EyeOff className="h-4 w-4 mr-2" /> {topic.isHidden ? 'Görünür Yap' : 'Gizle'}
+                    </Button>
+                    <Button variant="destructive" size="sm" onClick={() => handleTopicModerationAction('Konuyu Sil')}>
+                        <Trash2 className="h-4 w-4 mr-2" /> Konuyu Sil
+                    </Button>
+                </div>
+            )}
+        </div>
       </header>
 
       <PostList posts={posts} topicAuthorId={topic.author.id} onQuote={handleQuote} />
