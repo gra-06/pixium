@@ -8,6 +8,8 @@ import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import UserProfilePopup from '@/components/shared/UserProfilePopup';
 
 interface TopicItemProps {
   topic: Topic;
@@ -22,32 +24,39 @@ const TopicItem = ({ topic }: TopicItemProps) => {
   return (
     <Card className={cn(
       "relative group overflow-hidden shadow-md transition-all duration-300 ease-in-out",
-      "border-0", 
+      "border-0",
       topic.isFeatured && "ring-2 ring-offset-2 ring-offset-card ring-yellow-500"
     )}>
       {!topic.isFeatured && (
         <div
           className={cn(
-            "absolute -inset-px rounded-lg", 
+            "absolute -inset-px rounded-lg",
             "bg-gradient-to-r from-primary via-accent to-secondary",
-            "bg-[size:200%_auto]", // Changed from inline style to Tailwind class
+            "bg-[size:200%_auto]",
             "opacity-0 group-hover:opacity-100 transition-opacity duration-300",
             "group-hover:animate-background-pan",
-            "z-[-1]" 
+            "z-[-1]"
           )}
         />
       )}
-      
+
       <CardContent className={cn(
         "relative bg-card p-2.5 sm:p-3 flex flex-row gap-2.5 sm:gap-3",
         "rounded-lg"
       )}>
-        <Link href={`/profile/${topic.author.id}`} className="flex-shrink-0 mt-0.5">
-          <Avatar className="h-9 w-9 sm:h-10 sm:w-10 border-2 border-transparent hover:border-primary transition-colors">
-            <AvatarImage src={topic.author.avatarUrl || `https://placehold.co/40x40.png`} alt={topic.author.username} data-ai-hint="avatar gaming"/>
-            <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
-          </Avatar>
-        </Link>
+        <HoverCard openDelay={200} closeDelay={100}>
+          <HoverCardTrigger asChild>
+            <Link href={`/profile/${topic.author.id}`} className="flex-shrink-0 mt-0.5">
+              <Avatar className="h-9 w-9 sm:h-10 sm:w-10 border-2 border-transparent hover:border-primary transition-colors">
+                <AvatarImage src={topic.author.avatarUrl || `https://placehold.co/40x40.png`} alt={topic.author.username} data-ai-hint="avatar gaming"/>
+                <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
+              </Avatar>
+            </Link>
+          </HoverCardTrigger>
+          <HoverCardContent className="w-72" side="top" align="start">
+            <UserProfilePopup user={topic.author} />
+          </HoverCardContent>
+        </HoverCard>
 
         <div className="flex-1 min-w-0 space-y-0.5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
@@ -66,9 +75,16 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           </div>
 
           <div className="text-xs text-muted-foreground">
-            <Link href={`/profile/${topic.author.id}`} className="hover:text-accent font-medium text-foreground/90">
-              {topic.author.username}
-            </Link>
+            <HoverCard openDelay={200} closeDelay={100}>
+              <HoverCardTrigger asChild>
+                <Link href={`/profile/${topic.author.id}`} className="hover:text-accent font-medium text-foreground/90">
+                  {topic.author.username}
+                </Link>
+              </HoverCardTrigger>
+              <HoverCardContent className="w-72" side="top" align="start">
+                <UserProfilePopup user={topic.author} />
+              </HoverCardContent>
+            </HoverCard>
             <span className="mx-1">·</span>
             <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true, locale: tr })}</span>
           </div>
@@ -84,7 +100,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs mt-1.5">
             {topic.likeCount !== undefined && (
               <div className="flex items-center text-muted-foreground" title="Beğeniler">
-                <ThumbsUp className="h-3.5 w-3.5 mr-0.5 text-blue-500" /> 
+                <ThumbsUp className="h-3.5 w-3.5 mr-0.5 text-blue-500" />
                 <span>{topic.likeCount}</span>
               </div>
             )}
@@ -97,8 +113,8 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                 {topic.tags.slice(0, 2).map(tag => (
                   <Link href={`/search?tag=${encodeURIComponent(tag)}`} key={tag} legacyBehavior>
                     <a className="inline-block">
-                      <Badge 
-                        variant="secondary" 
+                      <Badge
+                        variant="secondary"
                         className="text-xs px-1.5 py-0.5 bg-muted hover:bg-accent/20 hover:text-accent transition-colors cursor-pointer"
                         role="button"
                         tabIndex={0}
@@ -112,20 +128,32 @@ const TopicItem = ({ topic }: TopicItemProps) => {
               </div>
             )}
           </div>
-          
+
           {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && topic.lastReplyAuthorAvatarUrl && (
             <div className="mt-2 pt-2 border-t border-border/30 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
-                <Avatar className="h-5 w-5">
-                  <AvatarImage src={topic.lastReplyAuthorAvatarUrl} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
-                  <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
-                </Avatar>
-              </Link>
+               <HoverCard openDelay={200} closeDelay={100}>
+                <HoverCardTrigger asChild>
+                  <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
+                    <Avatar className="h-5 w-5">
+                      <AvatarImage src={topic.lastReplyAuthorAvatarUrl} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
+                      <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                  </Link>
+                </HoverCardTrigger>
+                {/* Potentially find user object for UserProfilePopup if needed, or simplify popup */}
+                {/* For now, direct link is kept */}
+              </HoverCard>
               <div className="min-w-0">
                 <span className="text-foreground/80">Son cevap</span>
-                <Link href={`/profile/${topic.lastReplyAuthorId}`} className="hover:text-accent font-medium text-foreground/90 mx-0.5">
-                  @{topic.lastReplyAuthorUsername}
-                </Link>
+                 <HoverCard openDelay={200} closeDelay={100}>
+                  <HoverCardTrigger asChild>
+                    <Link href={`/profile/${topic.lastReplyAuthorId}`} className="hover:text-accent font-medium text-foreground/90 mx-0.5">
+                      @{topic.lastReplyAuthorUsername}
+                    </Link>
+                  </HoverCardTrigger>
+                  {/* Potentially find user object for UserProfilePopup if needed, or simplify popup */}
+                  {/* For now, direct link is kept */}
+                </HoverCard>
                 <span className="text-muted-foreground/80">
                   · {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
                 </span>
