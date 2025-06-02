@@ -47,22 +47,30 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   const [currentUrl, setCurrentUrl] = useState('');
 
   useEffect(() => {
+    console.log(`[DEBUG TopicPageClient useEffect] Running with params.topicId: ${params?.topicId}`);
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
     }
 
     async function fetchData(currentTopicId: string) {
+      console.log(`[DEBUG TopicPageClient fetchData] Attempting to fetch topic with ID: ${currentTopicId}`);
       setIsLoading(true);
       try {
         const topicData = await getTopicById(currentTopicId);
+        console.log(`[DEBUG TopicPageClient fetchData] Topic data received: `, topicData);
+
         if (!topicData) {
-          console.error(`[TopicPageClient] getTopicById returned undefined for ID: ${currentTopicId}`);
+          console.error(`[TopicPageClient fetchData] getTopicById returned undefined for ID: ${currentTopicId}`);
           toast({
             title: "Veri Yükleme Hatası (İstemci)",
             description: `Konu verisi (ID: ${currentTopicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
             variant: "destructive",
             duration: 10000,
           });
+          setTopic(undefined);
+          setPosts([]);
+          setIsLoading(false);
+          return;
         }
         setTopic(topicData);
 
@@ -100,7 +108,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       setTopic(undefined);
       setPosts([]);
     }
-  }, [params.topicId, toast]);
+  }, [params, toast]); // params dependency might be better as params.topicId if params itself is stable
 
   const handleQuote = (text: string) => {
     setQuotedTextForReply(text);
@@ -198,23 +206,25 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     );
   }
 
-  if (!topic) {
+  if (!isLoading && !topic) {
     return <p className="text-center text-destructive py-10">Konu bulunamadı veya yüklenirken bir sorun oluştu.</p>;
   }
-
-  // More robust check for a valid topic object, especially topic.author
-  if (!topic.author || typeof topic.author.id === 'undefined') {
-    console.error("[TopicPageClient] Invalid topic data: topic.author or topic.author.id is missing.", topic);
+  
+  // Bu kontrolü !isLoading && !topic bloğundan sonraya taşıdık.
+  // isLoading false ve topic var ama topic.author yoksa bu mesaj gösterilecek.
+  if (topic && (!topic.author || typeof topic.author.id === 'undefined')) {
+    console.error("[TopicPageClient] Invalid topic data after load: topic.author or topic.author.id is missing.", topic);
     return <p className="text-center text-destructive py-10">Konu verileri eksik veya hatalı. Yazar bilgisi bulunamıyor.</p>;
   }
-
+  
+  // topic! kullanımı, yukarıdaki kontrollerden sonra topic'in tanımsız olmayacağını varsayar.
   const canManageTopic = currentUser && (currentUser.role === 'admin' || currentUser.role === 'moderator');
 
   return (
     <div className="space-y-6">
       <header className="p-4 sm:p-6 bg-card rounded-lg shadow-md">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-3">
-            <h1 className="text-2xl sm:text-3xl font-headline text-primary">{topic.title}</h1>
+            <h1 className="text-2xl sm:text-3xl font-headline text-primary">{topic!.title}</h1>
             {canManageTopic && (
                 <div className="flex flex-wrap gap-2 items-center self-start sm:self-center">
                     <AlertDialog open={isMoveTopicDialogOpen} onOpenChange={setIsMoveTopicDialogOpen}>
@@ -225,7 +235,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                             <AlertDialogHeader>
-                            <AlertDialogTitle>Konuyu Taşı: "{topic.title}"</AlertDialogTitle>
+                            <AlertDialogTitle>Konuyu Taşı: "{topic!.title}"</AlertDialogTitle>
                             <AlertDialogDescription>
                                 Bu konu için yeni bir kategori seçin.
                             </AlertDialogDescription>
@@ -238,7 +248,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
                                     <SelectValue placeholder="Kategori Seçin" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                {allCategories.filter(cat => cat.id !== topic.categoryId).map(cat => (
+                                {allCategories.filter(cat => cat.id !== topic!.categoryId).map(cat => (
                                     <SelectItem key={cat.id} value={cat.id} style={{ paddingLeft: `${cat.depth * 1.5 + 1}rem` }}>
                                     {cat.name}
                                     </SelectItem>
@@ -261,32 +271,32 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
         </div>
 
         <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-muted-foreground items-center mb-3">
-            {topic.isPinned && <ShadBadge variant="outline" className="border-accent text-accent"><Pin className="h-3 w-3 mr-1" /> Sabitlenmiş</ShadBadge>}
-            {topic.isLocked && <ShadBadge variant="destructive"><Lock className="h-3 w-3 mr-1" /> Kilitli</ShadBadge>}
-            {topic.isFeatured && <ShadBadge variant="outline" className="border-yellow-500 text-yellow-500"><Star className="h-3 w-3 mr-1" /> Öne Çıkan</ShadBadge>}
-            {topic.isHidden && <ShadBadge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</ShadBadge>}
+            {topic!.isPinned && <ShadBadge variant="outline" className="border-accent text-accent"><Pin className="h-3 w-3 mr-1" /> Sabitlenmiş</ShadBadge>}
+            {topic!.isLocked && <ShadBadge variant="destructive"><Lock className="h-3 w-3 mr-1" /> Kilitli</ShadBadge>}
+            {topic!.isFeatured && <ShadBadge variant="outline" className="border-yellow-500 text-yellow-500"><Star className="h-3 w-3 mr-1" /> Öne Çıkan</ShadBadge>}
+            {topic!.isHidden && <ShadBadge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</ShadBadge>}
         </div>
         
       </header>
 
       <PostList
         posts={posts}
-        topicAuthorId={topic.author.id}
-        topicTitle={topic.title} 
-        topicTags={topic.tags}   
+        topicAuthorId={topic!.author.id} // topic kesinleştiği için topic! kullanımı
+        topicTitle={topic!.title} 
+        topicTags={topic!.tags}   
         onQuote={handleQuote}
       />
 
-      {!topic.isLocked && (
+      {!topic!.isLocked && (
         <section id="reply-form-section" aria-labelledby="reply-to-topic" className="mt-8">
           <ReplyForm
-            topicId={topic.id}
+            topicId={topic!.id}
             initialQuotedText={quotedTextForReply}
             onReplySubmitted={handleReplySubmitted}
           />
         </section>
       )}
-      {topic.isLocked && (
+      {topic!.isLocked && (
          <div className="text-center text-muted-foreground p-6 bg-card rounded-lg shadow flex items-center justify-center mt-8">
             <Lock className="h-5 w-5 mr-2"/> Bu konu kilitlidir. Yeni cevap yazılamaz.
         </div>

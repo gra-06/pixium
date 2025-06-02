@@ -63,15 +63,15 @@ export const mockUsers: User[] = [
   },
   {
     id: 'userDebugger',
-    username: 'DebugMaster',
-    avatarUrl: 'https://placehold.co/160x160.png?text=DM',
-    dataAiHint: 'code avatar',
-    description: 'Hataları bulur, sorunları çözer.',
-    points: 9999,
-    badges: [{ id: 'badge-bugfix', name: 'Hata Avcısı', icon: 'Bug', description: 'Kritik bir hata bildirdi.' }],
+    username: 'DebuggerMan',
+    avatarUrl: 'https://placehold.co/160x160.png?text=DB',
+    dataAiHint: 'code avatar tech',
+    description: 'Hataları ayıklar, sorunları çözer.',
+    points: 7777,
+    badges: [{ id: 'badge-bugfinder', name: 'Bug Kaşifi', icon: 'Bug', description: 'Önemli bir hata buldu.' }],
     role: 'user',
-    rank: 'Sistem Mimarı',
-    createdAt: new Date(2022, 11, 1).toISOString(),
+    rank: 'Sistem Analisti',
+    createdAt: new Date(2022, 10, 10).toISOString(),
   },
 ];
 
@@ -89,8 +89,8 @@ export const mockCategories: Category[] = [
     name: 'Genel Tartışma',
     description: 'Oyunlarla ilgili her şey hakkında konuşun, haberleri paylaşın!',
     slug: 'genel-tartisma',
-    topicCount: 0,
-    postCount: 0,
+    topicCount: 0, // Otomatik hesaplanacak
+    postCount: 0, // Otomatik hesaplanacak
     icon: MessageSquare,
   },
   {
@@ -98,8 +98,8 @@ export const mockCategories: Category[] = [
     name: 'Oyun Haberleri ve İncelemeleri',
     description: 'En son oyun duyuruları, çıkış tarihleri, yamalar ve detaylı incelemeler.',
     slug: 'oyun-haberleri-incelemeleri',
-    topicCount: 0,
-    postCount: 0,
+    topicCount: 0, // Otomatik hesaplanacak
+    postCount: 0, // Otomatik hesaplanacak
     icon: Newspaper,
   },
   {
@@ -107,13 +107,11 @@ export const mockCategories: Category[] = [
     name: 'Popüler Oyunlar ve Seriler',
     description: 'Geniş kitlelere hitap eden oyunlar için özel alanlar.',
     slug: 'populer-oyunlar',
-    topicCount: 0,
-    postCount: 0,
+    topicCount: 0, // Otomatik hesaplanacak
+    postCount: 0, // Otomatik hesaplanacak
     icon: Gamepad2,
     subCategories: [
       { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 0, postCount: 0, icon: ShieldCheck },
-      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 0, postCount: 0, icon: Columns },
-      { id: 'oyun-lol', name: 'League of Legends (LoL)', slug: 'league-of-legends', description: 'Şampiyonlar, rünler, e-spor ve taktikler.', topicCount: 0, postCount: 0, icon: Target },
     ]
   },
   {
@@ -121,182 +119,50 @@ export const mockCategories: Category[] = [
     name: 'Rehberler, İpuçları & Çözümler',
     description: 'Oyun rehberleri, ipuçları ve stratejiler paylaşın ve bulun.',
     slug: 'rehberler-cozumler',
-    topicCount: 0,
-    postCount: 0,
+    topicCount: 0, // Otomatik hesaplanacak
+    postCount: 0, // Otomatik hesaplanacak
     icon: GuideIcon,
   },
 ];
 
 const now = new Date();
 
+// MAKSİMUM BASİTLEŞTİRİLMİŞ KONU VE GÖNDERİLER
 export let mockTopics: Topic[] = [
   {
-    id: 'topic-genel-1',
-    title: "PixiumGame'e Hoş Geldiniz ve Tanışma Alanı",
-    categoryId: 'cat-genel',
-    author: gamerGodUser,
-    createdAt: new Date(now.setDate(now.getDate() - 5)).toISOString(),
-    lastReplyAt: new Date(now.setDate(now.getDate() - 4)).toISOString(),
+    id: 'topic-kral-test', // Tekil ve basit test ID'si
+    title: "Süper Basit Test Konusu - Bu Çalışmalı!",
+    categoryId: 'cat-genel', // En basit kategori
+    author: gamerGodUser, // En güvenilir kullanıcı
+    createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 gün önce
+    lastReplyAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 gün önce (bir sonraki gönderi ile güncellenecek)
     postCount: 0, // Otomatik hesaplanacak
-    viewCount: 150,
-    tags: ['tanışma', 'topluluk', 'yeni üyeler'],
-    isFeatured: true,
-  },
-  {
-    id: 'topic-genel-2',
-    title: 'Bu Hafta Hangi Oyunları Oynuyorsunuz?',
-    categoryId: 'cat-genel',
-    author: pixelPrincessUser,
-    createdAt: new Date(now.setDate(now.getDate() - 3)).toISOString(),
-    lastReplyAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
-    postCount: 0, // Otomatik hesaplanacak
-    viewCount: 250,
-    tags: ['oyun önerileri', 'haftalık', 'sohbet'],
-  },
-  {
-    id: 'topic-valorant-1',
-    title: "Valorant: Yeni Ajan 'Eclipse' Hakkında Ne Düşünüyorsunuz?",
-    categoryId: 'oyun-valorant',
-    author: cyberNinjaUser,
-    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
-    lastReplyAt: new Date(now.setDate(now.getDate() - 1)).toISOString(),
-    postCount: 0, // Otomatik hesaplanacak
-    viewCount: 300,
-    tags: ['valorant', 'yeni ajan', 'eclipse', 'tartışma'],
-    isPinned: true,
-  },
-  {
-    id: 'topic-rehber-pc',
-    title: 'Başlangıç Seviyesi İçin En İyi PC Toplama Rehberi',
-    categoryId: 'cat-rehberler',
-    author: gamerGodUser,
-    createdAt: new Date(now.setDate(now.getDate() - 7)).toISOString(),
-    lastReplyAt: new Date(now.setDate(now.getDate() - 6)).toISOString(),
-    postCount: 0, // Otomatik hesaplanacak
-    viewCount: 500,
-    tags: ['pc toplama', 'rehber', 'donanım', 'başlangıç'],
-  },
+    viewCount: 5,
+    tags: ['debug', 'test', 'basit'],
+    isFeatured: true, // Ana sayfada kolay bulmak için
+  }
 ];
 
 export let mockPosts: Post[] = [
-  // Konu: topic-genel-1
   {
-    id: 'post-genel-1-1',
-    topicId: 'topic-genel-1',
+    id: 'post-kral-test-1',
+    topicId: 'topic-kral-test', // Yukarıdaki test konusuna bağlı
     author: gamerGodUser,
-    content: "Herkese merhaba! PixiumGame forumlarına hoş geldiniz! Burası tüm oyun severlerin buluşma noktası. Lütfen kendinizi tanıtın, hangi oyunları sevdiğinizi ve forumdan beklentilerinizi bizimle paylaşın. İyi eğlenceler!",
-    createdAt: new Date(now.setDate(now.getDate() - 5)).toISOString(),
-    likes: 25,
+    content: "Bu, süper basit test konusunun ilk ve ana gönderisidir. Eğer bunu görüyorsanız, konu ve ilk gönderi yüklemesi temel düzeyde çalışıyor demektir.",
+    createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(), // Konu ile aynı anda
+    likes: 2,
   },
   {
-    id: 'post-genel-1-2',
-    topicId: 'topic-genel-1',
+    id: 'post-kral-test-2',
+    topicId: 'topic-kral-test',
     author: pixelPrincessUser,
-    content: "Selamlar! Ben PixelPrincess. Genellikle bağımsız yapımları ve RPG'leri oynamayı seviyorum. Bu topluluğun bir parçası olmaktan heyecan duyuyorum!",
-    createdAt: new Date(now.setDate(now.getDate() - 5, now.getHours() + 1)).toISOString(), // 1 saat sonra
-    likes: 18,
-    quotedPostId: 'post-genel-1-1',
-  },
-  {
-    id: 'post-genel-1-3',
-    topicId: 'topic-genel-1',
-    author: noobMasterUser,
-    content: "Merhaba, ben de aranıza yeni katıldım. FPS oyunlarına yeni başladım, özellikle Valorant hakkında taktikler öğrenmek istiyorum. Yardımcı olabilecek var mı?",
-    createdAt: new Date(now.setDate(now.getDate() - 4)).toISOString(),
-    likes: 10,
-  },
-
-  // Konu: topic-genel-2
-  {
-    id: 'post-genel-2-1',
-    topicId: 'topic-genel-2',
-    author: pixelPrincessUser,
-    content: "Selam millet! Bu hafta ben 'Stardew Valley'e geri döndüm, biraz çiftçilik ve madencilik yapıyorum. Bir de 'Hades'te yeni bir kaçış denemesi yapacağım. Siz neler oynuyorsunuz?",
-    createdAt: new Date(now.setDate(now.getDate() - 3)).toISOString(),
-    likes: 22,
-  },
-  {
-    id: 'post-genel-2-2',
-    topicId: 'topic-genel-2',
-    author: cyberNinjaUser,
-    content: "Ben bu aralar 'Cyberpunk 2077'nin yeni güncellemesini deniyorum. Phantom Liberty efsane olmuş. Arada da rekabetçi 'Apex Legends' maçları atıyorum.",
-    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
-    likes: 15,
-  },
-
-  // Konu: topic-valorant-1
-  {
-    id: 'post-valorant-1-1',
-    topicId: 'topic-valorant-1',
-    author: cyberNinjaUser,
-    content: "Valorant'a gelen yeni ajan Eclipse'i deneyen var mı? Duman yetenekleri ve ultisi bana biraz karışık geldi ama potansiyeli yüksek gibi. Sizce metayı nasıl etkiler?",
-    createdAt: new Date(now.setDate(now.getDate() - 2)).toISOString(),
-    likes: 30,
-  },
-  {
-    id: 'post-valorant-1-2',
-    topicId: 'topic-valorant-1',
-    author: gamerGodUser,
-    content: "Eclipse kesinlikle profesyonel arenada çokça tercih edilecek bir ajan olacak gibi duruyor. Özellikle ultisi, alan kontrolü açısından çok güçlü. Dumanlarını doğru kullanmak ustalık isteyecek.",
-    createdAt: new Date(now.setDate(now.getDate() - 2, now.getHours() + 2)).toISOString(), // 2 saat sonra
-    likes: 20,
-  },
-  {
-    id: 'post-valorant-1-3',
-    topicId: 'topic-valorant-1',
-    author: pixelPrincessUser,
-    content: "Bence Eclipse'in tasarımı harika olmuş! Yetenekleri de hem defansif hem de ofansif oyuna uygun. Ama evet, @GamerGod'un dediği gibi, ustalaşması zaman alabilir.",
-    createdAt: new Date(now.setDate(now.getDate() - 1)).toISOString(),
-    likes: 12,
-    quotedPostId: 'post-valorant-1-2',
-  },
-
-  // Konu: topic-rehber-pc
-  {
-    id: 'post-rehber-pc-1',
-    topicId: 'topic-rehber-pc',
-    author: gamerGodUser,
-    content: `Merhaba arkadaşlar,
-PC toplamaya yeni başlayacaklar için kapsamlı bir rehber hazırladım. Bütçenize göre işlemci, ekran kartı, RAM ve diğer bileşenleri seçerken nelere dikkat etmeniz gerektiğini anlatıyorum.
-
-**1. Bütçe Belirleme:**
-Ne kadar harcayabileceğinizi belirleyin. Bu, tüm seçimlerinizi etkileyecek en önemli faktör.
-
-**2. İşlemci (CPU):**
-Oyun için Intel Core i5 veya AMD Ryzen 5 serisi genellikle iyi bir başlangıçtır.
-
-**3. Ekran Kartı (GPU):**
-Oyun performansını en çok etkileyen bileşendir. NVIDIA GeForce RTX veya AMD Radeon RX serilerine göz atabilirsiniz.
-
-**4. RAM:**
-Günümüz oyunları için en az 16GB RAM önerilir (3200MHz veya üstü).
-
-**5. Depolama (SSD/HDD):**
-Hızlı yükleme süreleri için kesinlikle NVMe SSD tercih edin. Oyun ve işletim sistemi için en az 500GB - 1TB.
-
-**6. Anakart:**
-Seçtiğiniz işlemciyle uyumlu bir soket tipine (örn: LGA1700, AM5) ve yonga setine sahip olmalı.
-
-**7. Güç Kaynağı (PSU):**
-Sisteminizin toplam güç tüketiminden biraz daha yüksek watt değerine sahip, 80+ Bronze veya üstü sertifikalı bir PSU seçin.
-
-**8. Kasa:**
-İyi hava akışına sahip ve bileşenlerinizle uyumlu bir kasa seçin.
-
-Umarım bu rehber işinize yarar! Sorularınız olursa çekinmeyin.`,
-    createdAt: new Date(now.setDate(now.getDate() - 7)).toISOString(),
-    likes: 45,
-  },
-  {
-    id: 'post-rehber-pc-2',
-    topicId: 'topic-rehber-pc',
-    author: noobMasterUser,
-    content: "Çok teşekkürler @GamerGod! Bu rehber tam da aradığım şeydi. Acaba 15.000 TL bütçeyle nasıl bir sistem toplanabilir, bir fikrin var mı?",
-    createdAt: new Date(now.setDate(now.getDate() - 6)).toISOString(),
-    likes: 8,
-    quotedPostId: 'post-rehber-pc-1',
-  },
+    content: "Harika! Test konusunu görebiliyorum. Umarım bu sefer çalışır.",
+    createdAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 gün sonra
+    likes: 1,
+    quotedPostId: 'post-kral-test-1'
+  }
 ];
+
 
 // --- API Benzeri Fonksiyonlar ---
 
@@ -319,7 +185,7 @@ export const getCategories = async (): Promise<Category[]> => {
     return { ...category, topicCount: directTopicCount, postCount: directPostCount };
   };
   const categoriesWithCounts = mockCategories.map(calculateCounts);
-  return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 50));
+  return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 10));
 };
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
@@ -334,7 +200,7 @@ export const getCategoryBySlug = async (slug: string): Promise<Category | undefi
     }
     return undefined;
   }
-  return new Promise(resolve => setTimeout(() => resolve(findInCategory(categoriesWithCounts)), 50));
+  return new Promise(resolve => setTimeout(() => resolve(findInCategory(categoriesWithCounts)), 10));
 };
 
 export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]> => {
@@ -344,37 +210,39 @@ export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]
       if (!a.isPinned && b.isPinned) return 1;
       return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime();
     });
-  return new Promise(resolve => setTimeout(() => resolve(filteredTopics), 50));
+  return new Promise(resolve => setTimeout(() => resolve(filteredTopics), 10));
 };
 
 export const getFeaturedTopics = async (): Promise<Topic[]> => {
   return new Promise(resolve => setTimeout(() => resolve(
     mockTopics.filter(topic => topic.isFeatured)
       .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime())
-  ), 50));
+  ), 10));
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  // console.log(`[getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
-  // console.log(`[getTopicById] mockTopics içindeki mevcut ID'ler: `, mockTopics.map(t => t.id));
+  console.log(`[DEBUG getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
+  // console.log(`[DEBUG getTopicById] mockTopics içeriği (çağrı anında): `, JSON.stringify(mockTopics.map(t => ({id: t.id, title: t.title})), null, 2));
   const topic = mockTopics.find(t => t.id === topicId);
-  // if (!topic) {
-  // console.warn(`[getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
-  // } else {
-  // console.log(`[getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
-  // }
-  return new Promise(resolve => setTimeout(() => resolve(topic), 20)); // Simüle edilmiş ağ gecikmesi
+  if (!topic) {
+    console.warn(`[DEBUG getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
+    // console.log(`[DEBUG getTopicById] mockTopics'teki tüm ID'ler: `, mockTopics.map(t => t.id));
+  } else {
+    console.log(`[DEBUG getTopicById] Konu bulundu: ID: "${topic.id}", Başlık: "${topic.title}"`);
+  }
+  return new Promise(resolve => setTimeout(() => resolve(topic), 10));
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(
-    mockPosts.filter(post => post.topicId === topicId)
-      .sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() )
-  ), 50));
+  console.log(`[DEBUG getPostsByTopicId] Çağrıldı. Aranan topicId: "${topicId}"`);
+  const posts = mockPosts.filter(post => post.topicId === topicId)
+      .sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() );
+  console.log(`[DEBUG getPostsByTopicId] "${topicId}" için bulunan gönderi sayısı: ${posts.length}`);
+  return new Promise(resolve => setTimeout(() => resolve(posts), 10));
 };
 
 export const getUserById = async (userId: string): Promise<User | undefined> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockUsers.find(user => user.id === userId)), 50));
+  return new Promise(resolve => setTimeout(() => resolve(mockUsers.find(user => user.id === userId)), 10));
 };
 
 export const searchTopics = async (
@@ -409,7 +277,7 @@ export const searchTopics = async (
     case 'cevap_sayisi_az': results.sort((a, b) => (a.postCount || 0) - (b.postCount || 0)); break;
     default: results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime()); break;
   }
-  return new Promise(resolve => setTimeout(() => resolve(results), 50));
+  return new Promise(resolve => setTimeout(() => resolve(results), 10));
 };
 
 export const mockContests: Contest[] = [
@@ -422,8 +290,8 @@ export const rankSets: RankSet[] = [
 ];
 
 
-export const getContests = async (): Promise<Contest[]> => new Promise(resolve => setTimeout(() => resolve(mockContests), 50));
-export const getAllRankSets = async (): Promise<RankSet[]> => new Promise(resolve => setTimeout(() => resolve(rankSets), 50));
+export const getContests = async (): Promise<Contest[]> => new Promise(resolve => setTimeout(() => resolve(mockContests), 10));
+export const getAllRankSets = async (): Promise<RankSet[]> => new Promise(resolve => setTimeout(() => resolve(rankSets), 10));
 
 export const flattenCategoriesForSelect = (categories: Category[], depth = 0): { id: string; name: string; depth: number }[] => {
   const flattened: { id: string; name: string; depth: number }[] = [];
@@ -469,15 +337,15 @@ mockTopics.forEach(topic => {
     if (lastReply && lastReply.content) {
         topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
     } else {
-        topic.lastReplySnippet = "Bu konuda henüz cevap yok."; // Bu durum pek olası değil, çünkü en az bir post (ilk post) var.
+        topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
     }
 
-  } else { // Eğer bir konunun hiç gönderisi yoksa (bu durum, gönderi eklemeden önce olabilir veya bir hata sonucu olabilir)
+  } else {
     topic.postCount = 0;
-    topic.lastReplyAt = topic.createdAt; // Son cevap zamanı, konu oluşturulma zamanı olsun
-    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Başlığı özet olarak kullan
+    topic.lastReplyAt = topic.createdAt;
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
     topic.likeCount = 0;
-    topic.lastReplyAuthorUsername = undefined; // Son cevap veren yok
+    topic.lastReplyAuthorUsername = undefined;
     topic.lastReplyAuthorAvatarUrl = undefined;
     topic.lastReplyAuthorId = undefined;
     topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
