@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Eye, Edit2, ShieldOff, ShieldCheck, Search, MoreHorizontal, Trash2, Loader2, ShieldAlert, UserCog, UserX } from 'lucide-react';
+import { Eye, Search, MoreHorizontal, Trash2, Loader2, ShieldAlert, UserCog, UserX } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { format } from 'date-fns';
@@ -23,7 +23,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
 
@@ -59,7 +58,7 @@ export default function UserManagementClient() {
     const lowerSearchTerm = searchTerm.toLowerCase();
     const results = users.filter(user =>
       user.username.toLowerCase().includes(lowerSearchTerm) ||
-      user.email?.toLowerCase().includes(lowerSearchTerm) ||
+      (user.email || '').toLowerCase().includes(lowerSearchTerm) ||
       user.id.toLowerCase().includes(lowerSearchTerm) ||
       user.role.toLowerCase().includes(lowerSearchTerm)
     );
@@ -67,6 +66,14 @@ export default function UserManagementClient() {
   }, [searchTerm, users]);
 
   const handleRoleChange = (user: User, newRole: 'user' | 'moderator' | 'admin') => {
+    if (user.role === newRole) {
+        toast({
+            title: "Rol Değişikliği Gerekli Değil",
+            description: `${user.username} zaten ${newRole} rolünde.`,
+            variant: "default",
+        });
+        return;
+    }
     setSelectedUserForAction(user);
     setTargetRole(newRole);
     setIsConfirmRoleChangeOpen(true);
@@ -74,13 +81,11 @@ export default function UserManagementClient() {
   
   const confirmRoleChange = () => {
     if (!selectedUserForAction || !targetRole) return;
-    console.log(`Mock: Changing role of ${selectedUserForAction.username} to ${targetRole}`);
-    // Here you would typically make an API call
-    // For mock, update the local state (this won't persist on refresh in mock)
+    
     setUsers(prevUsers => prevUsers.map(u => u.id === selectedUserForAction.id ? { ...u, role: targetRole } : u));
     toast({
       title: "Rol Değiştirildi (Mock)",
-      description: `${selectedUserForAction.username} kullanıcısının rolü ${targetRole} olarak güncellendi.`,
+      description: `${selectedUserForAction.username} kullanıcısının rolü ${targetRole === 'user' ? 'Kullanıcı' : targetRole === 'moderator' ? 'Moderatör' : 'Admin'} olarak güncellendi.`,
     });
     setIsConfirmRoleChangeOpen(false);
     setSelectedUserForAction(null);
@@ -95,9 +100,9 @@ export default function UserManagementClient() {
 
   const confirmBanUser = () => {
     if (!selectedUserForAction) return;
-    console.log(`Mock: Banning user ${selectedUserForAction.username}`);
-    // Here you would typically make an API call
-    // For mock, you might add a 'isBanned' property or filter them out
+    // In a real app, you'd make an API call and likely update a user's 'isBanned' status
+    // For this mock, we'll just show a toast and potentially filter the user out or mark them visually
+    console.log(`Mock: Banning user ${selectedUserForAction.username} (ID: ${selectedUserForAction.id})`);
     toast({
       title: "Kullanıcı Yasaklandı (Mock)",
       description: `${selectedUserForAction.username} kullanıcısı yasaklandı. (Bu eylem prototipte kalıcı değildir)`,
@@ -106,6 +111,15 @@ export default function UserManagementClient() {
     setIsConfirmBanOpen(false);
     setSelectedUserForAction(null);
   };
+  
+  const handleDeleteUser = (user: User) => {
+    // Placeholder for delete confirmation and action
+     toast({
+      title: "Kullanıcı Silme (Mock)",
+      description: `${user.username} kullanıcısını silme işlemi prototipte aktif değildir.`,
+      variant: "destructive",
+    });
+  }
 
 
   if (isLoading) {
@@ -192,19 +206,22 @@ export default function UserManagementClient() {
                             <Eye className="mr-2 h-4 w-4" /> Profili Görüntüle
                           </Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleRoleChange(user, user.role === 'admin' ? 'user' : 'admin')} className="cursor-pointer">
-                           <UserCog className="mr-2 h-4 w-4" /> 
-                           {user.role === 'admin' ? 'Kullanıcı Yap' : 'Admin Yap'}
+                        <DropdownMenuSeparator />
+                        <DropdownMenuLabel className="text-xs text-muted-foreground px-2 pt-2">Rol Ata</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleRoleChange(user, 'user')} className="cursor-pointer" disabled={user.role === 'user'}>
+                           <UserCog className="mr-2 h-4 w-4" /> Kullanıcı Yap
                         </DropdownMenuItem>
-                         <DropdownMenuItem onClick={() => handleRoleChange(user, user.role === 'moderator' ? 'user' : 'moderator')} className="cursor-pointer">
-                           <UserCog className="mr-2 h-4 w-4" /> 
-                           {user.role === 'moderator' ? 'Kullanıcı Yap' : 'Moderatör Yap'}
+                        <DropdownMenuItem onClick={() => handleRoleChange(user, 'moderator')} className="cursor-pointer" disabled={user.role === 'moderator'}>
+                           <UserCog className="mr-2 h-4 w-4" /> Moderatör Yap
+                        </DropdownMenuItem>
+                         <DropdownMenuItem onClick={() => handleRoleChange(user, 'admin')} className="cursor-pointer" disabled={user.role === 'admin'}>
+                           <UserCog className="mr-2 h-4 w-4" /> Admin Yap
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={() => handleBanUser(user)} className="text-destructive focus:text-destructive-foreground focus:bg-destructive cursor-pointer">
                           <UserX className="mr-2 h-4 w-4" /> Kullanıcıyı Yasakla
                         </DropdownMenuItem>
-                         <DropdownMenuItem className="text-destructive focus:text-destructive-foreground focus:bg-destructive cursor-pointer">
+                         <DropdownMenuItem onClick={() => handleDeleteUser(user)} className="text-destructive focus:text-destructive-foreground focus:bg-destructive cursor-pointer">
                           <Trash2 className="mr-2 h-4 w-4" /> Kullanıcıyı Sil (Kalıcı)
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -250,7 +267,7 @@ export default function UserManagementClient() {
               <UserCog className="mr-2 h-6 w-6 text-primary"/>Rol Değişikliği Onayı
             </AlertDialogTitle>
             <AlertDialogDescription>
-              <span className="font-semibold text-foreground">{selectedUserForAction?.username}</span> adlı kullanıcının rolünü <span className="font-semibold text-accent">{targetRole?.toUpperCase()}</span> olarak değiştirmek istediğinizden emin misiniz?
+              <span className="font-semibold text-foreground">{selectedUserForAction?.username}</span> adlı kullanıcının rolünü <span className="font-semibold text-accent">{targetRole === 'user' ? 'Kullanıcı' : targetRole === 'moderator' ? 'Moderatör' : targetRole === 'admin' ? 'Admin' : ''}</span> olarak değiştirmek istediğinizden emin misiniz?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -264,3 +281,5 @@ export default function UserManagementClient() {
     </div>
   );
 }
+
+    
