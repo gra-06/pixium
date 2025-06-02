@@ -88,6 +88,6 @@ export default function MobileAccessibilityPage() {
 }
 
 export const metadata = {
-  title: 'Mobil Uyumluluk ve Erişilebilirlik - Nexus Hub',
-  description: 'Nexus Hub\'ın mobil uyumluluk ve web erişilebilirlik özellikleri hakkında bilgi edinin.',
+  title: 'Mobil Uyumluluk ve Erişilebilirlik - PixiumGame',
+  description: 'PixiumGame\'in mobil uyumluluk ve web erişilebilirlik özellikleri hakkında bilgi edinin.',
 };

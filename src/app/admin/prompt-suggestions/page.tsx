@@ -26,6 +26,6 @@ export default function PromptSuggestionsPage() {
 }
 
 export const metadata = {
-  title: 'AI İstem Önerileri - Nexus Hub Admin',
+  title: 'AI İstem Önerileri - PixiumGame Admin',
   description: 'Yapay zeka kullanarak forum tartışma istemleri oluşturma aracı.',
 };

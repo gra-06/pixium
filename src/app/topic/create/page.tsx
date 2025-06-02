@@ -42,6 +42,6 @@ export default async function CreateTopicPage({
 }
 
 export const metadata = {
-  title: 'Yeni Konu Oluştur - Nexus Hub',
-  description: 'Nexus Hub forumlarında yeni bir tartışma başlatın.',
+  title: 'Yeni Konu Oluştur - PixiumGame',
+  description: 'PixiumGame forumlarında yeni bir tartışma başlatın.',
 };

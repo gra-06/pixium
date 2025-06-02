@@ -6,7 +6,7 @@ const Footer = () => {
     <footer className="bg-card border-t border-border py-8 text-muted-foreground">
       <div className="container mx-auto px-4 text-center">
         <p className="text-sm">
-          &copy; {new Date().getFullYear()} Nexus Hub. Tüm hakları saklıdır.
+          &copy; {new Date().getFullYear()} PixiumGame. Tüm hakları saklıdır.
         </p>
         <p className="text-xs mt-1">
           Canlı bir oyuncu topluluğu forumu.

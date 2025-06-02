@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/c
 import { Cookie } from 'lucide-react';
 import Link from 'next/link';
 
-const COOKIE_CONSENT_KEY = 'cookieConsentDismissed_nexusHub_v1'; // Added versioning
+const COOKIE_CONSENT_KEY = 'cookieConsentDismissed_pixiumGame_v1'; // Updated key
 
 const CookieConsentBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -42,7 +42,7 @@ const CookieConsentBanner = () => {
             <div className="flex-grow text-center sm:text-left">
               <CardTitle className="text-base md:text-lg font-headline text-foreground mb-1">Çerez Kullanımı Politikamız</CardTitle>
               <CardDescription className="text-xs md:text-sm text-muted-foreground">
-                Nexus Hub olarak sitemizde size daha iyi bir kullanıcı deneyimi sunmak, tercihlerinizi hatırlamak ve site trafiğimizi analiz etmek için çerezleri kullanıyoruz. 
+                PixiumGame olarak sitemizde size daha iyi bir kullanıcı deneyimi sunmak, tercihlerinizi hatırlamak ve site trafiğimizi analiz etmek için çerezleri kullanıyoruz. 
                 Sitemizi kullanmaya devam ederek çerez kullanımımızı kabul etmiş olursunuz. 
                 Daha fazla bilgi ve çerez tercihlerinizi yönetmek için lütfen{' '}
                 <Link href="/privacy-policy" className="underline hover:text-primary">Gizlilik Politikamızı</Link> inceleyin.

@@ -6,7 +6,7 @@ export default function SignupPage() {
       <div className="max-w-md w-full space-y-8 p-10 bg-card shadow-xl rounded-xl">
         <div>
           <h1 className="text-center text-4xl font-headline font-bold text-primary">
-            Nexus Hub'a Katıl
+            PixiumGame'e Katıl
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
             Hesabını oluştur ve topluluğun bir parçası ol!
@@ -19,5 +19,5 @@ export default function SignupPage() {
 }
 
 export const metadata = {
-  title: 'Kayıt Ol - Nexus Hub',
+  title: 'Kayıt Ol - PixiumGame',
 };

@@ -64,6 +64,6 @@ export default async function UsersPage() {
 }
 
 export const metadata = {
-  title: 'Liderlik Tablosu - Nexus Hub',
-  description: 'Nexus Hub forumunun liderlik tablosu. En çok puan toplayan üyeleri görün.',
+  title: 'Liderlik Tablosu - PixiumGame',
+  description: 'PixiumGame forumunun liderlik tablosu. En çok puan toplayan üyeleri görün.',
 };

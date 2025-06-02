@@ -149,6 +149,6 @@ export default async function ContestsPage() {
 }
 
 export const metadata = {
-  title: 'İçerik Yarışmaları - Nexus Hub',
-  description: 'Nexus Hub topluluğunun düzenlediği içerik yarışmalarına katılın ve ödüller kazanın.',
+  title: 'İçerik Yarışmaları - PixiumGame',
+  description: 'PixiumGame topluluğunun düzenlediği içerik yarışmalarına katılın ve ödüller kazanın.',
 };

@@ -48,10 +48,10 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
 export async function generateMetadata({ params }: UserProfilePageProps) {
   const user = await getUserById(params.userId);
   if (!user) {
-    return { title: 'Kullanıcı Bulunamadı' }
+    return { title: 'Kullanıcı Bulunamadı - PixiumGame' }
   }
   return {
-    title: `${user.username} Profili - Nexus Hub`,
-    description: `${user.username} kullanıcısının Nexus Hub'daki profilini ve etkinliğini görüntüleyin.`,
+    title: `${user.username} Profili - PixiumGame`,
+    description: `${user.username} kullanıcısının PixiumGame'deki profilini ve etkinliğini görüntüleyin.`,
   };
 }

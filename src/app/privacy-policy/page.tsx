@@ -4,8 +4,8 @@ import { FileText } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Gizlilik Politikası - Nexus Hub',
-  description: 'Nexus Hub forumunun gizlilik politikası ve veri kullanımı hakkında bilgiler.',
+  title: 'Gizlilik Politikası - PixiumGame',
+  description: 'PixiumGame forumunun gizlilik politikası ve veri kullanımı hakkında bilgiler.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
           
           <h2>1. Giriş</h2>
           <p>
-            Nexus Hub ("biz", "bizim" veya "Platform") olarak gizliliğinize değer veriyoruz. Bu Gizlilik Politikası, Platformumuzu ziyaret ettiğinizde veya hizmetlerimizi kullandığınızda kişisel bilgilerinizi nasıl topladığımızı, kullandığımızı, açıkladığımızı ve koruduğumuzu açıklamaktadır.
+            PixiumGame ("biz", "bizim" veya "Platform") olarak gizliliğinize değer veriyoruz. Bu Gizlilik Politikası, Platformumuzu ziyaret ettiğinizde veya hizmetlerimizi kullandığınızda kişisel bilgilerinizi nasıl topladığımızı, kullandığımızı, açıkladığımızı ve koruduğumuzu açıklamaktadır.
           </p>
           <p>
             Lütfen bu gizlilik politikasını dikkatlice okuyun. Bu gizlilik politikasının şartlarını kabul etmiyorsanız, lütfen Platforma erişmeyin.

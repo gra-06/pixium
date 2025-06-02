@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer';
 import CookieConsentBanner from '@/components/layout/CookieConsentBanner'; // Import
 
 export const metadata: Metadata = {
-  title: 'Nexus Hub - Oyuncu Topluluğu',
+  title: 'PixiumGame - Oyuncu Topluluğu',
   description: 'Oyuncular için, oyuncular tarafından yönetilen canlı bir forum.',
 };
 

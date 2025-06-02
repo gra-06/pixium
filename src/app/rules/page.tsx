@@ -69,7 +69,7 @@ export default function RulesPage() {
         </div>
         <h1 className="text-5xl font-headline text-primary">Forum Kuralları & Yönergeleri</h1>
         <p className="text-muted-foreground mt-3 text-lg">
-          Nexus Hub'daki tüm üyeler için olumlu, güvenli ve keyifli bir deneyim sağlamak amacıyla lütfen bu kuralları dikkatlice okuyun.
+          PixiumGame'deki tüm üyeler için olumlu, güvenli ve keyifli bir deneyim sağlamak amacıyla lütfen bu kuralları dikkatlice okuyun.
         </p>
       </header>
 
@@ -87,13 +87,13 @@ export default function RulesPage() {
         ))}
       </div>
       <p className="mt-12 text-center text-muted-foreground text-base">
-        Bu kurallar zaman zaman güncellenebilir. Önemli değişiklikler forum üzerinden duyurulacaktır. Nexus Hub'a katılarak bu kurallara uymayı kabul etmiş olursunuz.
+        Bu kurallar zaman zaman güncellenebilir. Önemli değişiklikler forum üzerinden duyurulacaktır. PixiumGame'e katılarak bu kurallara uymayı kabul etmiş olursunuz.
       </p>
     </div>
   );
 }
 
 export const metadata = {
-  title: 'Forum Kuralları - Nexus Hub',
-  description: 'Nexus Hub forumları için topluluk yönergeleri, davranış kuralları ve etik ilkeler.',
+  title: 'Forum Kuralları - PixiumGame',
+  description: 'PixiumGame forumları için topluluk yönergeleri, davranış kuralları ve etik ilkeler.',
 };

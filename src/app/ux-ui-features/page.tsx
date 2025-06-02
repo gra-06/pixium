@@ -81,6 +81,6 @@ export default function UxUiFeaturesPage() {
 }
 
 export const metadata = {
-  title: 'UX/UI Özellikleri - Nexus Hub',
-  description: 'Nexus Hub\'ın kullanıcı deneyimi ve arayüz tasarımında öne çıkan özellikleri.',
+  title: 'UX/UI Özellikleri - PixiumGame',
+  description: 'PixiumGame\'in kullanıcı deneyimi ve arayüz tasarımında öne çıkan özellikleri.',
 };

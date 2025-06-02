@@ -91,6 +91,6 @@ export default function PerformanceReliabilityPage() {
 }
 
 export const metadata = {
-  title: 'Performans ve Güvenilirlik - Nexus Hub',
-  description: 'Nexus Hub\'ın performans ve güvenilirlik odaklı teknik altyapı özelliklerini keşfedin.',
+  title: 'Performans ve Güvenilirlik - PixiumGame',
+  description: 'PixiumGame\'in performans ve güvenilirlik odaklı teknik altyapı özelliklerini keşfedin.',
 };

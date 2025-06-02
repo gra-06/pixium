@@ -63,6 +63,6 @@ export default function KategoriYapisiIcerikStratejisiPage() {
 }
 
 export const metadata = {
-  title: 'Kategori Yapısı ve İçerik Stratejisi - Nexus Hub',
-  description: 'Nexus Hub için oyun odaklı forum kategori mimarisi ve içerik stratejisi özellikleri.',
+  title: 'Kategori Yapısı ve İçerik Stratejisi - PixiumGame',
+  description: 'PixiumGame için oyun odaklı forum kategori mimarisi ve içerik stratejisi özellikleri.',
 };

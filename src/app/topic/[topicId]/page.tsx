@@ -11,13 +11,13 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
   const topic = await getTopicById(params.topicId);
   if (!topic) {
     return {
-      title: 'Konu Bulunamadı - Nexus Hub',
+      title: 'Konu Bulunamadı - PixiumGame',
       description: 'Aradığınız konu bulunamadı veya kaldırılmış olabilir.',
     };
   }
   return {
-    title: `${topic.title} - Nexus Hub`,
-    description: `${topic.title} konusunu okuyun. Yazan: ${topic.author.username}. Nexus Hub forumunda tartışmaya katılın.`,
+    title: `${topic.title} - PixiumGame`,
+    description: `${topic.title} konusunu okuyun. Yazan: ${topic.author.username}. PixiumGame forumunda tartışmaya katılın.`,
   };
 }
 

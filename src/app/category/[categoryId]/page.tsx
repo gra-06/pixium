@@ -41,12 +41,12 @@ export async function generateMetadata({ params }: CategoryPageProps) {
   const category = await getCategoryBySlug(params.categoryId);
   if (!category) {
     return { 
-      title: 'Kategori Bulunamadı - Nexus Hub',
+      title: 'Kategori Bulunamadı - PixiumGame',
       description: 'Aradığınız kategori bulunamadı.' 
     };
   }
   return {
-    title: `${category.name} - Nexus Hub`,
-    description: `${category.name} kategorisindeki konulara göz atın. ${category.description || 'Nexus Hub oyun forumunda tartışmalara katılın.'}`,
+    title: `${category.name} - PixiumGame`,
+    description: `${category.name} kategorisindeki konulara göz atın. ${category.description || 'PixiumGame oyun forumunda tartışmalara katılın.'}`,
   };
 }

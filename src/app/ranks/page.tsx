@@ -73,6 +73,6 @@ export default async function RanksPage() {
 }
 
 export const metadata = {
-  title: 'Forum Rütbeleri - Nexus Hub',
-  description: 'Nexus Hub forumunda kazanabileceğiniz tüm rütbe setlerini ve seviyelerini keşfedin.',
+  title: 'Forum Rütbeleri - PixiumGame',
+  description: 'PixiumGame forumunda kazanabileceğiniz tüm rütbe setlerini ve seviyelerini keşfedin.',
 };

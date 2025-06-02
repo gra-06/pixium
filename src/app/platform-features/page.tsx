@@ -75,6 +75,6 @@ export default function PlatformFeaturesPage() {
 }
 
 export const metadata = {
-  title: 'Platform Seçimi Özellikleri - Nexus Hub',
+  title: 'Platform Seçimi Özellikleri - PixiumGame',
   description: 'Bir forum veya topluluk platformu seçerken dikkat edilmesi gereken önemli özellikler.',
 };

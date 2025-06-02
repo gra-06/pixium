@@ -4,8 +4,8 @@ import { ScrollText } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Kullanım Koşulları - Nexus Hub',
-  description: 'Nexus Hub forumunun kullanım koşulları ve hizmet şartları.',
+  title: 'Kullanım Koşulları - PixiumGame',
+  description: 'PixiumGame forumunun kullanım koşulları ve hizmet şartları.',
 };
 
 export default function TermsOfServicePage() {
@@ -23,7 +23,7 @@ export default function TermsOfServicePage() {
 
           <h2>1. Kabul</h2>
           <p>
-            Nexus Hub ("Platform", "biz", "bizim") web sitesine ve hizmetlerine erişerek veya bunları kullanarak, bu Kullanım Koşullarını ("Koşullar") okuduğunuzu, anladığınızı ve bunlara bağlı kalmayı kabul ettiğinizi beyan edersiniz. Bu Koşulları kabul etmiyorsanız, Platformu kullanmamalısınız.
+            PixiumGame ("Platform", "biz", "bizim") web sitesine ve hizmetlerine erişerek veya bunları kullanarak, bu Kullanım Koşullarını ("Koşullar") okuduğunuzu, anladığınızı ve bunlara bağlı kalmayı kabul ettiğinizi beyan edersiniz. Bu Koşulları kabul etmiyorsanız, Platformu kullanmamalısınız.
           </p>
 
           <h2>2. Platformun Kullanımı</h2>
@@ -52,7 +52,7 @@ export default function TermsOfServicePage() {
 
           <h2>4. Fikri Mülkiyet</h2>
           <p>
-            Platform ve metin, grafik, logo, ikon, resim, ses klibi, dijital indirme ve yazılım dahil olmak üzere orijinal içeriği, özellikleri ve işlevselliği Nexus Hub'a veya lisans verenlerine aittir ve uluslararası telif hakkı, ticari marka, patent, ticari sır ve diğer fikri mülkiyet veya mülkiyet hakları yasalarıyla korunmaktadır.
+            Platform ve metin, grafik, logo, ikon, resim, ses klibi, dijital indirme ve yazılım dahil olmak üzere orijinal içeriği, özellikleri ve işlevselliği PixiumGame'e veya lisans verenlerine aittir ve uluslararası telif hakkı, ticari marka, patent, ticari sır ve diğer fikri mülkiyet veya mülkiyet hakları yasalarıyla korunmaktadır.
           </p>
 
           <h2>5. Sorumluluğun Reddi</h2>
@@ -62,7 +62,7 @@ export default function TermsOfServicePage() {
 
           <h2>6. Sorumluluğun Sınırlandırılması</h2>
           <p>
-            Yasaların izin verdiği ölçüde, Nexus Hub, yöneticileri, çalışanları veya temsilcileri, Platformu kullanımınızdan veya kullanamamanızdan kaynaklanan doğrudan, dolaylı, arızi, özel, sonuçsal veya cezai zararlardan (kar kaybı, veri kaybı veya diğer zararlar dahil ancak bunlarla sınırlı olmamak üzere) sorumlu olmayacaktır.
+            Yasaların izin verdiği ölçüde, PixiumGame, yöneticileri, çalışanları veya temsilcileri, Platformu kullanımınızdan veya kullanamamanızdan kaynaklanan doğrudan, dolaylı, arızi, özel, sonuçsal veya cezai zararlardan (kar kaybı, veri kaybı veya diğer zararlar dahil ancak bunlarla sınırlı olmamak üzere) sorumlu olmayacaktır.
           </p>
 
           <h2>7. Değişiklikler</h2>
