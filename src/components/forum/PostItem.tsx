@@ -4,18 +4,19 @@
 import type { Post } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock } from 'lucide-react';
+import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock, Heart, Laugh, Frown, Angry } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { marked } from 'marked';
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { Badge as ShadBadge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import UserProfilePopup from '@/components/shared/UserProfilePopup';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 
 interface PostItemProps {
@@ -27,10 +28,14 @@ interface PostItemProps {
   onQuote: (text: string) => void;
 }
 
-const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQuote }: PostItemProps) => {
+const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, topicTags, onQuote }: PostItemProps) => {
   const { toast } = useToast();
   const author = post.author;
   const currentUser = useCurrentUser();
+
+  const [isReactionsPopoverOpen, setIsReactionsPopoverOpen] = useState(false);
+  const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const isLongPressTriggeredRef = useRef(false);
 
   const handleReport = () => {
     toast({ title: "İçerik Bildirildi (Mock)", description: `${author.username} kullanıcısının gönderisi incelenmek üzere bildirildi.` });
@@ -63,10 +68,45 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
 
   const formattedDate = format(new Date(post.createdAt), "dd MMM yyyy, HH:mm", { locale: tr });
   
-  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem]";
+  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem] group-scope:ml-[5.5rem] sm:group-scope:ml-[6.5rem]";
+
+
+  const handleMouseDownOnLike = () => {
+    isLongPressTriggeredRef.current = false; 
+    longPressTimerRef.current = setTimeout(() => {
+      setIsReactionsPopoverOpen(true);
+      isLongPressTriggeredRef.current = true;
+    }, 400); 
+  };
+
+  const handleMouseUpOrLeaveOnLike = () => {
+    if (longPressTimerRef.current) {
+      clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  };
+
+  const handleLikeButtonClick = () => {
+    if (!isLongPressTriggeredRef.current && !isReactionsPopoverOpen) {
+      handleLike(); 
+    }
+  };
+
+  const handleReactionSelect = (reactionName: string) => {
+    setIsReactionsPopoverOpen(false);
+    toast({ title: `"${reactionName}" tepkisi verildi (Mock)`, description: "Bu gönderiye tepkiniz kaydedildi." });
+  };
+
+  const reactions = [
+    { name: 'Beğen', icon: ThumbsUp, color: 'hover:text-blue-500' },
+    { name: 'Sevgi', icon: Heart, color: 'hover:text-red-500' },
+    { name: 'Kahkaha', icon: Laugh, color: 'hover:text-yellow-500' },
+    { name: 'Üzgün', icon: Frown, color: 'hover:text-sky-500' },
+    { name: 'Kızgın', icon: Angry, color: 'hover:text-orange-600' },
+  ];
 
   return (
-    <div className="relative">
+    <div className={cn("relative group-scope")}>
       <div className="absolute top-4 left-6 transform -translate-x-1/2 z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-background">
         {isOriginalPost ? (
           <div className="h-full w-full rounded-full bg-primary/10 flex items-center justify-center ring-1 ring-primary/30">
@@ -140,27 +180,64 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
         
         {(post.likes > 0 || !post.isSolution || canMarkAsSolution || canManagePost || (currentUser && currentUser.id !== post.author.id)) && (
           <div className="border-t border-border/50 px-3 sm:px-4 py-2 bg-muted/20">
-            <div className="flex items-center space-x-2">
-              <Button variant="ghost" size="sm" onClick={handleLike} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
-                <ThumbsUp className="h-3.5 w-3.5 mr-1" /> Beğen ({post.likes})
-              </Button>
+            <div className="flex items-center space-x-1 sm:space-x-2">
+              <Popover open={isReactionsPopoverOpen} onOpenChange={setIsReactionsPopoverOpen}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onMouseDown={handleMouseDownOnLike}
+                    onMouseUp={handleMouseUpOrLeaveOnLike}
+                    onMouseLeave={handleMouseUpOrLeaveOnLike}
+                    onTouchStart={handleMouseDownOnLike}
+                    onTouchEnd={handleMouseUpOrLeaveOnLike}
+                    onClick={handleLikeButtonClick}
+                    className="text-muted-foreground hover:text-primary px-1.5 sm:px-2 py-1 h-auto text-xs"
+                  >
+                    <ThumbsUp className="h-3.5 w-3.5 mr-1" /> Beğen ({post.likes})
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent side="top" align="start" className="w-auto p-1 bg-background border-border shadow-lg rounded-full">
+                  <div className="flex space-x-0.5">
+                    {reactions.map((reaction) => {
+                      const Icon = reaction.icon;
+                      return (
+                        <Button
+                          key={reaction.name}
+                          variant="ghost"
+                          size="icon"
+                          className={cn(
+                            "p-1 h-7 w-7 sm:h-8 sm:w-8 rounded-full text-muted-foreground transition-transform hover:scale-125",
+                            reaction.color
+                           )}
+                          onClick={() => handleReactionSelect(reaction.name)}
+                          title={reaction.name}
+                        >
+                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </PopoverContent>
+              </Popover>
+
               {!post.isSolution && (
-                <Button variant="ghost" size="sm" onClick={handleQuoteClick} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
+                <Button variant="ghost" size="sm" onClick={handleQuoteClick} className="text-muted-foreground hover:text-primary px-1.5 sm:px-2 py-1 h-auto text-xs">
                   <MessageSquareQuote className="h-3.5 w-3.5 mr-1" /> Alıntıla
                 </Button>
               )}
               {canMarkAsSolution && (
-                <Button variant="outline" size="sm" onClick={handleMarkAsSolution} className="text-green-600 border-green-500/70 hover:bg-green-500/10 hover:text-green-700 px-2 py-1 h-auto text-xs">
+                <Button variant="outline" size="sm" onClick={handleMarkAsSolution} className="text-green-600 border-green-500/70 hover:bg-green-500/10 hover:text-green-700 px-1.5 sm:px-2 py-1 h-auto text-xs">
                   <CheckCircle className="h-3.5 w-3.5 mr-1" /> Çözüm
                 </Button>
               )}
               {canManagePost && !isOriginalPost && ( 
-                <Button variant="ghost" size="sm" onClick={() => toast({ title: "Düzenle (Mock)"})} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
+                <Button variant="ghost" size="sm" onClick={() => toast({ title: "Düzenle (Mock)"})} className="text-muted-foreground hover:text-primary px-1.5 sm:px-2 py-1 h-auto text-xs">
                   <Edit className="h-3.5 w-3.5 mr-1" /> Düzenle
                 </Button>
               )}
               {currentUser && (currentUser.id !== post.author.id || isOriginalPost) && (
-                <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive px-2 py-1 h-auto text-xs ml-auto">
+                <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive px-1.5 sm:px-2 py-1 h-auto text-xs ml-auto">
                   <AlertTriangle className="h-3.5 w-3.5 mr-1" /> Bildir
                 </Button>
               )}
@@ -173,3 +250,4 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
 };
 
 export default PostItem;
+
