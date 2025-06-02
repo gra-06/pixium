@@ -4,19 +4,14 @@
 import ProfileSettingsForm from '@/components/profile/ProfileSettingsForm';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react'; // Ensure React is imported for useState
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import type { Metadata } from 'next';
+import { Button } from '@/components/ui/button'; // Added Button import
 
-// Note: Metadata defined here will be overridden by dynamic title setting in useEffect for client components.
-// For a true static metadata approach with App Router, this page would ideally be a Server Component
-// fetching user data and passing it to a client form component.
-export const metadata: Metadata = {
-  title: 'Profil Ayarları - PixiumGame',
-  description: 'PixiumGame profil ayarlarınızı yönetin.',
-};
+// Metadata cannot be exported from a Client Component.
+// The title is set dynamically in a useEffect hook below.
 
 export default function ProfileSettingsPage() {
   const currentUser = useCurrentUser();
