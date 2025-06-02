@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -9,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, MessageSquare, Twitch, Gamepad2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 const signupSchema = z.object({
   username: z.string().min(3, { message: "Kullanıcı adı en az 3 karakter olmalıdır." }).max(20),
@@ -47,6 +49,14 @@ const SignupForm = () => {
       description: 'Hesabınız oluşturuldu. Lütfen giriş yapın.',
     });
     router.push('/login');
+  };
+
+  const handleSocialSignupClick = (platform: string) => {
+    toast({
+      title: `${platform} ile Kayıt Ol`,
+      description: 'Bu özellik prototipte aktif değildir.',
+      variant: 'default',
+    });
   };
 
   return (
@@ -109,7 +119,24 @@ const SignupForm = () => {
             <UserPlus className="mr-2 h-4 w-4" /> Hesap Oluştur
           </Button>
         </div>
-        <p className="text-center text-sm text-muted-foreground">
+        <div className="relative my-6">
+          <Separator />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
+            VEYA ŞUNUNLA KAYIT OL
+          </span>
+        </div>
+        <div className="space-y-3">
+          <Button variant="outline" className="w-full" onClick={() => handleSocialSignupClick('Discord')}>
+            <MessageSquare className="mr-2 h-4 w-4" /> Discord ile Kayıt Ol
+          </Button>
+          <Button variant="outline" className="w-full" onClick={() => handleSocialSignupClick('Twitch')}>
+            <Twitch className="mr-2 h-4 w-4" /> Twitch ile Kayıt Ol
+          </Button>
+          <Button variant="outline" className="w-full" onClick={() => handleSocialSignupClick('Steam')}>
+            <Gamepad2 className="mr-2 h-4 w-4" /> Steam ile Kayıt Ol
+          </Button>
+        </div>
+        <p className="text-center text-sm text-muted-foreground pt-4">
           Zaten bir hesabın var mı?{' '}
           <Button variant="link" asChild className="p-0 text-accent hover:underline">
             <Link href="/login">Giriş yap</Link>
