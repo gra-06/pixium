@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -7,7 +8,7 @@ import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -127,11 +128,14 @@ const CreateTopicForm = ({ categories, initialCategoryId }: CreateTopicFormProps
               <FormControl>
                 <Textarea
                   id="content"
-                  placeholder="Konunuzu burada detaylandırın. Temel biçimlendirme kullanabilirsiniz."
+                  placeholder="Konunuzu burada detaylandırın..."
                   className="min-h-[200px] text-base"
                   {...field}
                 />
               </FormControl>
+              <FormDescription>
+                Temel Markdown desteklenir: **kalın**, *italik*, [bağlantı](url).
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -140,15 +144,15 @@ const CreateTopicForm = ({ categories, initialCategoryId }: CreateTopicFormProps
         <FormField
           control={form.control}
           name="tags"
-          render={({ field : { onChange, ...rest } }) => ( // Destructure to pass only necessary props
+          render={({ field : { onChange, ...rest } }) => ( 
             <FormItem>
               <FormLabel htmlFor="tags" className="font-headline text-lg">Etiketler (İsteğe Bağlı)</FormLabel>
               <FormControl>
                 <Input 
                   id="tags" 
                   placeholder="örneğin, rehber, tartışma, hata (virgülle ayrılmış)" 
-                  onChange={e => onChange(e.target.value)} // RHF expects string here due to transform
-                  {...rest} // Pass other field props like value, onBlur, name
+                  onChange={e => onChange(e.target.value)} 
+                  {...rest} 
                   className="text-base"
                 />
               </FormControl>

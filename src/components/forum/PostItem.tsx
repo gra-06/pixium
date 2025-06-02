@@ -1,16 +1,20 @@
+
 'use client';
 
-import type { Post, User as UserType } from '@/types';
+import type { Post } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Award, UserCircle } from 'lucide-react';
+import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
+import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { marked } from 'marked'; // Import marked
+
 
 interface PostItemProps {
   post: Post;
@@ -21,6 +25,7 @@ interface PostItemProps {
 const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps) => {
   const { toast } = useToast();
   const author = post.author;
+  const currentUser = useCurrentUser();
 
   const handleReport = () => {
     toast({
@@ -42,8 +47,14 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
       title: "Çözüm Olarak İşaretlendi (Mock)",
       description: `Bu gönderi artık çözüm olarak işaretlendi.`,
     });
+    // In a real app, you'd update the post state here and re-render
   };
 
+  const canMarkAsSolution = currentUser && 
+                            (currentUser.id === topicAuthorId || currentUser.role === 'admin');
+  
+  // Parse markdown content. For production, ensure proper sanitization if marked doesn't suffice.
+  const parsedContent = marked.parse(post.content || '');
 
   return (
     <Card id={`post-${post.id}`} className={`bg-card shadow-md ${post.isSolution ? 'border-2 border-green-500' : ''}`}>
@@ -81,11 +92,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
           )}
         </div>
       </CardHeader>
-      <CardContent className="p-4 prose prose-sm prose-invert max-w-none text-foreground" dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br />') }}>
-        {/* Content is set via dangerouslySetInnerHTML, assuming it's sanitized HTML from a rich text editor. 
-            For simple text, just use: <p>{post.content}</p> 
-            If markdown, use a markdown parser here.
-        */}
+      <CardContent className="p-4 prose prose-sm prose-invert max-w-none text-foreground" dangerouslySetInnerHTML={{ __html: parsedContent  }}>
       </CardContent>
       <CardFooter className="p-4 border-t flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -102,12 +109,11 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
               <CheckCircle className="h-4 w-4 mr-1" /> Çözüm
             </span>
           )}
-          {/* Mock: Only topic author or admin can mark as solution */}
-          {/* { (currentUser?.id === topicAuthorId || currentUser?.role === 'admin') && !post.isSolution && !isOriginalPost (
+          { canMarkAsSolution && !post.isSolution && !isOriginalPost && (
             <Button variant="outline" size="sm" onClick={handleMarkAsSolution} className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">
               <CheckCircle className="h-4 w-4 mr-1.5" /> Çözüm Olarak İşaretle
             </Button>
-          )} */}
+          )}
           <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive">
             <AlertTriangle className="h-4 w-4 mr-1.5" /> Bildir
           </Button>

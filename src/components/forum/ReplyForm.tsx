@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -6,10 +7,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
-import { useCurrentUser } from '@/hooks/useCurrentUser'; // For checking if user is logged in
+import { useCurrentUser } from '@/hooks/useCurrentUser'; 
 
 const replySchema = z.object({
   content: z.string().min(10, { message: "Cevap en az 10 karakter uzunluğunda olmalıdır." }).max(5000),
@@ -81,6 +82,9 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
                   {...field}
                 />
               </FormControl>
+              <FormDescription>
+                 Temel Markdown desteklenir: **kalın**, *italik*, [bağlantı](url).
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
