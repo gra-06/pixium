@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, LayoutDashboard, Component, Accessibility, Zap, LayoutList } from 'lucide-react'; // Added LayoutList
+import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield } from 'lucide-react'; // Removed LayoutDashboard, Component, Accessibility, Zap, LayoutList
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -16,9 +16,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuPortal
 } from "@/components/ui/dropdown-menu";
 import {
@@ -50,18 +47,12 @@ const Header = () => {
   const otherNavItems: NavItem[] = [
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Üyeler', icon: Users },
-    { href: '/platform-features', label: 'Platform Özellikleri', icon: LayoutDashboard },
-    { href: '/ux-ui-features', label: 'UX/UI Özellikleri', icon: Component },
-    { href: '/mobil-uyumluluk-ve-erisilebilirlik', label: 'Mobil & Erişilebilirlik', icon: Accessibility },
-    { href: '/performance-reliability', label: 'Performans & Güvenilirlik', icon: Zap },
-    { href: '/kategori-yapisi-icerik-stratejisi', label: 'Kategori & İçerik', icon: LayoutList },
   ];
   
   const adminNavItems: NavItem[] = [
      { href: '/admin/prompt-suggestions', label: 'AI İstemleri', icon: Sparkles, adminRequired: true },
   ];
 
-  // Combine admin items if current user is admin
   const allNavItems = currentUser?.role === 'admin' ? [...baseNavItems, ...otherNavItems, ...adminNavItems] : [...baseNavItems, ...otherNavItems];
   
   const regularNavItemsForDisplay = currentUser?.role === 'admin' ? baseNavItems : baseNavItems;
@@ -78,26 +69,28 @@ const Header = () => {
           </Link>
         </Button>
       ))}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className={`flex items-center space-x-1 text-foreground hover:text-primary transition-colors ${isMobile ? "justify-start w-full" : ""}`}>
-            <span>Diğer</span>
-            <ChevronDown className="h-4 w-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuPortal>
-          <DropdownMenuContent className="w-56 bg-popover text-popover-foreground border-border shadow-lg">
-            {dropdownNavItemsForDisplay.map(subItem => (
-               <DropdownMenuItem key={subItem.label} asChild>
-                <Link href={subItem.href} className="flex items-center space-x-2 cursor-pointer">
-                  {subItem.icon && <subItem.icon className="h-4 w-4" />}
-                  <span>{subItem.label}</span>
-                </Link>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenuPortal>
-      </DropdownMenu>
+      {dropdownNavItemsForDisplay.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className={`flex items-center space-x-1 text-foreground hover:text-primary transition-colors ${isMobile ? "justify-start w-full" : ""}`}>
+              <span>Diğer</span>
+              <ChevronDown className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuContent className="w-56 bg-popover text-popover-foreground border-border shadow-lg">
+              {dropdownNavItemsForDisplay.map(subItem => (
+                 <DropdownMenuItem key={subItem.label} asChild>
+                  <Link href={subItem.href} className="flex items-center space-x-2 cursor-pointer">
+                    {subItem.icon && <subItem.icon className="h-4 w-4" />}
+                    <span>{subItem.label}</span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenuPortal>
+        </DropdownMenu>
+      )}
     </>
   );
 
@@ -147,7 +140,7 @@ const Header = () => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href={`/profile/${currentUser.id}`} className="cursor-pointer">
-                    <User className="mr-2 h-4 w-4" />
+                    <UserIcon className="mr-2 h-4 w-4" />
                     <span>Profil</span>
                   </Link>
                 </DropdownMenuItem>
@@ -220,3 +213,4 @@ const Header = () => {
 };
 
 export default Header;
+
