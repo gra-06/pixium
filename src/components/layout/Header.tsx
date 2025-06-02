@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, LayoutDashboard, Component, Accessibility, Zap } from 'lucide-react'; // Added Zap
+import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, LayoutDashboard, Component, Accessibility, Zap, LayoutList } from 'lucide-react'; // Added LayoutList
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -54,6 +54,7 @@ const Header = () => {
     { href: '/ux-ui-features', label: 'UX/UI Özellikleri', icon: Component },
     { href: '/mobil-uyumluluk-ve-erisilebilirlik', label: 'Mobil & Erişilebilirlik', icon: Accessibility },
     { href: '/performance-reliability', label: 'Performans & Güvenilirlik', icon: Zap },
+    { href: '/kategori-yapisi-icerik-stratejisi', label: 'Kategori & İçerik', icon: LayoutList },
   ];
   
   const adminNavItems: NavItem[] = [
