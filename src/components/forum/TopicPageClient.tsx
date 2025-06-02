@@ -56,9 +56,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       try {
         const topicData = await getTopicById(currentTopicId);
         if (!topicData) {
-          // Bu console.error, currentTopicId'nin (önceki params.topicId) getTopicById'ye geçirilmiş olan değer olduğunu gösterir.
-          // Eğer buraya düşersek, ID placeholder-data.ts'de bulunamamıştır.
-          console.error(`[TopicPageClient] getTopicById, ID: ${currentTopicId} için tanımsız döndü.`);
+          console.error(`[TopicPageClient] getTopicById returned undefined for ID: ${currentTopicId}`);
           toast({
             title: "Veri Yükleme Hatası (İstemci)",
             description: `Konu verisi (ID: ${currentTopicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
@@ -72,7 +70,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
           const postsData = await getPostsByTopicId(topicData.id);
           setPosts(postsData);
         } else {
-          setPosts([]); 
+          setPosts([]);
         }
         
         const fetchedCategories = await getFlattenedCategoriesForMoveDialog();
@@ -92,8 +90,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     if (params && typeof params.topicId === 'string' && params.topicId.trim() !== '') {
       fetchData(params.topicId);
     } else {
-      // params.topicId tanımsız veya geçersizse bu blok çalışır.
-      console.warn(`[TopicPageClient useEffect] Geçersiz topicId ile veri çekme denemesi. params:`, params);
+      console.warn(`[TopicPageClient useEffect] Invalid topicId. params:`, params);
       toast({
         title: "Geçersiz Konu Erişimi",
         description: "Konu ID'si bulunamadığından içerik yüklenemiyor. Lütfen geçerli bir konu bağlantısı kullanın.",
@@ -103,7 +100,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       setTopic(undefined);
       setPosts([]);
     }
-  }, [params.topicId, toast]); // params.topicId bağımlılığını koruyoruz.
+  }, [params.topicId, toast]);
 
   const handleQuote = (text: string) => {
     setQuotedTextForReply(text);
@@ -201,9 +198,14 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     );
   }
 
-
   if (!topic) {
     return <p className="text-center text-destructive py-10">Konu bulunamadı veya yüklenirken bir sorun oluştu.</p>;
+  }
+
+  // More robust check for a valid topic object, especially topic.author
+  if (!topic.author || typeof topic.author.id === 'undefined') {
+    console.error("[TopicPageClient] Invalid topic data: topic.author or topic.author.id is missing.", topic);
+    return <p className="text-center text-destructive py-10">Konu verileri eksik veya hatalı. Yazar bilgisi bulunamıyor.</p>;
   }
 
   const canManageTopic = currentUser && (currentUser.role === 'admin' || currentUser.role === 'moderator');
