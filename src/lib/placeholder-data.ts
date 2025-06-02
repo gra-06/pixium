@@ -2,17 +2,24 @@
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
 import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye } from 'lucide-react';
 
-// Helper function to get Car icon if available, else default Gamepad2
-// Check if LucideCarIcon is the actual Car icon, if not, Gamepad2 is a fallback.
-// For the purpose of this prototype, if a specific "Car" icon isn't in lucide-react, Gamepad2 is a reasonable placeholder.
-// Let's assume LucideCarIcon is the intended car icon for now if it exists, otherwise fallback to Gamepad2.
-// Upon checking, lucide-react does have a "Car" icon. Let's use it.
-// If not, Gamepad2 would be the fallback. Let's assume 'CarIcon' from lucide-react.
-// It was imported as LucideCarIcon.
-
-const Car = LucideCarIcon || Gamepad2; // Use imported Car icon, fallback to Gamepad2 if it wasn't found (though it should be)
+const Car = LucideCarIcon || Gamepad2;
 
 export const mockUsers: User[] = [
+  {
+    id: 'userReviewer',
+    username: 'ReviewerPerson',
+    avatarUrl: 'https://placehold.co/160x160.png?text=RP',
+    coverImageUrl: 'https://placehold.co/1200x300.png?text=Reviewer+Cover',
+    dataAiHint: 'reviewer avatar',
+    description: 'Zaman akışı özelliğini inceliyor.',
+    points: 100,
+    badges: [],
+    role: 'user',
+    rank: 'Acemi Kaşif',
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
+    totalPosts: 2,
+    totalTopics: 1,
+  },
   {
     id: 'user1',
     username: 'GamerGod',
@@ -196,8 +203,8 @@ export const mockCategories: Category[] = [
       { id: 'tur-dovus', name: 'Dövüş Oyunları', slug: 'dovus-oyunlari', description: 'Birebir mücadele ve kombolar.', topicCount: 30, postCount: 250, icon: Handshake },
       { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet ve zaferler.', topicCount: 35, postCount: 320, icon: Goal },
       { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 25, postCount: 180, icon: Settings2 },
-      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 20, postCount: 150, icon: History }, // Added
-      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 18, postCount: 130, icon: Ghost }, // Added
+      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 20, postCount: 150, icon: History }, 
+      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 18, postCount: 130, icon: Ghost }, 
     ]
   },
   {
@@ -347,15 +354,30 @@ export const mockCategories: Category[] = [
   },
 ];
 
+const reviewerUser = mockUsers.find(u => u.id === 'userReviewer');
+const gamerGodUser = mockUsers.find(u => u.id === 'user1');
+
 export const mockTopics: Topic[] = [
+  {
+    id: 'topicReview',
+    title: 'İnceleme için Yeni Konu: Zaman Akışı Görünümü',
+    categoryId: 'cat-genel',
+    author: reviewerUser!,
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, // Will be updated by the logic below
+    viewCount: 10,
+    tags: ['inceleme', 'timeline', 'test'],
+    isFeatured: true,
+  },
   {
     id: 'topic1',
     title: 'Nexus Hub\'a Hoş Geldiniz!',
     categoryId: 'cat-genel',
-    author: mockUsers[0],
+    author: gamerGodUser!,
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 10, 5, 0).toISOString(), // Updated
-    postCount: 5, // Updated
+    lastReplyAt: new Date(2024, 6, 19, 9, 30, 0).toISOString(),
+    postCount: 0,
     viewCount: 1150,
     tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
     isPinned: true,
@@ -365,10 +387,10 @@ export const mockTopics: Topic[] = [
     id: 'topic2',
     title: '2024\'ün en iyi oyun anları nelerdi?',
     categoryId: 'cat-genel',
-    author: mockUsers[1],
+    author: mockUsers.find(u => u.id === 'user2')!,
     createdAt: new Date(2024, 0, 1, 14, 0, 0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 11, 20, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 6, 19, 10, 45, 0).toISOString(),
+    postCount: 0,
     viewCount: 2500,
     tags: ['tartışma', 'öne çıkanlar', '2024'],
     isFeatured: true,
@@ -377,10 +399,10 @@ export const mockTopics: Topic[] = [
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 2.5 İncelemesi ve Tartışması',
     categoryId: 'oyun-cyberrush',
-    author: mockUsers[3], // CyberNinja
+    author: mockUsers.find(u => u.id === 'user4')!, 
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 9, 10, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 12, 45, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 1220,
     tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
@@ -388,10 +410,10 @@ export const mockTopics: Topic[] = [
     id: 'topic4',
     title: 'Mystic Realms - En İyi Sınıf Yapılandırması Nedir?',
     categoryId: 'oyun-mystic-realms',
-    author: mockUsers[6], // RPGQueen
+    author: mockUsers.find(u => u.id === 'user7')!, 
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 16, 19, 30, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 11, 30, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 1310,
     tags: ['mystic-realms', 'rehber', 'sınıflar', 'build'],
     isFeatured: true,
@@ -400,10 +422,10 @@ export const mockTopics: Topic[] = [
     id: 'topic5',
     title: 'PC Toplama Yardımı - Yeni Başlayanlar İçin Bütçe Dostu Sistemler',
     categoryId: 'platform-pc',
-    author: mockUsers[13], // HardwareGuru
+    author: mockUsers.find(u => u.id === 'user14')!, 
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 15, 15, 0, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 14, 0, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 990,
     tags: ['pc-toplama', 'donanım', 'bütçe', 'rehber'],
   },
@@ -411,10 +433,10 @@ export const mockTopics: Topic[] = [
     id: 'topic6',
     title: 'En İyi Strateji Oyunu Hangisi? Derinlemesine Analiz',
     categoryId: 'tur-strateji',
-    author: mockUsers[5], // StrategyKing
+    author: mockUsers.find(u => u.id === 'user6')!, 
     createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), // Updated
-    postCount: 2, // Updated
+    lastReplyAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 1150,
     tags: ['strateji', 'tartışma', 'favoriler', 'analiz'],
   },
@@ -422,10 +444,10 @@ export const mockTopics: Topic[] = [
     id: 'topic7',
     title: 'PlayStation 5 vs Xbox Series X: Hangi Konsol Daha İyi?',
     categoryId: 'platform-konsol',
-    author: mockUsers[11], // ESportsNut
+    author: mockUsers.find(u => u.id === 'user12')!, 
     createdAt: new Date(2024, 2, 15).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 14, 15, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 15, 15, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 3500,
     tags: ['konsol', 'ps5', 'xbox', 'karşılaştırma'],
     isFeatured: true,
@@ -434,10 +456,10 @@ export const mockTopics: Topic[] = [
     id: 'topic8',
     title: 'Mobil Oyun Tavsiyeleri (iOS & Android)',
     categoryId: 'platform-mobil',
-    author: mockUsers[9], // MobileMaster
+    author: mockUsers.find(u => u.id === 'user10')!, 
     createdAt: new Date(2024, 3, 20).toISOString(),
     lastReplyAt: new Date(2024, 6, 9).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 850,
     tags: ['mobil oyun', 'tavsiye', 'ios', 'android'],
   },
@@ -445,10 +467,10 @@ export const mockTopics: Topic[] = [
     id: 'topic9',
     title: 'Retro Oyun Gecesi: Hangi Klasikleri Oynuyorsunuz?',
     categoryId: 'cat-retro',
-    author: mockUsers[4], // RetroGamer
+    author: mockUsers.find(u => u.id === 'user5')!, 
     createdAt: new Date(2024, 4, 5).toISOString(),
-    lastReplyAt: new Date(2024, 6, 16, 20, 0, 0).toISOString(), // Updated
-    postCount: 2, // Updated
+    lastReplyAt: new Date(2024, 7, 19, 14, 30, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 720,
     tags: ['retro', 'klasik oyunlar', 'nostalji'],
   },
@@ -456,10 +478,10 @@ export const mockTopics: Topic[] = [
     id: 'topic10',
     title: 'Oyun Geliştirmeye Nereden Başlamalı? (Unity vs Unreal)',
     categoryId: 'cat-oyun-gelistirme',
-    author: mockUsers[15], // ModMaker
+    author: mockUsers.find(u => u.id === 'user16')!, 
     createdAt: new Date(2024, 1, 10).toISOString(),
-    lastReplyAt: new Date(2024, 6, 15, 18, 0, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 16, 30, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 1500,
     tags: ['oyun geliştirme', 'unity', 'unreal', 'başlangıç'],
   },
@@ -467,10 +489,10 @@ export const mockTopics: Topic[] = [
     id: 'topic11',
     title: 'En İyi FPS Oyun Mekanikleri',
     categoryId: 'tur-fps',
-    author: mockUsers[0], // GamerGod
+    author: gamerGodUser!, 
     createdAt: new Date(2024, 5, 10).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 8, 0, 0).toISOString(), // Updated
-    postCount: 2, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 20, 15, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 920,
     tags: ['fps', 'oyun mekanikleri', 'tartışma'],
   },
@@ -478,10 +500,10 @@ export const mockTopics: Topic[] = [
     id: 'topic12',
     title: 'Star Voyager Online: Yeni Genişleme Paketi Heyecanı!',
     categoryId: 'oyun-star-voyager',
-    author: mockUsers[10], // VRVoyager (let's assume interested in space)
+    author: mockUsers.find(u => u.id === 'user11')!, 
     createdAt: new Date(2024, 6, 1).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 13, 45, 0).toISOString(), // Updated
-    postCount: 2, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 17, 45, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 600,
     tags: ['star voyager', 'mmo', 'uzay', 'genişleme'],
     isFeatured: true,
@@ -490,10 +512,10 @@ export const mockTopics: Topic[] = [
     id: 'topic13',
     title: 'Hangi Ekran Kartını Almalıyım? (2024 Güncel)',
     categoryId: 'cat-donanim-yazilim',
-    author: mockUsers[13], // HardwareGuru
+    author: mockUsers.find(u => u.id === 'user14')!, 
     createdAt: new Date(2024, 5, 20).toISOString(),
     lastReplyAt: new Date(2024, 6, 15).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 1300,
     tags: ['ekran kartı', 'donanım', 'tavsiye', 'pc'],
   },
@@ -501,10 +523,10 @@ export const mockTopics: Topic[] = [
     id: 'topic14',
     title: 'Favori Twitch Yayıncılarınız Kimler?',
     categoryId: 'yayinci-canli',
-    author: mockUsers[20], // PlayerOne21
+    author: mockUsers.find(u => u.id === 'user21')!, 
     createdAt: new Date(2024, 4, 25).toISOString(),
     lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 800,
     tags: ['twitch', 'yayıncı', 'canlı yayın', 'favoriler'],
   },
@@ -512,10 +534,10 @@ export const mockTopics: Topic[] = [
     id: 'topic15',
     title: 'E-Spor Turnuvaları Takvimi ve Tartışmaları',
     categoryId: 'cat-espor',
-    author: mockUsers[11], // ESportsNut
+    author: mockUsers.find(u => u.id === 'user12')!, 
     createdAt: new Date(2024, 5, 5).toISOString(),
     lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 1050,
     tags: ['espor', 'turnuva', 'takvim', 'profesyonel oyun'],
   },
@@ -523,10 +545,10 @@ export const mockTopics: Topic[] = [
     id: 'topic16',
     title: 'RPG Oyunlarında Karakter Gelişimi Nasıl Olmalı?',
     categoryId: 'tur-rpg',
-    author: mockUsers[6], // RPGQueen
+    author: mockUsers.find(u => u.id === 'user7')!, 
     createdAt: new Date(2024, 6, 2).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 16, 5, 0).toISOString(), // Updated
-    postCount: 2, // Updated
+    lastReplyAt: new Date(2024, 7, 18, 19, 0, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 450,
     tags: ['rpg', 'karakter gelişimi', 'tartışma'],
   },
@@ -534,10 +556,10 @@ export const mockTopics: Topic[] = [
     id: 'topic17',
     title: 'En Unutulmaz Oyun Müzikleri',
     categoryId: 'cat-genel',
-    author: mockUsers[17], // SoundSculptor
+    author: mockUsers.find(u => u.id === 'user18')!, 
     createdAt: new Date(2024, 3, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 12).toISOString(),
-    postCount: 2,
+    postCount: 0,
     viewCount: 1100,
     tags: ['oyun müziği', 'soundtrack', 'nostalji', 'tartışma'],
     isFeatured: true,
@@ -546,10 +568,10 @@ export const mockTopics: Topic[] = [
     id: 'topic18',
     title: 'VR Teknolojisinin Geleceği ve Oyunlara Etkisi',
     categoryId: 'platform-vr',
-    author: mockUsers[10], // VRVoyager
+    author: mockUsers.find(u => u.id === 'user11')!, 
     createdAt: new Date(2024, 5, 12).toISOString(),
     lastReplyAt: new Date(2024, 6, 11).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 700,
     tags: ['vr', 'sanal gerçeklik', 'gelecek', 'teknoloji'],
   },
@@ -557,10 +579,10 @@ export const mockTopics: Topic[] = [
     id: 'topic19',
     title: 'FIFA vs eFootball: Hangi Futbol Oyunu Daha İyi?',
     categoryId: 'tur-spor',
-    author: mockUsers[22], // GamerGirl22
+    author: mockUsers.find(u => u.id === 'user23')!, 
     createdAt: new Date(2024, 2, 22).toISOString(),
-    lastReplyAt: new Date(2024, 6, 10).toISOString(),
-    postCount: 2,
+    lastReplyAt: new Date(2024, 7, 19, 13, 15, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 1800,
     tags: ['fifa', 'efootball', 'futbol', 'spor', 'karşılaştırma'],
   },
@@ -568,10 +590,10 @@ export const mockTopics: Topic[] = [
     id: 'topic20',
     title: 'Klanımıza Katılın: "Ejderha Savaşçıları" Aktif Üyeler Arıyor!',
     categoryId: 'cat-klanlar',
-    author: mockUsers[34], // KappaLegend - a leader type
+    author: mockUsers.find(u => u.id === 'user35')!, 
     createdAt: new Date(2024, 6, 5).toISOString(),
     lastReplyAt: new Date(2024, 6, 16).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 300,
     tags: ['klan', 'takım', 'üye alımı', 'aktif'],
   },
@@ -579,10 +601,10 @@ export const mockTopics: Topic[] = [
     id: 'topic21',
     title: 'Valorant Yeni Ajan İncelemesi: Clove',
     categoryId: 'oyun-valorant',
-    author: mockUsers[0],
+    author: gamerGodUser!,
     createdAt: new Date(2024, 3, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 18).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 950,
     tags: ['valorant', 'yeni ajan', 'clove', 'inceleme'],
   },
@@ -590,10 +612,10 @@ export const mockTopics: Topic[] = [
     id: 'topic22',
     title: 'LoL Metasında Son Durum: Hangi Şampiyonlar Güçlü?',
     categoryId: 'oyun-lol',
-    author: mockUsers[1],
+    author: mockUsers.find(u => u.id === 'user2')!,
     createdAt: new Date(2024, 5, 15).toISOString(),
     lastReplyAt: new Date(2024, 6, 19).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 1200,
     tags: ['league of legends', 'meta', 'şampiyonlar', 'analiz'],
   },
@@ -601,10 +623,10 @@ export const mockTopics: Topic[] = [
     id: 'topic23',
     title: 'Oyun İncelemesi: "Aetherium: Echoes of the Void"',
     categoryId: 'cat-oyun-haberleri',
-    author: mockUsers[14], // StorySeeker
+    author: mockUsers.find(u => u.id === 'user15')!, 
     createdAt: new Date(2024, 6, 10).toISOString(),
-    lastReplyAt: new Date(2024, 6, 17, 17, 0, 0).toISOString(), // Updated
-    postCount: 3, // Updated
+    lastReplyAt: new Date(2024, 7, 19, 12, 0, 0).toISOString(), 
+    postCount: 0, 
     viewCount: 250,
     tags: ['oyun incelemesi', 'aetherium', 'yeni oyun', 'rpg'],
     isFeatured: true,
@@ -613,10 +635,10 @@ export const mockTopics: Topic[] = [
     id: 'topic24',
     title: 'YouTube Kanalım: Haftalık Oyun Haberleri ve İncelemeler',
     categoryId: 'yayinci-video',
-    author: mockUsers[1], // PixelPrincess (as content creator)
+    author: mockUsers.find(u => u.id === 'user2')!, 
     createdAt: new Date(2024, 5, 25).toISOString(),
     lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 400,
     tags: ['youtube', 'oyun haberleri', 'tanıtım', 'içerik üretici'],
   },
@@ -624,10 +646,10 @@ export const mockTopics: Topic[] = [
     id: 'topic25',
     title: 'En Zorlayıcı Boss Savaşları Hangileriydi?',
     categoryId: 'cat-genel',
-    author: mockUsers[49], // TheFinalBoss
+    author: mockUsers.find(u => u.id === 'user50')!, 
     createdAt: new Date(2024, 2, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 2200,
     tags: ['boss savaşı', 'zor oyunlar', 'tartışma', 'deneyimler'],
   },
@@ -635,10 +657,10 @@ export const mockTopics: Topic[] = [
     id: 'topic26',
     title: 'Nexus Hub Forum Özellikleri Hakkında Geri Bildirimleriniz',
     categoryId: 'cat-geri-bildirim',
-    author: mockUsers[0], // GamerGod (Admin)
+    author: gamerGodUser!, 
     createdAt: new Date(2024, 1, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 20).toISOString(),
-    postCount: 1,
+    postCount: 0,
     viewCount: 500,
     tags: ['forum', 'geri bildirim', 'öneri', 'geliştirme'],
     isPinned: true,
@@ -647,9 +669,26 @@ export const mockTopics: Topic[] = [
 
 export const mockPosts: Post[] = [
   {
+    id: 'postReview1',
+    topicId: 'topicReview',
+    author: reviewerUser!,
+    content: 'Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir. Markdown desteği **kalın**, *italik* ve `kod` içermelidir.\n\n```typescript\nconsole.log("Hello, Timeline!");\n```\n\nBir de liste:\n- Öğe 1\n- Öğe 2\n  - Alt Öğe 2.1\n\n> Bu da bir alıntıdır.',
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    likes: 5,
+  },
+  {
+    id: 'postReview2',
+    topicId: 'topicReview',
+    author: gamerGodUser!,
+    content: '> **ReviewerPerson yazdı:**\n> Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir.\n\nHarika görünüyor! Alıntılama özelliği de çalışıyor gibi. Avatar ve zaman damgası da yerinde.',
+    createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    likes: 2,
+    quotedPostId: 'postReview1',
+  },
+  {
     id: 'post1',
     topicId: 'topic1',
-    author: mockUsers[0],
+    author: gamerGodUser!,
     content: 'Herkese Nexus Hub\'a hoş geldiniz! Burada olduğunuz için heyecanlıyız. Kendinizi tanıtmaktan ve forumları keşfetmekten çekinmeyin. Lütfen forum kurallarına göz atmayı unutmayın!',
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
     likes: 115,
@@ -657,7 +696,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post2',
     topicId: 'topic1',
-    author: mockUsers[1],
+    author: mockUsers.find(u => u.id === 'user2')!,
     content: 'Bu topluluğun bir parçası olmaktan heyecan duyuyorum! Harika görünüyor. Kuralları okudum, her şey çok net.',
     createdAt: new Date(2023, 0, 15, 11, 30, 0).toISOString(),
     likes: 88,
@@ -666,7 +705,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post3',
     topicId: 'topic2',
-    author: mockUsers[1],
+    author: mockUsers.find(u => u.id === 'user2')!,
     content: "Bu yılki mutlak favori oyun anlarınız nelerdi? Benim için Elden Ring'deki o boss'u sonunda yenmekti! Saatlerimi aldı ama değdi.",
     createdAt: new Date(2024, 0, 1, 14, 5, 0).toISOString(),
     likes: 122,
@@ -674,7 +713,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post4',
     topicId: 'topic2',
-    author: mockUsers[2],
+    author: mockUsers.find(u => u.id === 'user3')!,
     content: "Kesinlikle Baldur's Gate 3'ün ana hikayesini bitirmek. Ne epik bir yolculuktu! Karakterler, hikaye, her şey mükemmeldi.",
     createdAt: new Date(2024, 0, 1, 16, 20, 0).toISOString(),
     likes: 118,
@@ -682,7 +721,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post5',
     topicId: 'topic3',
-    author: mockUsers[3],
+    author: mockUsers.find(u => u.id === 'user4')!,
     content: "CyberRush 2088 için yeni yama (2.5) yayında! Yeni özellikler ve hata düzeltmeleri hakkındaki düşünceleriniz neler? Bence araç kullanımı çok daha iyi olmuş.\n\n```javascript\nfunction newFeature() {\n  console.log('Araç fiziği geliştirildi!');\n}\n```",
     createdAt: new Date(2024, 4, 10, 11, 5, 0).toISOString(),
     likes: 70,
@@ -690,7 +729,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post6',
     topicId: 'topic5',
-    author: mockUsers[13],
+    author: mockUsers.find(u => u.id === 'user14')!,
     content: "Selamlar, PC toplama konusunda biraz yardıma ihtiyacım var. Özellikle bütçe dostu ama güncel oyunları orta ayarlarda oynatabilecek bir sistem arıyorum. Önerileriniz nelerdir?\n\n- **İşlemci:** ?\n- **Ekran Kartı:** ?\n- **RAM:** ?\n- **Depolama:** ?",
     createdAt: new Date(2024, 5, 1, 10, 2, 0).toISOString(),
     likes: 22,
@@ -698,7 +737,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post7',
     topicId: 'topic5',
-    author: mockUsers[0],
+    author: gamerGodUser!,
     content: "> **HardwareGuru yazdı:**\n> Selamlar, PC toplama konusunda biraz yardıma ihtiyacım var...\n\nHarika bir soru! Öncelikle işlemci olarak AMD Ryzen 5 5600 veya Intel Core i5-12400F düşünebilirsin. Ekran kartı olarak RTX 3050 veya RX 6600 iyi bir başlangıç olabilir. 16GB RAM ve hızlı bir NVMe SSD de şart. [Örnek bir sistem linki](https://www.example.com/pc-build).",
     createdAt: new Date(2024, 5, 1, 12, 15, 0).toISOString(),
     likes: 55,
@@ -707,7 +746,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post8',
     topicId: 'topic6',
-    author: mockUsers[5],
+    author: mockUsers.find(u => u.id === 'user6')!,
     content: "Strateji oyunları arasında bence hala **Age of Empires II** tahtını koruyor! Ama *Civilization VI* da saatlerimi aldı. Sizin favorileriniz neler?",
     createdAt: new Date(2024, 5, 3, 14, 0, 0).toISOString(),
     likes: 77,
@@ -715,7 +754,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post9',
     topicId: 'topic7',
-    author: mockUsers[11],
+    author: mockUsers.find(u => u.id === 'user12')!,
     content: 'Arkadaşlar, PS5 ve Xbox Series X arasında kaldım. İki konsolu da deneyimleyenler varsa artılarını eksilerini yazabilir mi? Özellikle özel oyunlar ve performans konusunda merak ediyorum.',
     createdAt: new Date(2024, 2, 15, 10, 0, 0).toISOString(),
     likes: 150,
@@ -723,7 +762,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post10',
     topicId: 'topic7',
-    author: mockUsers[0],
+    author: gamerGodUser!,
     content: 'İkisi de harika konsollar! PS5 daha çok hikaye odaklı özel oyunlarıyla öne çıkarken, Xbox Game Pass ile büyük bir kütüphane sunuyor. Performansları çok yakın.',
     createdAt: new Date(2024, 2, 15, 12, 30, 0).toISOString(),
     likes: 90,
@@ -731,7 +770,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post11',
     topicId: 'topic10',
-    author: mockUsers[15],
+    author: mockUsers.find(u => u.id === 'user16')!,
     content: 'Oyun geliştirmeye yeni başlayacağım. Hangi motoru önerirsiniz? Unity mi yoksa Unreal Engine mi? 2D bir platform oyunu yapmak istiyorum.',
     createdAt: new Date(2024, 1, 10, 11, 0, 0).toISOString(),
     likes: 80,
@@ -739,7 +778,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post12',
     topicId: 'topic10',
-    author: mockUsers[1],
+    author: mockUsers.find(u => u.id === 'user2')!,
     content: '2D için Unity genellikle daha başlangıç dostu olarak kabul edilir ve topluluk desteği çok geniştir. Unreal ise görsel kalitesiyle öne çıkar ama öğrenme eğrisi biraz daha dik olabilir.',
     createdAt: new Date(2024, 1, 10, 14, 0, 0).toISOString(),
     likes: 65,
@@ -748,7 +787,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post13',
     topicId: 'topic12',
-    author: mockUsers[10],
+    author: mockUsers.find(u => u.id === 'user11')!,
     content: 'Star Voyager Online için gelen yeni genişleme paketi harika olmuş! Yeni gezegenler ve görevler oyuna taze bir soluk getirmiş. Siz denediniz mi?',
     createdAt: new Date(2024, 6, 1, 10,0,0).toISOString(),
     likes: 40,
@@ -756,7 +795,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post14',
     topicId: 'topic1',
-    author: mockUsers[4],
+    author: mockUsers.find(u => u.id === 'user4')!,
     content: 'Merhaba herkese, ben de aranıza yeni katıldım. Forum çok hareketli görünüyor!',
     createdAt: new Date(2024, 6, 15, 10,0,0).toISOString(),
     likes: 25,
@@ -764,7 +803,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post15',
     topicId: 'topic23',
-    author: mockUsers[14],
+    author: mockUsers.find(u => u.id === 'user15')!,
     content: 'Arkadaşlar, yeni çıkan bağımsız RPG oyunu "Aetherium: Echoes of the Void" oyununu denedim ve kesinlikle bayıldım! Hikayesi, atmosferi ve müzikleri muazzam. Detaylı incelememi yakında paylaşacağım. Sizlerden oynayan var mı?\n\n![Oyun Sahnesi](https://placehold.co/600x400.png)',
     createdAt: new Date(2024, 6, 10, 14,0,0).toISOString(),
     likes: 33,
@@ -772,7 +811,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post16',
     topicId: 'topic23',
-    author: mockUsers[6],
+    author: mockUsers.find(u => u.id === 'user6')!,
     content: '@StorySeeker Ben de merak ediyordum o oyunu, incelemeni bekliyorum!',
     createdAt: new Date(2024, 6, 11, 9,0,0).toISOString(),
     likes: 12,
@@ -780,7 +819,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post17',
     topicId: 'topic17',
-    author: mockUsers[17],
+    author: mockUsers.find(u => u.id === 'user18')!,
     content: 'Sizi en çok etkileyen, yıllar geçse de unutamadığınız oyun müzikleri hangileri? Benim için Chrono Trigger ve Skyrim OST\'leri hala zirvede.',
     createdAt: new Date(2024, 3, 1, 10,0,0).toISOString(),
     likes: 95,
@@ -788,7 +827,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post18',
     topicId: 'topic17',
-    author: mockUsers[4],
+    author: mockUsers.find(u => u.id === 'user4')!,
     content: 'Kesinlikle The Last of Us! Gustavo Santaolalla harikalar yaratmış.',
     createdAt: new Date(2024, 3, 2, 11,0,0).toISOString(),
     likes: 60,
@@ -796,7 +835,7 @@ export const mockPosts: Post[] = [
    {
     id: 'post19',
     topicId: 'topic19',
-    author: mockUsers[22],
+    author: mockUsers.find(u => u.id === 'user23')!,
     content: 'Yıllardır süren tartışma: FIFA mı (yeni adıyla EA Sports FC mi demeliyim) yoksa eFootball (eski PES) mi? Hangi serinin oynanışı ve modları size daha çok hitap ediyor?',
     createdAt: new Date(2024, 2, 22, 10,0,0).toISOString(),
     likes: 120,
@@ -804,16 +843,15 @@ export const mockPosts: Post[] = [
   {
     id: 'post20',
     topicId: 'topic19',
-    author: mockUsers[11],
+    author: mockUsers.find(u => u.id === 'user12')!,
     content: 'Ben hala PES döneminin Master League modunu özlüyorum. Ama EA FC\'nin lisansları ve sunumu daha iyi.',
     createdAt: new Date(2024, 2, 23, 10,0,0).toISOString(),
     likes: 70,
   },
-  // Adding new posts
   {
     id: 'post21',
     topicId: 'topic1',
-    author: mockUsers[21], // PlayerOne21
+    author: mockUsers.find(u => u.id === 'user21')!, 
     content: 'Selamlar! Foruma yeni üye oldum, herkese iyi eğlenceler dilerim.',
     createdAt: new Date(2024, 6, 16, 14, 30, 0).toISOString(),
     likes: 15,
@@ -821,7 +859,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post22',
     topicId: 'topic1',
-    author: mockUsers[0], // GamerGod
+    author: gamerGodUser!, 
     content: '> **PlayerOne21 yazdı:**\n> Selamlar! Foruma yeni üye oldum, herkese iyi eğlenceler dilerim.\n\nHoş geldin @PlayerOne21! Umarız aramızda güzel vakit geçirirsin.',
     createdAt: new Date(2024, 6, 17, 10, 5, 0).toISOString(),
     likes: 10,
@@ -829,114 +867,114 @@ export const mockPosts: Post[] = [
   },
   {
     id: 'post23',
-    topicId: 'topic3', // CyberRush 2088
-    author: mockUsers[1], // PixelPrincess
+    topicId: 'topic3', 
+    author: mockUsers.find(u => u.id === 'user2')!, 
     content: 'Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.',
     createdAt: new Date(2024, 6, 15, 10, 0, 0).toISOString(),
     likes: 22,
   },
   {
     id: 'post24',
-    topicId: 'topic3', // CyberRush 2088
-    author: mockUsers[4], // CyberNinja
+    topicId: 'topic3', 
+    author: mockUsers.find(u => u.id === 'user4')!, 
     content: '> **PixelPrincess yazdı:**\n> Yama 2.5 ile gelen yeni görevleri deneyen oldu mu? Bence hikayeye güzel bir ekleme olmuş.\n\nEvet, yeni görevler oldukça sürükleyici! Özellikle karakter etkileşimleri çok hoşuma gitti.',
-    createdAt: new Date(2024, 6, 17, 9, 10, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 12, 45, 0).toISOString(), 
     likes: 18,
     quotedPostId: 'post23'
   },
   {
     id: 'post25',
-    topicId: 'topic4', // Mystic Realms
-    author: mockUsers[5], // RetroGamer
+    topicId: 'topic4', 
+    author: mockUsers.find(u => u.id === 'user5')!, 
     content: 'Arkadaşlar, Mystic Realms\'de büyücü sınıfı için hangi yetenek ağacını önerirsiniz? Elementalist mi yoksa Necromancer mı daha etkili?',
     createdAt: new Date(2024, 6, 15, 16, 0, 0).toISOString(),
     likes: 30,
   },
   {
     id: 'post26',
-    topicId: 'topic4', // Mystic Realms
-    author: mockUsers[6], // RPGQueen (Topic Author)
+    topicId: 'topic4', 
+    author: mockUsers.find(u => u.id === 'user7')!, 
     content: '@RetroGamer, bence her ikisi de farklı oyun tarzlarına hitap ediyor. Elementalist saf hasar üzerine kurulu, Necromancer ise daha çok kontrol ve summon üzerine. Kişisel tercihim Elementalist yönünde oldu.',
-    createdAt: new Date(2024, 6, 16, 19, 30, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 11, 30, 0).toISOString(), 
     likes: 25,
   },
   {
     id: 'post27',
-    topicId: 'topic5', // PC Toplama Yardımı
-    author: mockUsers[23], // ProPlayer23
+    topicId: 'topic5', 
+    author: mockUsers.find(u => u.id === 'user23')!, 
     content: 'RTX 3050 yerine biraz daha bütçe ayırıp RTX 3060 veya RX 6600 XT almak uzun vadede daha iyi olmaz mı? Özellikle 1080p\'de yüksek ayarlarda oynamak için.',
-    createdAt: new Date(2024, 6, 15, 15, 0, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 14, 0, 0).toISOString(), 
     likes: 19,
   },
   {
     id: 'post28',
-    topicId: 'topic6', // En İyi Strateji Oyunu
-    author: mockUsers[24], // TheStrategist25
+    topicId: 'topic6', 
+    author: mockUsers.find(u => u.id === 'user24')!, 
     content: 'Paradox Interactive\'in oyunlarını (Crusader Kings, Europa Universalis gibi) da unutmamak lazım. Derinlik ve tekrar oynanabilirlik açısından harikalar.',
-    createdAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(),
+    createdAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), 
     likes: 35,
   },
   {
     id: 'post29',
-    topicId: 'topic7', // PS5 vs Xbox
-    author: mockUsers[25], // User_Alpha
+    topicId: 'topic7', 
+    author: mockUsers.find(u => u.id === 'user26')!, 
     content: 'Benim için Game Pass faktörü Xbox\'ı bir adım öne çıkarıyor. Sürekli yeni oyunlar deneme fırsatı sunması çok iyi.',
-    createdAt: new Date(2024, 6, 17, 14, 15, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 15, 15, 0).toISOString(), 
     likes: 40,
   },
   {
     id: 'post30',
-    topicId: 'topic9', // Retro Oyun Gecesi
-    author: mockUsers[2], // NoobMaster69
+    topicId: 'topic9', 
+    author: mockUsers.find(u => u.id === 'user3')!, 
     content: 'Super Mario World ve Chrono Trigger benim için hala efsane! Arada bir açıp oynuyorum.',
-    createdAt: new Date(2024, 6, 16, 20, 0, 0).toISOString(),
+    createdAt: new Date(2024, 7, 19, 14, 30, 0).toISOString(), 
     likes: 28,
   },
   {
     id: 'post31',
-    topicId: 'topic10', // Oyun Geliştirme
-    author: mockUsers[8], // SpeedRunnerX (Maybe interested in how games are made)
+    topicId: 'topic10', 
+    author: mockUsers.find(u => u.id === 'user8')!, 
     content: 'Peki ya Godot Engine? Özellikle 2D için son zamanlarda çok popülerleştiğini duyuyorum.',
-    createdAt: new Date(2024, 6, 15, 18, 0, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 16, 30, 0).toISOString(), 
     likes: 20,
   },
   {
     id: 'post32',
-    topicId: 'topic11', // En İyi FPS Oyun Mekanikleri
-    author: mockUsers[3], // CyberNinja
+    topicId: 'topic11', 
+    author: mockUsers.find(u => u.id === 'user4')!, 
     content: 'Bence iyi bir FPS oyununda vuruş hissi (hit registration) ve akıcı hareket sistemi çok önemli. Titanfall 2 bu konuda zirveydi.',
-    createdAt: new Date(2024, 6, 17, 8, 0, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 20, 15, 0).toISOString(), 
     likes: 33,
   },
   {
     id: 'post33',
-    topicId: 'topic12', // Star Voyager Online
-    author: mockUsers[31], // ZetaSquad
+    topicId: 'topic12', 
+    author: mockUsers.find(u => u.id === 'user31')!, 
     content: 'Yeni gemi tasarımları ve özelleştirme seçenekleri de gelmiş, hemen denemem lazım!',
-    createdAt: new Date(2024, 6, 17, 13, 45, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 17, 45, 0).toISOString(), 
     likes: 15,
   },
   {
     id: 'post34',
-    topicId: 'topic16', // RPG Karakter Gelişimi
-    author: mockUsers[18], // SoundSculptor (Maybe likes RPGs for their stories)
+    topicId: 'topic16', 
+    author: mockUsers.find(u => u.id === 'user18')!, 
     content: 'Karakter gelişiminde sadece istatistikler değil, hikaye ile entegrasyonu da çok önemli bence. Karakterimizin yaptığı seçimler gelişimini etkilemeli.',
-    createdAt: new Date(2024, 6, 17, 16, 5, 0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 19, 0, 0).toISOString(), 
     likes: 22,
   },
   {
     id: 'post35',
-    topicId: 'topic23', // Aetherium İncelemesi
-    author: mockUsers[1], // PixelPrincess
-    content: 'İncelemeni okudum @StorySeeker, harika olmuş! Oyunu hemen istek listeme ekledim.',
-    createdAt: new Date(2024, 6, 17, 17, 0, 0).toISOString(),
+    topicId: 'topic23', 
+    author: mockUsers.find(u => u.id === 'user2')!, 
+    content: '> **StorySeeker yazdı:**\n> Arkadaşlar, yeni çıkan bağımsız RPG oyunu "Aetherium: Echoes of the Void" oyununu denedim ve kesinlikle bayıldım!\n\nİncelemeni okudum @StorySeeker, harika olmuş! Oyunu hemen istek listeme ekledim.',
+    createdAt: new Date(2024, 7, 19, 12, 0, 0).toISOString(), 
     likes: 10,
     quotedPostId: 'post15'
   },
    {
     id: 'post36',
-    topicId: 'topic2', // 2024 En İyi Anlar
-    author: mockUsers[35], // KappaLegend
+    topicId: 'topic2', 
+    author: mockUsers.find(u => u.id === 'user35')!, 
     content: 'Helldivers 2\'de arkadaşlarımla zorlu bir görevi son saniyede tamamlamak kesinlikle bu yılki favori anılarımdan biriydi!',
     createdAt: new Date(2024, 6, 17, 11, 20, 0).toISOString(),
     likes: 55,
@@ -944,15 +982,15 @@ export const mockPosts: Post[] = [
   {
     id: 'post37',
     topicId: 'topic1',
-    author: mockUsers[3],
+    author: mockUsers.find(u => u.id === 'user4')!,
     content: 'Harika bir topluluk! Katıldığım için mutluyum.',
-    createdAt: new Date(2024, 6, 18, 9,0,0).toISOString(),
+    createdAt: new Date(2024, 7, 18, 9,0,0).toISOString(),
     likes: 5,
   },
   {
     id: 'post38',
     topicId: 'topic23',
-    author: mockUsers[7],
+    author: mockUsers.find(u => u.id === 'user7')!,
     content: 'Aetherium gerçekten de yılın sürprizlerinden biri olabilir. İndirimleri takip ediyorum!',
     createdAt: new Date(2024, 6, 18, 10,15,0).toISOString(),
     likes: 7,
@@ -960,7 +998,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post39',
     topicId: 'topic4',
-    author: mockUsers[12],
+    author: mockUsers.find(u => u.id === 'user12')!,
     content: 'Mystic Realms\'de Necromancer build\'i deneyen var mı? PvP\'de nasıl performans gösteriyor merak ediyorum.',
     createdAt: new Date(2024, 6, 18, 11,30,0).toISOString(),
     likes: 11,
@@ -968,7 +1006,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post40',
     topicId: 'topic3',
-    author: mockUsers[20],
+    author: mockUsers.find(u => u.id === 'user21')!,
     content: 'CyberRush\'ın yeni yamasıyla gelen performans iyileştirmeleri gerçekten fark ediliyor. Artık daha akıcı!',
     createdAt: new Date(2024, 6, 18, 12,45,0).toISOString(),
     likes: 9,
@@ -976,7 +1014,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post41',
     topicId: 'topic5',
-    author: mockUsers[26],
+    author: mockUsers.find(u => u.id === 'user26')!,
     content: 'PC toplama konusunda RAM hızları ne kadar önemli? 3200 MHz ile 3600 MHz arasında büyük fark olur mu?',
     createdAt: new Date(2024, 6, 18, 14,0,0).toISOString(),
     likes: 6,
@@ -984,7 +1022,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post42',
     topicId: 'topic7',
-    author: mockUsers[30],
+    author: mockUsers.find(u => u.id === 'user30')!,
     content: 'PS5\'in DualSense kontrolcüsü gerçekten oyun deneyimini farklı bir boyuta taşıyor bence.',
     createdAt: new Date(2024, 6, 18, 15,15,0).toISOString(),
     likes: 14,
@@ -992,7 +1030,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post43',
     topicId: 'topic10',
-    author: mockUsers[18],
+    author: mockUsers.find(u => u.id === 'user18')!,
     content: 'Oyun geliştirmede ses tasarımı hakkında daha fazla kaynak ve tartışma görmek isterim.',
     createdAt: new Date(2024, 6, 18, 16,30,0).toISOString(),
     likes: 8,
@@ -1000,7 +1038,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post44',
     topicId: 'topic12',
-    author: mockUsers[33],
+    author: mockUsers.find(u => u.id === 'user34')!,
     content: 'Star Voyager Online\'da hangi fraksiyonu seçtiniz? Ben galaktik imparatorluğa katıldım!',
     createdAt: new Date(2024, 6, 18, 17,45,0).toISOString(),
     likes: 5,
@@ -1008,7 +1046,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post45',
     topicId: 'topic16',
-    author: mockUsers[37],
+    author: mockUsers.find(u => u.id === 'user37')!,
     content: 'RPG oyunlarında seçimlerin hikayeye etkisi benim için en önemli unsur.',
     createdAt: new Date(2024, 6, 18, 19,0,0).toISOString(),
     likes: 10,
@@ -1016,7 +1054,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post46',
     topicId: 'topic11',
-    author: mockUsers[40],
+    author: mockUsers.find(u => u.id === 'user40')!,
     content: 'Apex Legends\'daki ping sistemi hala diğer FPS oyunları için bir standart olmalı.',
     createdAt: new Date(2024, 6, 18, 20,15,0).toISOString(),
     likes: 12,
@@ -1024,15 +1062,15 @@ export const mockPosts: Post[] = [
   {
     id: 'post47',
     topicId: 'topic1',
-    author: mockUsers[43],
+    author: mockUsers.find(u => u.id === 'user43')!,
     content: 'Selamlar, SigmaScribe ben. Forumda güzel tartışmalar dönüyor gibi, takipteyim!',
-    createdAt: new Date(2024, 6, 19, 9,30,0).toISOString(),
+    createdAt: new Date(2024, 7, 19, 9,30,0).toISOString(),
     likes: 3,
   },
   {
     id: 'post48',
     topicId: 'topic2',
-    author: mockUsers[45],
+    author: mockUsers.find(u => u.id === 'user45')!,
     content: 'Benim için bu yılki en iyi oyun anı, Stardew Valley\'de ilk dev mahsulümü almak oldu. Küçük ama tatmin edici!',
     createdAt: new Date(2024, 6, 19, 10,45,0).toISOString(),
     likes: 17,
@@ -1040,7 +1078,7 @@ export const mockPosts: Post[] = [
   {
     id: 'post49',
     topicId: 'topic23',
-    author: mockUsers[47],
+    author: mockUsers.find(u => u.id === 'user47')!,
     content: 'Aetherium\'u kesinlikle deneyeceğim. Bağımsız yapımlara her zaman destek olmak lazım.',
     createdAt: new Date(2024, 6, 19, 12,0,0).toISOString(),
     likes: 6,
@@ -1048,15 +1086,15 @@ export const mockPosts: Post[] = [
   {
     id: 'post50',
     topicId: 'topic19',
-    author: mockUsers[50],
+    author: mockUsers.find(u => u.id === 'user50')!,
     content: 'eFootball\'un mobil versiyonu şaşırtıcı derecede iyi. Konsoldaki kadar olmasa da keyif veriyor.',
-    createdAt: new Date(2024, 6, 19, 13,15,0).toISOString(),
+    createdAt: new Date(2024, 7, 19, 13, 15, 0).toISOString(),
     likes: 8,
   },
   {
     id: 'post51',
     topicId: 'topic9',
-    author: mockUsers[52],
+    author: mockUsers.find(u => u.id === 'user52')!,
     content: 'Retro oyunlardan Monkey Island serisinin yeri bende ayrıdır. O mizah, o bulmacalar...',
     createdAt: new Date(2024, 6, 19, 14,30,0).toISOString(),
     likes: 11,
@@ -1069,20 +1107,20 @@ export const mockContests: Contest[] = [
     title: 'En İyi Oyun İncelemesi Yarışması',
     description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!',
     startDate: new Date(2024, 6, 1).toISOString(),
-    endDate: new Date(2024, 7, 31).toISOString(), // Extended
+    endDate: new Date(2024, 7, 31).toISOString(), 
     prize: '1000 Puan + "Usta Eleştirmen" Rozeti',
     status: 'active',
-    icon: AwardIcon, // Updated
+    icon: AwardIcon, 
   },
   {
     id: 'contest2',
     title: 'Pixel Art Tasarım Yarışması: "Retro Gelecek"',
     description: 'Retro ve fütüristik temaları birleştiren bir pixel art oluşturun. Yaratıcılığınızı sergileyin!',
-    startDate: new Date(2024, 7, 15).toISOString(), // Postponed
+    startDate: new Date(2024, 7, 15).toISOString(), 
     endDate: new Date(2024, 8, 15).toISOString(),
     prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma',
     status: 'upcoming',
-    icon: PaletteIcon, // Updated
+    icon: PaletteIcon, 
   },
   {
     id: 'contest3',
@@ -1092,7 +1130,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 4, 30).toISOString(),
     prize: '500 Puan + "Zaman Bükücü" Rozeti',
     status: 'past',
-    icon: ZapIcon, // Updated
+    icon: ZapIcon, 
   }
 ];
 
@@ -1379,24 +1417,23 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
 mockTopics.forEach(topic => {
   const relevantPosts = mockPosts
     .filter(post => post.topicId === topic.id)
-    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); // Sort by oldest first for firstPostSnippet
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); 
 
   if (relevantPosts.length > 0) {
     const firstPost = relevantPosts[0];
     topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
-    topic.likeCount = firstPost.likes; // Use likes of the first post as topic's likeCount
+    topic.likeCount = firstPost.likes; 
 
-    const lastReply = relevantPosts[relevantPosts.length - 1]; // Last post is the actual last reply
+    const lastReply = relevantPosts[relevantPosts.length - 1]; 
     topic.lastReplyAt = lastReply.createdAt;
     topic.lastReplyAuthorUsername = lastReply.author.username;
     topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
-    const lastReplyAuthor = mockUsers.find(u => u.username === lastReply.author.username);
-    topic.lastReplyAuthorId = lastReplyAuthor ? lastReplyAuthor.id : undefined;
+    topic.lastReplyAuthorId = lastReply.author.id; 
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
-    topic.lastReplyAt = topic.createdAt; // If no posts, last reply is topic creation
-    topic.firstPostSnippet = topic.title; // Fallback snippet
-    topic.likeCount = 0; // Default like count
+    topic.lastReplyAt = topic.createdAt; 
+    topic.firstPostSnippet = topic.title; 
+    topic.likeCount = 0; 
   }
   topic.postCount = relevantPosts.length; 
 });
@@ -1408,29 +1445,23 @@ const updateCategoryCounts = (categories: Category[]): void => {
     if (category.subCategories && category.subCategories.length > 0) {
       updateCategoryCounts(category.subCategories);
       category.topicCount = category.subCategories.reduce((sum, subCat) => sum + subCat.topicCount, 0);
-      // For parent categories, sum up topic counts of children
-      // The post counts will be derived from their topics below.
       category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
 
     } else {
       const topicsInCat = mockTopics.filter(t => t.categoryId === category.id);
       category.topicCount = topicsInCat.length;
-      // Sum of postCount (replies) + number of topics (initial posts)
-      category.postCount = topicsInCat.reduce((sum, topic) => sum + (topic.postCount || 0), 0) + topicsInCat.length;
+      category.postCount = topicsInCat.reduce((sum, topic) => sum + (topic.postCount || 0), 0);
     }
   });
 };
 updateCategoryCounts(mockCategories);
-// Recalculate overall post counts for categories that have subcategories
-// After individual subcategory counts are set
+
 const recalculateParentPostCounts = (categories: Category[]): void => {
   categories.forEach(category => {
     if (category.subCategories && category.subCategories.length > 0) {
-      recalculateParentPostCounts(category.subCategories); // Recurse first
+      recalculateParentPostCounts(category.subCategories); 
       category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
     }
-    // If it's a leaf category, its postCount should be correctly set by initial topic.postCount summation
-    // This ensures parent counts are sums of children counts after children are processed.
   });
 };
 recalculateParentPostCounts(mockCategories);
