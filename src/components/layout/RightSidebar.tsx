@@ -1,0 +1,106 @@
+// src/components/layout/RightSidebar.tsx
+import Link from 'next/link';
+import Image from 'next/image';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { mockUsers } from '@/lib/placeholder-data';
+import type { User } from '@/types';
+import { ChevronRight, Users, Info, Send, Megaphone, Palette, Building, UserCircle } from 'lucide-react';
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
+
+interface RightSidebarProps extends ComponentProps<'aside'> {}
+
+const otherLinks = [
+  { href: "/about", label: "About Us", icon: Info },
+  { href: "/contact", label: "Contact Us", icon: Send },
+  { href: "/advertise", label: "Advertising", icon: Megaphone },
+  { href: "/branding", label: "Branding", icon: Palette },
+  { href: "/company", label: "About the Company", icon: Building },
+];
+
+export default function RightSidebar({ className, ...props }: RightSidebarProps) {
+  const onlineUsers = mockUsers.slice(0, 5); // Display first 5 users as online
+
+  return (
+    <aside className={cn("space-y-6", className)} {...props}>
+      {/* Patron of the Forum */}
+      <Card className="bg-card shadow-md">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-headline text-primary">Patron of the Forum</CardTitle>
+          <CardDescription className="text-xs">14.04 - 14.05</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center space-x-3">
+            <Image src="https://placehold.co/60x60.png" alt="Cerberus" width={60} height={60} className="rounded-md" data-ai-hint="logo abstract" />
+            <div>
+              <h4 className="font-semibold text-foreground">Cerberus</h4>
+              <p className="text-sm text-accent font-bold">1 850 000 P</p>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+            Cerberus - a team ready to do anything. Development (Malware/Web/Software/Landings). Stack C++, Go, Assembler, WEB(React, Electron..) and more.
+          </p>
+          <div className="mt-2 space-y-1 text-xs">
+             <p><span className="text-muted-foreground">Theme:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
+             <p><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Online Users */}
+      <Card className="bg-card shadow-md">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-headline text-primary flex items-center">
+            <Users className="h-5 w-5 mr-2"/>
+            2470 Users Online
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-3">
+            {onlineUsers.map((user: User) => (
+              <li key={user.id} className="flex items-center space-x-2.5">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={user.avatarUrl || `https://placehold.co/32x32.png`} alt={user.username} data-ai-hint="avatar gaming" />
+                  <AvatarFallback>{user.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent">{user.username}</Link>
+                  <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Button variant="outline" asChild className="w-full mt-4 text-sm">
+            <Link href="/users">
+              View All Users <ChevronRight className="h-4 w-4 ml-1" />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Other Links */}
+      <Card className="bg-card shadow-md">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-headline text-primary">Other</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-1">
+            {otherLinks.map(link => {
+              const Icon = link.icon || UserCircle;
+              return (
+                <li key={link.href}>
+                  <Link href={link.href} className="flex items-center p-2 -mx-2 rounded-md hover:bg-muted/50 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                    <Icon className="h-4 w-4 mr-2.5 text-muted-foreground group-hover:text-accent" />
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
+    </aside>
+  );
+}
