@@ -1,3 +1,6 @@
+'use client'; // Convert to client component
+
+import { useState, useEffect } from 'react';
 import PostList from '@/components/forum/PostList';
 import ReplyForm from '@/components/forum/ReplyForm';
 import { getTopicById, getPostsByTopicId } from '@/lib/placeholder-data';
@@ -12,14 +15,55 @@ interface TopicPageProps {
   params: { topicId: string };
 }
 
-export default async function TopicPage({ params }: TopicPageProps) {
-  const topic: Topic | undefined = await getTopicById(params.topicId);
-  
+// Note: getTopicById and getPostsByTopicId are async, but since this is now a client component,
+// data fetching would typically happen in a useEffect or a Server Component parent.
+// For this prototype, we'll assume data is fetched and passed or handled appropriately.
+// However, to keep it simple for now and avoid full data fetching rewrite,
+// we'll call them and manage state. This isn't ideal for production.
+
+export default function TopicPage({ params }: TopicPageProps) {
+  const [topic, setTopic] = useState<Topic | undefined>(undefined);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [quotedTextForReply, setQuotedTextForReply] = useState<string>('');
+
+  useEffect(() => {
+    async function fetchData() {
+      setIsLoading(true);
+      try {
+        const topicData = await getTopicById(params.topicId);
+        setTopic(topicData);
+        if (topicData) {
+          const postsData = await getPostsByTopicId(topicData.id);
+          setPosts(postsData);
+        }
+      } catch (error) {
+        console.error("Failed to fetch topic data:", error);
+        // Handle error appropriately
+      }
+      setIsLoading(false);
+    }
+    fetchData();
+  }, [params.topicId]);
+
+  const handleQuote = (text: string) => {
+    setQuotedTextForReply(text);
+    // Scroll to reply form
+    document.getElementById('reply-form-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleReplySubmitted = () => {
+    setQuotedTextForReply(''); // Clear the quote after submission
+    // Potentially re-fetch posts or optimistically update UI
+  };
+
+  if (isLoading) {
+    return <p className="text-center text-muted-foreground">Yükleniyor...</p>;
+  }
+
   if (!topic) {
     return <p className="text-center text-destructive">Konu bulunamadı.</p>;
   }
-  
-  const posts: Post[] = await getPostsByTopicId(topic.id);
 
   return (
     <div className="space-y-6">
@@ -50,12 +94,16 @@ export default async function TopicPage({ params }: TopicPageProps) {
         )}
       </header>
       
-      <PostList posts={posts} topicAuthorId={topic.author.id} />
+      <PostList posts={posts} topicAuthorId={topic.author.id} onQuote={handleQuote} />
       
       {!topic.isLocked && (
-        <section aria-labelledby="reply-to-topic">
+        <section id="reply-form-section" aria-labelledby="reply-to-topic">
           <h2 id="reply-to-topic" className="text-2xl font-headline text-foreground mb-4">Cevap Yaz</h2>
-          <ReplyForm topicId={topic.id} />
+          <ReplyForm 
+            topicId={topic.id} 
+            initialQuotedText={quotedTextForReply}
+            onReplySubmitted={handleReplySubmitted} 
+          />
         </section>
       )}
       {topic.isLocked && (
@@ -67,13 +115,22 @@ export default async function TopicPage({ params }: TopicPageProps) {
   );
 }
 
-export async function generateMetadata({ params }: TopicPageProps) {
-  const topic = await getTopicById(params.topicId);
-  if (!topic) {
-    return { title: 'Konu Bulunamadı' }
-  }
-  return {
-    title: `${topic.title} - Nexus Hub`,
-    description: `${topic.title} hakkındaki tartışmayı görüntüleyin. Başlatan: ${topic.author.username}.`,
-  };
-}
+// Metadata generation should ideally be separate if using client components extensively for data fetching.
+// For this prototype structure, we keep it, but acknowledge it's more for Server Components.
+// export async function generateMetadata({ params }: TopicPageProps) {
+//   const topic = await getTopicById(params.topicId);
+//   if (!topic) {
+//     return { title: 'Konu Bulunamadı' }
+//   }
+//   return {
+//     title: `${topic.title} - Nexus Hub`,
+//     description: `${topic.title} hakkındaki tartışmayı görüntüleyin. Başlatan: ${topic.author.username}.`,
+//   };
+// }
+// For Client Components, metadata should be exported from the page or layout directly
+// or fetched and set dynamically if absolutely necessary, though static export is preferred.
+export const metadata = {
+  // This is a static fallback. Dynamic metadata here is more complex with client components.
+  title: 'Konu Detayları - Nexus Hub', 
+  description: 'Nexus Hub üzerindeki bir konuyu görüntüleyin.',
+};

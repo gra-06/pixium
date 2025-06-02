@@ -20,9 +20,10 @@ interface PostItemProps {
   post: Post;
   isOriginalPost?: boolean;
   topicAuthorId: string;
+  onQuote: (text: string) => void; // Callback to handle quoting
 }
 
-const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps) => {
+const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: PostItemProps) => {
   const { toast } = useToast();
   const author = post.author;
   const currentUser = useCurrentUser();
@@ -50,8 +51,13 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
     // In a real app, you'd update the post state here and re-render
   };
 
+  const handleQuoteClick = () => {
+    const quoteText = `> **${post.author.username} yazdı:**\n> ${post.content.replace(/\n/g, '\n> ')}\n\n`;
+    onQuote(quoteText);
+  };
+
   const canMarkAsSolution = currentUser && 
-                            !isOriginalPost && // Original post cannot be marked as solution by this logic
+                            !isOriginalPost && 
                             !post.isSolution &&
                             (currentUser.id === topicAuthorId || currentUser.role === 'admin');
   
@@ -74,14 +80,14 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
             </Link>
             <p className="text-xs text-muted-foreground">
               {roleText}
-              {author.id === topicAuthorId && !isOriginalPost && <span className="ml-1 text-accent font-medium">(Konu Sahibi)</span>}
+              {author.rank && (
+                <span className="mx-1 text-accent font-medium flex items-center">
+                  <ShieldCheck className="h-3 w-3 mr-0.5" />
+                  {author.rank}
+                </span>
+              )}
+              {author.id === topicAuthorId && !isOriginalPost && <span className="text-accent font-medium">(Konu Sahibi)</span>}
             </p>
-            {author.rank && (
-              <p className="text-xs text-accent font-medium flex items-center mt-0.5">
-                <ShieldCheck className="h-3 w-3 mr-1" />
-                {author.rank}
-              </p>
-            )}
             <div className="mt-1">
               <PointsDisplay points={author.points} />
               <BadgeDisplay badges={author.badges} />
@@ -107,7 +113,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
           <Button variant="ghost" size="sm" onClick={handleLike} className="text-muted-foreground hover:text-accent">
             <ThumbsUp className="h-4 w-4 mr-1.5" /> Beğen ({post.likes})
           </Button>
-          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-accent">
+          <Button variant="ghost" size="sm" onClick={handleQuoteClick} className="text-muted-foreground hover:text-accent">
             <MessageSquareQuote className="h-4 w-4 mr-1.5" /> Alıntıla
           </Button>
         </div>

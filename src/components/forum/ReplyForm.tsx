@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -20,9 +20,11 @@ type ReplyFormValues = z.infer<typeof replySchema>;
 
 interface ReplyFormProps {
   topicId: string;
+  initialQuotedText?: string;
+  onReplySubmitted?: () => void;
 }
 
-const ReplyForm = ({ topicId }: ReplyFormProps) => {
+const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormProps) => {
   const { toast } = useToast();
   const currentUser = useCurrentUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,9 +32,26 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
   const form = useForm<ReplyFormValues>({
     resolver: zodResolver(replySchema),
     defaultValues: {
-      content: '',
+      content: initialQuotedText || '',
     },
   });
+
+  useEffect(() => {
+    if (initialQuotedText) {
+      // Check if the current content is empty or already the quote to avoid overwriting user input
+      const currentContent = form.getValues('content');
+      if (!currentContent || currentContent === initialQuotedText.substring(0, currentContent.length)) { // basic check
+         form.setValue('content', initialQuotedText, { shouldValidate: true });
+      } else if (currentContent !== initialQuotedText) {
+         // If user started typing something else, append the new quote
+         form.setValue('content', `${currentContent}\n\n${initialQuotedText}`, { shouldValidate: true });
+      }
+      // Focus the textarea
+      const textarea = document.getElementById('reply-content') as HTMLTextAreaElement;
+      textarea?.focus();
+      textarea?.setSelectionRange(textarea.value.length, textarea.value.length); // Move cursor to end
+    }
+  }, [initialQuotedText, form]);
 
   const onSubmit = async (values: ReplyFormValues) => {
     if (!currentUser) {
@@ -52,8 +71,9 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
       title: 'Cevap Gönderildi (Mock)',
       description: 'Cevabınız başarıyla gönderildi.',
     });
-    form.reset();
+    form.reset({ content: '' }); // Reset form with empty content
     setIsSubmitting(false);
+    onReplySubmitted?.(); // Notify parent to clear the quote state
     // In a real app, you would revalidate the posts data here
   };
 
