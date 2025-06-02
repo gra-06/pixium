@@ -1,11 +1,12 @@
+
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building } from 'lucide-react';
 
 export const mockUsers: User[] = [
   {
     id: 'user1',
     username: 'GamerGod',
-    avatarUrl: 'https://placehold.co/160x160.png',
+    avatarUrl: 'https://placehold.co/160x160.png?text=GG',
     coverImageUrl: 'https://placehold.co/1200x300.png?text=GamerGod+Cover',
     dataAiHint: 'gaming avatar space',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
@@ -13,13 +14,13 @@ export const mockUsers: User[] = [
       { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' },
       { platform: 'PSN', accountId: 'GamerGod_PS' }
     ],
-    points: 1250,
+    points: 12500,
     badges: [
       { id: 'badge1', name: 'Forum Öncüsü', icon: 'Award', description: 'İlk hafta katıldı!' },
       { id: 'badge2', name: 'En İyi Katkıda Bulunan', icon: 'Star', description: 'Geçen ay en yardımcı gönderiler.' },
     ],
     role: 'admin',
-    rank: 'Efsanevi Kahraman', // Updated rank
+    rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
   },
   {
@@ -30,10 +31,10 @@ export const mockUsers: User[] = [
     dataAiHint: 'female avatar fantasy',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
     linkedGameAccounts: [{ platform: 'Nintendo', accountId: 'PixelP' }],
-    points: 800,
+    points: 8500,
     badges: [{ id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' }],
     role: 'moderator',
-    rank: 'Bilge Rehber', // Updated rank
+    rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
   },
   {
@@ -46,9 +47,60 @@ export const mockUsers: User[] = [
     points: 50,
     badges: [],
     role: 'user',
-    rank: 'Acemi Kaşif', // Updated rank
+    rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
   },
+  // Adding more users
+  { id: 'user4', username: 'CyberNinja', points: 2300, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar' },
+  { id: 'user5', username: 'RetroGamer', points: 1800, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel' },
+  { id: 'user6', username: 'StrategyKing', points: 3500, badges: [], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king' },
+  { id: 'user7', username: 'RPGQueen', points: 4200, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen' },
+  { id: 'user8', username: 'SpeedRunnerX', points: 2900, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SRX', dataAiHint: 'fast motion' },
+  { id: 'user9', username: 'IndieDevFan', points: 1500, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 7, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IDF', dataAiHint: 'indie game' },
+  { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming' },
+  { id: 'user11', username: 'VRVoyager', points: 1200, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 9, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=VV', dataAiHint: 'virtual reality' },
+  { id: 'user12', username: 'ESportsNut', points: 5000, badges: [], role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2023, 10, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EN', dataAiHint: 'esports trophy' },
+  { id: 'user13', username: 'CasualPlayer', points: 300, badges: [], role: 'user', rank: 'Yolcu', createdAt: new Date(2023, 11, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CP', dataAiHint: 'casual controller' },
+  { id: 'user14', username: 'HardwareGuru', points: 2700, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 0, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=HG', dataAiHint: 'computer hardware' },
+  { id: 'user15', username: 'StorySeeker', points: 1900, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 1, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SS', dataAiHint: 'open book' },
+  { id: 'user16', username: 'ModMaker', points: 3100, badges: [], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMK', dataAiHint: 'code gears' },
+  { id: 'user17', username: 'ArtisticAdventurer', points: 2200, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=AA', dataAiHint: 'paint palette' },
+  { id: 'user18', username: 'SoundSculptor', points: 1600, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SDS', dataAiHint: 'sound waves' },
+  { id: 'user19', username: 'LoreKeeper', points: 4500, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'ancient scroll' },
+  { id: 'user20', username: 'QuestCompleter', points: 2000, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=QC', dataAiHint: 'treasure map' },
+  { id: 'user21', username: 'PlayerOne21', points: 150, role: 'user', rank: 'Yolcu', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=P21', dataAiHint: 'generic gaming' },
+  { id: 'user22', username: 'GamerGirl22', points: 450, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GG22', dataAiHint: 'female avatar' },
+  { id: 'user23', username: 'ProPlayer23', points: 1500, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PP23', dataAiHint: 'pro controller' },
+  { id: 'user24', username: 'CasualGamer24', points: 80, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CG24', dataAiHint: 'casual gamer' },
+  { id: 'user25', username: 'TheStrategist25', points: 2200, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TS25', dataAiHint: 'strategy board' },
+  { id: 'user26', username: 'User_Alpha', points: 600, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UA', dataAiHint: 'alpha symbol' },
+  { id: 'user27', username: 'BetaTester', points: 950, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=BT', dataAiHint: 'beta symbol' },
+  { id: 'user28', username: 'GammaRay', points: 1300, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GR', dataAiHint: 'gamma symbol' },
+  { id: 'user29', username: 'DeltaForce', points: 1700, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=DF', dataAiHint: 'delta symbol' },
+  { id: 'user30', username: 'EpsilonTarget', points: 200, role: 'user', rank: 'Yolcu', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ET', dataAiHint: 'epsilon symbol' },
+  { id: 'user31', username: 'ZetaSquad', points: 3100, role: 'user', rank: 'Bilge Rehber', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ZS', dataAiHint: 'zeta symbol' },
+  { id: 'user32', username: 'EtaHunter', points: 750, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EH', dataAiHint: 'eta symbol' },
+  { id: 'user33', username: 'ThetaGuardian', points: 1100, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TG', dataAiHint: 'theta symbol' },
+  { id: 'user34', username: 'IotaSeeker', points: 400, role: 'user', rank: 'Yolcu', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IS', dataAiHint: 'iota symbol' },
+  { id: 'user35', username: 'KappaLegend', points: 5500, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=KL', dataAiHint: 'kappa symbol' },
+  { id: 'user36', username: 'LambdaKnight', points: 2500, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'lambda symbol' },
+  { id: 'user37', username: 'MuMaster', points: 1900, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMu', dataAiHint: 'mu symbol' },
+  { id: 'user38', username: 'NuNinja', points: 880, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=NN', dataAiHint: 'nu symbol' },
+  { id: 'user39', username: 'XiXpert', points: 3300, role: 'user', rank: 'Bilge Rehber', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=XX', dataAiHint: 'xi symbol' },
+  { id: 'user40', username: 'OmicronOracle', points: 4800, role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OO', dataAiHint: 'omicron symbol' },
+  { id: 'user41', username: 'PiPilot', points: 1400, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPi', dataAiHint: 'pi symbol' },
+  { id: 'user42', username: 'RhoRunner', points: 700, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RR', dataAiHint: 'rho symbol' },
+  { id: 'user43', username: 'SigmaScribe', points: 2900, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SSi', dataAiHint: 'sigma symbol' },
+  { id: 'user44', username: 'TauTitan', points: 6000, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TT', dataAiHint: 'tau symbol' },
+  { id: 'user45', username: 'UpsilonUser', points: 100, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UU', dataAiHint: 'upsilon symbol' },
+  { id: 'user46', username: 'PhiPhantom', points: 3800, role: 'user', rank: 'Bilge Rehber', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPH', dataAiHint: 'phi symbol' },
+  { id: 'user47', username: 'ChiChampion', points: 5200, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CC', dataAiHint: 'chi symbol' },
+  { id: 'user48', username: 'PsiSorcerer', points: 2100, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PS', dataAiHint: 'psi symbol' },
+  { id: 'user49', username: 'OmegaOverlord', points: 10000, role: 'moderator', rank: 'Diyar Lordu/Leydisi', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OOO', dataAiHint: 'omega symbol' },
+  { id: 'user50', username: 'TheFinalBoss', points: 7500, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TFB', dataAiHint: 'final boss' },
+  { id: 'user51', username: 'AnotherAdmin', points: 9000, role: 'admin', rank: 'Diyar Lordu/Leydisi', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ADM', dataAiHint: 'admin shield' },
+  { id: 'user52', username: 'HelpfulMod', points: 6500, role: 'moderator', rank: 'Krallık Muhafızı', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MOD', dataAiHint: 'moderator gavel' },
+  { id: 'user53', username: 'JustAUser53', points: 250, role: 'user', rank: 'Yolcu', createdAt: new Date().toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=U53', dataAiHint: 'simple avatar' },
 ];
 
 export const mockCategories: Category[] = [
@@ -66,13 +118,16 @@ export const mockCategories: Category[] = [
     name: 'Oyun Türleri',
     description: 'Farklı oyun türlerine özel tartışmalar.',
     slug: 'oyun-turleri',
-    topicCount: 0,
-    postCount: 0,
+    topicCount: 0, // Parent will sum up children
+    postCount: 0,  // Parent will sum up children
     icon: ListTree,
     subCategories: [
-      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine strateji ve taktikler.', topicCount: 20, postCount: 150, icon: Brain },
-      { id: 'tur-fps', name: 'FPS Oyunları', slug: 'fps-oyunlari', description: 'Nişancılık ve aksiyon dolu anlar.', topicCount: 35, postCount: 280, icon: Crosshair },
-      { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet.', topicCount: 15, postCount: 120, icon: Goal },
+      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine strateji ve taktikler.', topicCount: 50, postCount: 450, icon: Brain },
+      { id: 'tur-fps', name: 'FPS Oyunları', slug: 'fps-oyunlari', description: 'Nişancılık ve aksiyon dolu anlar.', topicCount: 75, postCount: 680, icon: Crosshair },
+      { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet.', topicCount: 35, postCount: 320, icon: Goal },
+      { id: 'tur-rpg', name: 'RPG (Rol Yapma)', slug: 'rpg-oyunlari', description: 'Destansı maceralar ve karakter gelişimi.', topicCount: 60, postCount: 550, icon: Shield },
+      { id: 'tur-macera', name: 'Macera & Keşif', slug: 'macera-oyunlari', description: 'Hikaye odaklı deneyimler ve gizemler.', topicCount: 40, postCount: 300, icon: Puzzle },
+      { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 25, postCount: 180, icon: HardDrive },
     ]
   },
   {
@@ -84,9 +139,10 @@ export const mockCategories: Category[] = [
     postCount: 0,
     icon: Container,
     subCategories: [
-      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 50, postCount: 400, icon: Laptop },
-      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 40, postCount: 350, icon: Gamepad2 },
-      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 25, postCount: 200, icon: Smartphone },
+      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 150, postCount: 1400, icon: Laptop },
+      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 140, postCount: 1350, icon: Gamepad2 },
+      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 85, postCount: 700, icon: Smartphone },
+      { id: 'platform-vr', name: 'VR (Sanal Gerçeklik)', slug: 'vr-oyunlari', description: 'Sanal gerçeklik dünyasına adım atın.', topicCount: 30, postCount: 250, icon: Sparkles },
     ]
   },
   {
@@ -94,12 +150,14 @@ export const mockCategories: Category[] = [
     name: 'Popüler Oyunlar ve Seriler',
     description: 'Geniş kitlelere hitap eden oyunlar için özel alanlar.',
     slug: 'populer-oyunlar',
-    topicCount: 5,
-    postCount: 25,
+    topicCount: 0,
+    postCount: 0,
     icon: Gamepad2,
     subCategories: [
-      { id: 'subcat2-1', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 2, postCount: 10, icon: Target},
-      { id: 'subcat2-2', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 3, postCount: 15, icon: Shield},
+      { id: 'subcat2-1', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 62, postCount: 510, icon: Target},
+      { id: 'subcat2-2', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 73, postCount: 615, icon: Shield},
+      { id: 'subcat2-3', name: 'Star Voyager Online', slug: 'star-voyager-online', description: 'Galaksiyi keşfedin, ticaret yapın, savaşın.', topicCount: 55, postCount: 480, icon: Rocket },
+      { id: 'subcat2-4', name: 'Kingdoms & Conquest', slug: 'kingdoms-conquest', description: 'Orta çağ strateji ve fetih oyunu.', topicCount: 48, postCount: 400, icon: Building },
     ]
   },
   {
@@ -107,8 +165,8 @@ export const mockCategories: Category[] = [
     name: 'Teknik Destek',
     description: 'Oyun hataları veya donanım sorunları için yardıma mı ihtiyacınız var?',
     slug: 'teknik-destek',
-    topicCount: 45,
-    postCount: 300,
+    topicCount: 95,
+    postCount: 800,
     icon: HelpCircle,
   },
   {
@@ -116,17 +174,17 @@ export const mockCategories: Category[] = [
     name: 'Rehberler & Çözümler',
     description: 'Oyun rehberleri paylaşın ve bulun.',
     slug: 'rehberler',
-    topicCount: 75,
-    postCount: 600,
-    icon: Brain,
+    topicCount: 115,
+    postCount: 950,
+    icon: BookOpen,
   },
   {
     id: 'cat5',
     name: 'Klan & Takım Alımı',
     description: 'Oyun takımınız için üye bulun veya üye olun.',
     slug: 'klanlar-takimlar',
-    topicCount: 30,
-    postCount: 200,
+    topicCount: 70,
+    postCount: 500,
     icon: Users,
   },
   {
@@ -134,8 +192,8 @@ export const mockCategories: Category[] = [
     name: 'E-Spor Köşesi',
     description: 'Profesyonel oyunculuk, turnuvalar ve etkinlikler hakkında tartışın.',
     slug: 'espor',
-    topicCount: 60,
-    postCount: 700,
+    topicCount: 90,
+    postCount: 800,
     icon: Trophy,
   },
   {
@@ -143,9 +201,49 @@ export const mockCategories: Category[] = [
     name: 'Retro Oyunlar',
     description: 'Klasik oyunlar için nostalji şeridi.',
     slug: 'retro-oyunlar',
-    topicCount: 25,
-    postCount: 150,
+    topicCount: 65,
+    postCount: 450,
     icon: Ghost,
+  },
+  {
+    id: 'cat8',
+    name: 'Oyun Geliştirme',
+    description: 'Kendi oyunlarınızı mı yapıyorsunuz? Fikirlerinizi paylaşın, yardım alın.',
+    slug: 'oyun-gelistirme',
+    topicCount: 50,
+    postCount: 350,
+    icon: Code2,
+  },
+  {
+    id: 'cat9',
+    name: 'Donanım & Yazılım Sohbetleri',
+    description: 'PC bileşenleri, çevre birimleri, işletim sistemleri ve daha fazlası.',
+    slug: 'donanim-yazilim',
+    topicCount: 80,
+    postCount: 700,
+    icon: HardDrive,
+  },
+  {
+    id: 'cat10',
+    name: 'Yayıncılar & İçerik Üreticileri',
+    description: 'Favori yayıncılarınızı tartışın veya kendi kanalınızı tanıtın.',
+    slug: 'yayincilar-icerik-ureticileri',
+    topicCount: 45,
+    postCount: 300,
+    icon: Youtube,
+    subCategories: [
+        { id: 'subcat10-1', name: 'Canlı Yayınlar', slug: 'canli-yayinlar', description: 'Anlık yayınlar ve tartışmalar.', topicCount: 25, postCount: 180, icon: Mic2 },
+        { id: 'subcat10-2', name: 'Video İçerikleri', slug: 'video-icerikleri', description: 'YouTube, Vimeo vb. platformlardaki içerikler.', topicCount: 20, postCount: 120, icon: Youtube },
+    ]
+  },
+  {
+    id: 'cat11',
+    name: 'Oyun İncelemeleri & Haberleri',
+    description: 'En son oyun haberleri ve detaylı incelemeler.',
+    slug: 'oyun-incelemeleri-haberleri',
+    topicCount: 90,
+    postCount: 750,
+    icon: Feather,
   },
 ];
 
@@ -156,69 +254,283 @@ export const mockTopics: Topic[] = [
     categoryId: 'cat1',
     author: mockUsers[0],
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
-    lastReplyAt: new Date(2023, 0, 16, 12, 30, 0).toISOString(),
-    postCount: 5,
-    viewCount: 150,
-    tags: ['hoşgeldiniz', 'duyuru'],
+    lastReplyAt: new Date(2024, 6, 16, 12, 30, 0).toISOString(),
+    postCount: 55,
+    viewCount: 1150,
+    tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
     isPinned: true,
     isFeatured: true,
   },
   {
     id: 'topic2',
-    title: '2024\'ün en iyi oyun anları?',
+    title: '2024\'ün en iyi oyun anları nelerdi?',
     categoryId: 'cat1',
     author: mockUsers[1],
     createdAt: new Date(2024, 0, 1, 14, 0, 0).toISOString(),
-    lastReplyAt: new Date(2024, 0, 2, 9, 15, 0).toISOString(),
-    postCount: 25,
-    viewCount: 500,
-    tags: ['tartışma', 'öne çıkanlar'],
+    lastReplyAt: new Date(2024, 6, 15, 9, 15, 0).toISOString(),
+    postCount: 125,
+    viewCount: 2500,
+    tags: ['tartışma', 'öne çıkanlar', '2024'],
     isFeatured: true,
   },
   {
     id: 'topic3',
-    title: 'CyberRush 2088 - Yama 1.5 Tartışması',
+    title: 'CyberRush 2088 - Yama 2.5 İncelemesi ve Tartışması',
     categoryId: 'subcat2-1',
-    author: mockUsers[0],
+    author: mockUsers[3], // CyberNinja
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 4, 11, 11,0,0).toISOString(),
-    postCount: 15,
-    viewCount: 220,
-    tags: ['cyberrush', 'yama', 'güncelleme'],
+    lastReplyAt: new Date(2024, 6, 14, 11,0,0).toISOString(),
+    postCount: 85,
+    viewCount: 1220,
+    tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
   {
     id: 'topic4',
-    title: 'Mystic Realms - Gizli Boss Rehberi',
+    title: 'Mystic Realms - En İyi Sınıf Yapılandırması Nedir?',
     categoryId: 'subcat2-2',
-    author: mockUsers[1],
+    author: mockUsers[6], // RPGQueen
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 3, 7, 18,0,0).toISOString(),
-    postCount: 8,
-    viewCount: 310,
-    tags: ['mystic-realms', 'rehber', 'boss'],
+    lastReplyAt: new Date(2024, 6, 13, 18,0,0).toISOString(),
+    postCount: 98,
+    viewCount: 1310,
+    tags: ['mystic-realms', 'rehber', 'sınıflar', 'build'],
     isFeatured: true,
   },
   {
     id: 'topic5',
-    title: 'PC Toplama Yardımı - RTX 4090 Aşırı Isınıyor',
+    title: 'PC Toplama Yardımı - Yeni Başlayanlar İçin Bütçe Dostu Sistemler',
     categoryId: 'platform-pc',
-    author: mockUsers[2],
+    author: mockUsers[13], // HardwareGuru
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 5, 2, 10,0,0).toISOString(),
-    postCount: 12,
-    viewCount: 90,
-    tags: ['pc-toplama', 'donanım', 'rtx4090'],
+    lastReplyAt: new Date(2024, 6, 12, 10,0,0).toISOString(),
+    postCount: 72,
+    viewCount: 990,
+    tags: ['pc-toplama', 'donanım', 'bütçe', 'rehber'],
   },
   {
     id: 'topic6',
-    title: 'En İyi Strateji Oyunu Hangisi?',
+    title: 'En İyi Strateji Oyunu Hangisi? Derinlemesine Analiz',
     categoryId: 'tur-strateji',
-    author: mockUsers[0],
+    author: mockUsers[5], // StrategyKing
     createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
-    lastReplyAt: new Date(2024, 5, 4, 10,0,0).toISOString(),
-    postCount: 18,
-    viewCount: 150,
-    tags: ['strateji', 'tartışma', 'favoriler'],
+    lastReplyAt: new Date(2024, 6, 11, 10,0,0).toISOString(),
+    postCount: 118,
+    viewCount: 1150,
+    tags: ['strateji', 'tartışma', 'favoriler', 'analiz'],
+  },
+  // Adding more topics
+  {
+    id: 'topic7',
+    title: 'PlayStation 5 vs Xbox Series X: Hangi Konsol Daha İyi?',
+    categoryId: 'platform-konsol',
+    author: mockUsers[11], // ESportsNut
+    createdAt: new Date(2024, 2, 15).toISOString(),
+    lastReplyAt: new Date(2024, 6, 10).toISOString(),
+    postCount: 250,
+    viewCount: 3500,
+    tags: ['konsol', 'ps5', 'xbox', 'karşılaştırma'],
+    isFeatured: true,
+  },
+  {
+    id: 'topic8',
+    title: 'Mobil Oyun Tavsiyeleri (iOS & Android)',
+    categoryId: 'platform-mobil',
+    author: mockUsers[9], // MobileMaster
+    createdAt: new Date(2024, 3, 20).toISOString(),
+    lastReplyAt: new Date(2024, 6, 9).toISOString(),
+    postCount: 95,
+    viewCount: 850,
+    tags: ['mobil oyun', 'tavsiye', 'ios', 'android'],
+  },
+  {
+    id: 'topic9',
+    title: 'Retro Oyun Gecesi: Hangi Klasikleri Oynuyorsunuz?',
+    categoryId: 'cat7',
+    author: mockUsers[4], // RetroGamer
+    createdAt: new Date(2024, 4, 5).toISOString(),
+    lastReplyAt: new Date(2024, 6, 8).toISOString(),
+    postCount: 65,
+    viewCount: 720,
+    tags: ['retro', 'klasik oyunlar', 'nostalji'],
+  },
+  {
+    id: 'topic10',
+    title: 'Oyun Geliştirmeye Nereden Başlamalı? (Unity vs Unreal)',
+    categoryId: 'cat8',
+    author: mockUsers[15], // ModMaker
+    createdAt: new Date(2024, 1, 10).toISOString(),
+    lastReplyAt: new Date(2024, 6, 7).toISOString(),
+    postCount: 130,
+    viewCount: 1500,
+    tags: ['oyun geliştirme', 'unity', 'unreal', 'başlangıç'],
+  },
+  {
+    id: 'topic11',
+    title: 'En İyi FPS Oyun Mekanikleri',
+    categoryId: 'tur-fps',
+    author: mockUsers[0], // GamerGod
+    createdAt: new Date(2024, 5, 10).toISOString(),
+    lastReplyAt: new Date(2024, 6, 6).toISOString(),
+    postCount: 88,
+    viewCount: 920,
+    tags: ['fps', 'oyun mekanikleri', 'tartışma'],
+  },
+  {
+    id: 'topic12',
+    title: 'Star Voyager Online: Yeni Genişleme Paketi Heyecanı!',
+    categoryId: 'subcat2-3',
+    author: mockUsers[10], // VRVoyager (let's assume interested in space)
+    createdAt: new Date(2024, 6, 1).toISOString(),
+    lastReplyAt: new Date(2024, 6, 16).toISOString(),
+    postCount: 45,
+    viewCount: 600,
+    tags: ['star voyager', 'mmo', 'uzay', 'genişleme'],
+    isFeatured: true,
+  },
+  {
+    id: 'topic13',
+    title: 'Hangi Ekran Kartını Almalıyım? (2024 Güncel)',
+    categoryId: 'cat9',
+    author: mockUsers[13], // HardwareGuru
+    createdAt: new Date(2024, 5, 20).toISOString(),
+    lastReplyAt: new Date(2024, 6, 15).toISOString(),
+    postCount: 110,
+    viewCount: 1300,
+    tags: ['ekran kartı', 'donanım', 'tavsiye', 'pc'],
+  },
+  {
+    id: 'topic14',
+    title: 'Favori Twitch Yayıncılarınız Kimler?',
+    categoryId: 'subcat10-1',
+    author: mockUsers[20], // PlayerOne21
+    createdAt: new Date(2024, 4, 25).toISOString(),
+    lastReplyAt: new Date(2024, 6, 14).toISOString(),
+    postCount: 77,
+    viewCount: 800,
+    tags: ['twitch', 'yayıncı', 'canlı yayın', 'favoriler'],
+  },
+  {
+    id: 'topic15',
+    title: 'E-Spor Turnuvaları Takvimi ve Tartışmaları',
+    categoryId: 'cat6',
+    author: mockUsers[11], // ESportsNut
+    createdAt: new Date(2024, 5, 5).toISOString(),
+    lastReplyAt: new Date(2024, 6, 13).toISOString(),
+    postCount: 92,
+    viewCount: 1050,
+    tags: ['espor', 'turnuva', 'takvim', 'profesyonel oyun'],
+  },
+   {
+    id: 'topic16',
+    title: 'RPG Oyunlarında Karakter Gelişimi Nasıl Olmalı?',
+    categoryId: 'tur-rpg',
+    author: mockUsers[6], // RPGQueen
+    createdAt: new Date(2024, 6, 2).toISOString(),
+    lastReplyAt: new Date(2024, 6, 16).toISOString(),
+    postCount: 35,
+    viewCount: 450,
+    tags: ['rpg', 'karakter gelişimi', 'tartışma'],
+  },
+  {
+    id: 'topic17',
+    title: 'En Unutulmaz Oyun Müzikleri',
+    categoryId: 'cat1',
+    author: mockUsers[17], // SoundSculptor
+    createdAt: new Date(2024, 3, 1).toISOString(),
+    lastReplyAt: new Date(2024, 6, 12).toISOString(),
+    postCount: 105,
+    viewCount: 1100,
+    tags: ['oyun müziği', 'soundtrack', 'nostalji', 'tartışma'],
+    isFeatured: true,
+  },
+  {
+    id: 'topic18',
+    title: 'VR Teknolojisinin Geleceği ve Oyunlara Etkisi',
+    categoryId: 'platform-vr',
+    author: mockUsers[10], // VRVoyager
+    createdAt: new Date(2024, 5, 12).toISOString(),
+    lastReplyAt: new Date(2024, 6, 11).toISOString(),
+    postCount: 60,
+    viewCount: 700,
+    tags: ['vr', 'sanal gerçeklik', 'gelecek', 'teknoloji'],
+  },
+  {
+    id: 'topic19',
+    title: 'FIFA vs eFootball: Hangi Futbol Oyunu Daha İyi?',
+    categoryId: 'tur-spor',
+    author: mockUsers[22], // GamerGirl22
+    createdAt: new Date(2024, 2, 22).toISOString(),
+    lastReplyAt: new Date(2024, 6, 10).toISOString(),
+    postCount: 140,
+    viewCount: 1800,
+    tags: ['fifa', 'efootball', 'futbol', 'spor', 'karşılaştırma'],
+  },
+  {
+    id: 'topic20',
+    title: 'Klanımıza Katılın: "Ejderha Savaşçıları" Aktif Üyeler Arıyor!',
+    categoryId: 'cat5',
+    author: mockUsers[34], // KappaLegend - a leader type
+    createdAt: new Date(2024, 6, 5).toISOString(),
+    lastReplyAt: new Date(2024, 6, 16).toISOString(),
+    postCount: 20,
+    viewCount: 300,
+    tags: ['klan', 'takım', 'üye alımı', 'aktif'],
+  },
+  {
+    id: 'topic21',
+    title: 'Kingdoms & Conquest - En İyi Fetih Stratejileri',
+    categoryId: 'subcat2-4',
+    author: mockUsers[5], // StrategyKing
+    createdAt: new Date(2024, 4, 18).toISOString(),
+    lastReplyAt: new Date(2024, 6, 9).toISOString(),
+    postCount: 55,
+    viewCount: 650,
+    tags: ['kingdoms conquest', 'strateji', 'rehber', 'fetih'],
+  },
+  {
+    id: 'topic22',
+    title: 'Simülasyon Oyunlarında Gerçekçilik Seviyesi',
+    categoryId: 'tur-simulasyon',
+    author: mockUsers[24], // TheStrategist25 (can be interested in sims)
+    createdAt: new Date(2024, 3, 28).toISOString(),
+    lastReplyAt: new Date(2024, 6, 8).toISOString(),
+    postCount: 40,
+    viewCount: 500,
+    tags: ['simülasyon', 'gerçekçilik', 'tartışma'],
+  },
+  {
+    id: 'topic23',
+    title: 'Oyun İncelemesi: "Aetherium: Echoes of the Void"',
+    categoryId: 'cat11',
+    author: mockUsers[14], // StorySeeker
+    createdAt: new Date(2024, 6, 10).toISOString(),
+    lastReplyAt: new Date(2024, 6, 15).toISOString(),
+    postCount: 15,
+    viewCount: 250,
+    tags: ['oyun incelemesi', 'aetherium', 'yeni oyun', 'rpg'],
+    isFeatured: true,
+  },
+  {
+    id: 'topic24',
+    title: 'YouTube Kanalım: Haftalık Oyun Haberleri ve İncelemeler',
+    categoryId: 'subcat10-2',
+    author: mockUsers[1], // PixelPrincess (as content creator)
+    createdAt: new Date(2024, 5, 25).toISOString(),
+    lastReplyAt: new Date(2024, 6, 14).toISOString(),
+    postCount: 30,
+    viewCount: 400,
+    tags: ['youtube', 'oyun haberleri', 'tanıtım', 'içerik üretici'],
+  },
+  {
+    id: 'topic25',
+    title: 'En Zorlayıcı Boss Savaşları Hangileriydi?',
+    categoryId: 'cat1',
+    author: mockUsers[49], // TheFinalBoss
+    createdAt: new Date(2024, 2, 1).toISOString(),
+    lastReplyAt: new Date(2024, 6, 13).toISOString(),
+    postCount: 180,
+    viewCount: 2200,
+    tags: ['boss savaşı', 'zor oyunlar', 'tartışma', 'deneyimler'],
   }
 ];
 
@@ -227,67 +539,165 @@ export const mockPosts: Post[] = [
     id: 'post1',
     topicId: 'topic1',
     author: mockUsers[0],
-    content: 'Herkese Nexus Hub\'a hoş geldiniz! Burada olduğunuz için heyecanlıyız. Kendinizi tanıtmaktan ve forumları keşfetmekten çekinmeyin.',
+    content: 'Herkese Nexus Hub\'a hoş geldiniz! Burada olduğunuz için heyecanlıyız. Kendinizi tanıtmaktan ve forumları keşfetmekten çekinmeyin. Lütfen forum kurallarına göz atmayı unutmayın!',
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
-    likes: 15,
+    likes: 115,
   },
   {
     id: 'post2',
     topicId: 'topic1',
     author: mockUsers[1],
-    content: 'Bu topluluğun bir parçası olmaktan heyecan duyuyorum! Harika görünüyor.',
+    content: 'Bu topluluğun bir parçası olmaktan heyecan duyuyorum! Harika görünüyor. Kuralları okudum, her şey çok net.',
     createdAt: new Date(2023, 0, 15, 11, 30, 0).toISOString(),
-    likes: 8,
+    likes: 88,
     quotedPostId: 'post1'
   },
   {
     id: 'post3',
     topicId: 'topic2',
     author: mockUsers[1],
-    content: "Bu yılki mutlak favori oyun anlarınız nelerdi? Benim için Elden Ring'deki o boss'u sonunda yenmekti!",
+    content: "Bu yılki mutlak favori oyun anlarınız nelerdi? Benim için Elden Ring'deki o boss'u sonunda yenmekti! Saatlerimi aldı ama değdi.",
     createdAt: new Date(2024, 0, 1, 14, 5, 0).toISOString(),
-    likes: 22,
+    likes: 122,
   },
   {
     id: 'post4',
     topicId: 'topic2',
     author: mockUsers[2],
-    content: "Kesinlikle Baldur's Gate 3'ün ana hikayesini bitirmek. Ne epik bir yolculuktu!",
+    content: "Kesinlikle Baldur's Gate 3'ün ana hikayesini bitirmek. Ne epik bir yolculuktu! Karakterler, hikaye, her şey mükemmeldi.",
     createdAt: new Date(2024, 0, 1, 16, 20, 0).toISOString(),
-    likes: 18,
+    likes: 118,
   },
   {
     id: 'post5',
     topicId: 'topic3',
-    author: mockUsers[0],
-    content: "CyberRush 2088 için yeni yama yayında! Yeni özellikler ve hata düzeltmeleri hakkındaki düşünceleriniz neler?",
+    author: mockUsers[3],
+    content: "CyberRush 2088 için yeni yama (2.5) yayında! Yeni özellikler ve hata düzeltmeleri hakkındaki düşünceleriniz neler? Bence araç kullanımı çok daha iyi olmuş.",
     createdAt: new Date(2024, 4, 10, 11, 5, 0).toISOString(),
-    likes: 10,
+    likes: 70,
   },
   {
     id: 'post6',
     topicId: 'topic5',
-    author: mockUsers[2],
-    content: "Yeni RTX 4090'ım çok ısınıyor, yük altında 90C gibi. Bu normal mi? Kasanın hava akışı iyi sanırım. Tavsiyesi olan var mı?",
+    author: mockUsers[13],
+    content: "Selamlar, PC toplama konusunda biraz yardıma ihtiyacım var. Özellikle bütçe dostu ama güncel oyunları orta ayarlarda oynatabilecek bir sistem arıyorum. Önerileriniz nelerdir?",
     createdAt: new Date(2024, 5, 1, 10, 2, 0).toISOString(),
-    likes: 2,
+    likes: 22,
   },
   {
     id: 'post7',
     topicId: 'topic5',
     author: mockUsers[0],
-    content: "90C, tam yük altında bile bir 4090 için kesinlikle yüksek bir değer. Hangi kasa ve fan düzenini kullanıyorsunuz? Undervolting denediniz mi? Ayrıca soğutucunun doğru takılıp takılmadığını kontrol edin.",
+    content: "Harika bir soru! Öncelikle işlemci olarak AMD Ryzen 5 5600 veya Intel Core i5-12400F düşünebilirsin. Ekran kartı olarak RTX 3050 veya RX 6600 iyi bir başlangıç olabilir. 16GB RAM ve hızlı bir NVMe SSD de şart.",
     createdAt: new Date(2024, 5, 1, 12, 15, 0).toISOString(),
-    likes: 5,
+    likes: 55,
     isSolution: true,
   },
   {
     id: 'post8',
     topicId: 'topic6',
-    author: mockUsers[1],
-    content: "Bence Age of Empires II hala en iyisi! Ama Civilization VI da saatlerimi aldı.",
+    author: mockUsers[5],
+    content: "Strateji oyunları arasında bence hala Age of Empires II tahtını koruyor! Ama Civilization VI da saatlerimi aldı. Sizin favorileriniz neler?",
     createdAt: new Date(2024, 5, 3, 14, 0, 0).toISOString(),
-    likes: 7,
+    likes: 77,
+  },
+  // Adding more posts
+  {
+    id: 'post9',
+    topicId: 'topic7',
+    author: mockUsers[11],
+    content: 'Arkadaşlar, PS5 ve Xbox Series X arasında kaldım. İki konsolu da deneyimleyenler varsa artılarını eksilerini yazabilir mi? Özellikle özel oyunlar ve performans konusunda merak ediyorum.',
+    createdAt: new Date(2024, 2, 15, 10, 0, 0).toISOString(),
+    likes: 150,
+  },
+  {
+    id: 'post10',
+    topicId: 'topic7',
+    author: mockUsers[0],
+    content: 'İkisi de harika konsollar! PS5 daha çok hikaye odaklı özel oyunlarıyla öne çıkarken, Xbox Game Pass ile büyük bir kütüphane sunuyor. Performansları çok yakın.',
+    createdAt: new Date(2024, 2, 15, 12, 30, 0).toISOString(),
+    likes: 90,
+  },
+  {
+    id: 'post11',
+    topicId: 'topic10',
+    author: mockUsers[15],
+    content: 'Oyun geliştirmeye yeni başlayacağım. Hangi motoru önerirsiniz? Unity mi yoksa Unreal Engine mi? 2D bir platform oyunu yapmak istiyorum.',
+    createdAt: new Date(2024, 1, 10, 11, 0, 0).toISOString(),
+    likes: 80,
+  },
+  {
+    id: 'post12',
+    topicId: 'topic10',
+    author: mockUsers[1], // PixelPrincess, an indie dev fan, might know
+    content: '2D için Unity genellikle daha başlangıç dostu olarak kabul edilir ve topluluk desteği çok geniştir. Unreal ise görsel kalitesiyle öne çıkar ama öğrenme eğrisi biraz daha dik olabilir.',
+    createdAt: new Date(2024, 1, 10, 14, 0, 0).toISOString(),
+    likes: 65,
+    isSolution: true
+  },
+  {
+    id: 'post13',
+    topicId: 'topic12',
+    author: mockUsers[10],
+    content: 'Star Voyager Online için gelen yeni genişleme paketi harika olmuş! Yeni gezegenler ve görevler oyuna taze bir soluk getirmiş. Siz denediniz mi?',
+    createdAt: new Date(2024, 6, 1, 10,0,0).toISOString(),
+    likes: 40,
+  },
+  {
+    id: 'post14',
+    topicId: 'topic1',
+    author: mockUsers[4],
+    content: 'Merhaba herkese, ben de aranıza yeni katıldım. Forum çok hareketli görünüyor!',
+    createdAt: new Date(2024, 6, 15, 10,0,0).toISOString(),
+    likes: 25,
+  },
+  {
+    id: 'post15',
+    topicId: 'topic23',
+    author: mockUsers[14],
+    content: 'Arkadaşlar, yeni çıkan bağımsız RPG oyunu "Aetherium: Echoes of the Void" oyununu denedim ve kesinlikle bayıldım! Hikayesi, atmosferi ve müzikleri muazzam. Detaylı incelememi yakında paylaşacağım. Sizlerden oynayan var mı?',
+    createdAt: new Date(2024, 6, 10, 14,0,0).toISOString(),
+    likes: 33,
+  },
+  {
+    id: 'post16',
+    topicId: 'topic23',
+    author: mockUsers[6],
+    content: '@StorySeeker Ben de merak ediyordum o oyunu, incelemeni bekliyorum!',
+    createdAt: new Date(2024, 6, 11, 9,0,0).toISOString(),
+    likes: 12,
+  },
+  {
+    id: 'post17',
+    topicId: 'topic17',
+    author: mockUsers[17],
+    content: 'Sizi en çok etkileyen, yıllar geçse de unutamadığınız oyun müzikleri hangileri? Benim için Chrono Trigger ve Skyrim OST\'leri hala zirvede.',
+    createdAt: new Date(2024, 3, 1, 10,0,0).toISOString(),
+    likes: 95,
+  },
+  {
+    id: 'post18',
+    topicId: 'topic17',
+    author: mockUsers[4],
+    content: 'Kesinlikle The Last of Us! Gustavo Santaolalla harikalar yaratmış.',
+    createdAt: new Date(2024, 3, 2, 11,0,0).toISOString(),
+    likes: 60,
+  },
+   {
+    id: 'post19',
+    topicId: 'topic19',
+    author: mockUsers[22],
+    content: 'Yıllardır süren tartışma: FIFA mı (yeni adıyla EA Sports FC mi demeliyim) yoksa eFootball (eski PES) mi? Hangi serinin oynanışı ve modları size daha çok hitap ediyor?',
+    createdAt: new Date(2024, 2, 22, 10,0,0).toISOString(),
+    likes: 120,
+  },
+  {
+    id: 'post20',
+    topicId: 'topic19',
+    author: mockUsers[11],
+    content: 'Ben hala PES döneminin Master League modunu özlüyorum. Ama EA FC\'nin lisansları ve sunumu daha iyi.',
+    createdAt: new Date(2024, 2, 23, 10,0,0).toISOString(),
+    likes: 70,
   }
 ];
 
@@ -297,28 +707,28 @@ export const mockContests: Contest[] = [
     title: 'En İyi Oyun İncelemesi Yarışması',
     description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!',
     startDate: new Date(2024, 6, 1).toISOString(),
-    endDate: new Date(2024, 6, 31).toISOString(),
+    endDate: new Date(2024, 7, 31).toISOString(), // Extended
     prize: '1000 Puan + "Usta Eleştirmen" Rozeti',
     status: 'active',
     icon: Award,
   },
   {
     id: 'contest2',
-    title: 'Pixel Art Tasarım Yarışması',
-    description: 'Oyun temalı bir pixel art oluşturun. Yaratıcılığınızı sergileyin!',
-    startDate: new Date(2024, 5, 15).toISOString(),
-    endDate: new Date(2024, 6, 15).toISOString(),
+    title: 'Pixel Art Tasarım Yarışması: "Retro Gelecek"',
+    description: 'Retro ve fütüristik temaları birleştiren bir pixel art oluşturun. Yaratıcılığınızı sergileyin!',
+    startDate: new Date(2024, 7, 15).toISOString(), // Postponed
+    endDate: new Date(2024, 8, 15).toISOString(),
     prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma',
     status: 'upcoming',
     icon: Palette,
   },
   {
     id: 'contest3',
-    title: 'Hızlı Koşu (Speedrun) Gösterisi',
-    description: 'Favori oyununuzda bir speedrun videosu paylaşın.',
+    title: 'Hızlı Koşu (Speedrun) Gösterisi: "Indie Hız Canavarları"',
+    description: 'Favori bağımsız oyununuzda bir speedrun videosu paylaşın.',
     startDate: new Date(2024, 4, 1).toISOString(),
     endDate: new Date(2024, 4, 30).toISOString(),
-    prize: '500 Puan',
+    prize: '500 Puan + "Zaman Bükücü" Rozeti',
     status: 'past',
     icon: Zap,
   }
@@ -401,10 +811,28 @@ export const rankSets: RankSet[] = [
 
 // API-like functions
 export const getCategories = async (): Promise<Category[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockCategories), 500));
+  // Calculate topic and post counts for parent categories
+  const calculateCounts = (category: Category): Category => {
+    if (category.subCategories && category.subCategories.length > 0) {
+      let totalTopicCount = 0;
+      let totalPostCount = 0;
+      const processedSubCategories = category.subCategories.map(sub => {
+        const processedSub = calculateCounts(sub);
+        totalTopicCount += processedSub.topicCount;
+        totalPostCount += processedSub.postCount;
+        return processedSub;
+      });
+      return { ...category, topicCount: totalTopicCount, postCount: totalPostCount, subCategories: processedSubCategories };
+    }
+    return category;
+  };
+  const categoriesWithCounts = mockCategories.map(calculateCounts);
+  return new Promise(resolve => setTimeout(() => resolve(categoriesWithCounts), 100)); // Faster for more data
 };
 
+
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
+  const categoriesWithCounts = await getCategories(); // Ensure we get calculated counts
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -415,28 +843,66 @@ export const getCategoryBySlug = async (slug: string): Promise<Category | undefi
     }
     return undefined;
   }
-  return new Promise(resolve => setTimeout(() => resolve(findInCategory(mockCategories)), 300));
+  return new Promise(resolve => setTimeout(() => resolve(findInCategory(categoriesWithCounts)), 50));
 };
 
 
 export const getTopicsByCategoryId = async (categoryId: string): Promise<Topic[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockTopics.filter(topic => topic.categoryId === categoryId)), 500));
+  // This needs to be recursive if we want to show topics from subcategories too.
+  // For now, it only fetches from the direct categoryId.
+  // A more complex version would traverse subcategories.
+  const allTopicsForCategory = mockTopics.filter(topic => {
+    // Check direct match
+    if (topic.categoryId === categoryId) return true;
+    // Check if topic's categoryId is a subCategory of the given categoryId
+    const findParent = (categories: Category[], targetSubCatId: string, parentCatId: string): boolean => {
+        for(const cat of categories) {
+            if(cat.id === parentCatId) {
+                if(cat.subCategories?.some(sub => sub.id === targetSubCatId)) return true;
+                if(cat.subCategories) {
+                    for(const subCat of cat.subCategories) {
+                       if(findParent([subCat], targetSubCatId, subCat.id)) return true; // Deeper check, not quite right for this logic
+                    }
+                }
+            }
+             if(cat.subCategories) {
+                if(findParent(cat.subCategories, targetSubCatId, parentCatId)) return true;
+            }
+        }
+        return false;
+    }
+    // This logic is still simple and might not correctly fetch all topics from all levels of subcategories
+    // for a given parent. A proper implementation would build a list of all relevant category IDs first.
+    return false; // Simplified for now.
+  });
+  // For this mock, let's simplify: if a category has subcategories, it usually doesn't have direct topics.
+  // So we primarily filter by direct categoryId.
+  return new Promise(resolve => setTimeout(() => resolve(
+    mockTopics.filter(topic => topic.categoryId === categoryId)
+      .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime())
+  ), 100));
 };
 
 export const getFeaturedTopics = async (): Promise<Topic[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockTopics.filter(topic => topic.isFeatured)), 300));
+  return new Promise(resolve => setTimeout(() => resolve(
+    mockTopics.filter(topic => topic.isFeatured)
+      .sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime())
+  ), 50));
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockTopics.find(topic => topic.id === topicId)), 300));
+  return new Promise(resolve => setTimeout(() => resolve(mockTopics.find(topic => topic.id === topicId)), 50));
 };
 
 export const getPostsByTopicId = async (topicId: string): Promise<Post[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockPosts.filter(post => post.topicId === topicId).sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() )), 500));
+  return new Promise(resolve => setTimeout(() => resolve(
+    mockPosts.filter(post => post.topicId === topicId)
+      .sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() )
+  ), 100));
 };
 
 export const getUserById = async (userId: string): Promise<User | undefined> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockUsers.find(user => user.id === userId)), 200));
+  return new Promise(resolve => setTimeout(() => resolve(mockUsers.find(user => user.id === userId)), 50));
 };
 
 export const searchTopics = async (query: string): Promise<Topic[]> => {
@@ -444,21 +910,22 @@ export const searchTopics = async (query: string): Promise<Topic[]> => {
   return new Promise(resolve => setTimeout(() => resolve(
     mockTopics.filter(topic =>
       topic.title.toLowerCase().includes(lowerQuery) ||
-      (topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery)))
-    )
-  ), 400));
+      (topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery))) ||
+      topic.author.username.toLowerCase().includes(lowerQuery)
+    ).sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime())
+  ), 100));
 };
 
 export const getContests = async (): Promise<Contest[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(mockContests), 300));
+  return new Promise(resolve => setTimeout(() => resolve(mockContests), 50));
 };
 
 export const getAllRankSets = async (): Promise<RankSet[]> => {
-  return new Promise(resolve => setTimeout(() => resolve(rankSets), 100));
+  return new Promise(resolve => setTimeout(() => resolve(rankSets), 50));
 };
 
 
-// Helper function for hierarchical category select in TopicPage (move topic)
+// Helper function for hierarchical category select
 export const flattenCategoriesForSelect = (categories: Category[], depth = 0): { id: string; name: string; depth: number }[] => {
   const flattened: { id: string; name: string; depth: number }[] = [];
   for (const cat of categories) {
@@ -469,3 +936,10 @@ export const flattenCategoriesForSelect = (categories: Category[], depth = 0): {
   }
   return flattened;
 };
+
+// New helper for TopicPage's "Move Topic" Dialog
+export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: string; name: string; depth: number }[]> => {
+  const allCategories = await getCategories(); // This now has calculated counts
+  return flattenCategoriesForSelect(allCategories);
+};
+
