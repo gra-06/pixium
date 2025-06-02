@@ -5,7 +5,7 @@ import { useEffect, useState, useRef } from 'react';
 import type { Metadata } from 'next';
 import { useParams, useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getMessagesForConversation, getConversationById, markConversationAsRead, getUserById, mockUsers } from '@/lib/placeholder-data';
+import { getMessagesForConversation, getConversationById, markConversationAsRead, getUserById, mockUsers, mockDirectMessages } from '@/lib/placeholder-data';
 import type { DirectMessage, Conversation, User as UserType } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -18,9 +18,16 @@ import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 
-// generateMetadata cannot be used in client components for dynamic titles.
-// We will set document.title using useEffect.
+
+const replySchema = z.object({
+  content: z.string().min(1, { message: "Mesaj boş olamaz." }).max(2000, {message: "Mesaj en fazla 2000 karakter olabilir."}),
+});
+type ReplyFormValues = z.infer<typeof replySchema>;
 
 export default function ConversationPage() {
   const router = useRouter();
@@ -29,29 +36,33 @@ export default function ConversationPage() {
   const currentUser = useCurrentUser();
   const { toast } = useToast();
 
-  const [conversation, setConversation] = useState<Conversation | null | undefined>(undefined); // undefined for loading, null for not found
+  const [conversation, setConversation] = useState<Conversation | null | undefined>(undefined);
   const [messages, setMessages] = useState<DirectMessage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [otherParticipant, setOtherParticipant] = useState<Pick<UserType, 'id' | 'username' | 'avatarUrl' | 'dataAiHint'> | null>(null);
-  const [replyContent, setReplyContent] = useState('');
   const [isSending, setIsSending] = useState(false);
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const form = useForm<ReplyFormValues>({
+    resolver: zodResolver(replySchema),
+    defaultValues: {
+      content: '',
+    },
+  });
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   useEffect(() => {
-    const scrollToBottom = () => {
-      if (scrollAreaRef.current) {
-        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
-        if (viewport) {
-          viewport.scrollTop = viewport.scrollHeight;
-        }
-      }
-    };
     scrollToBottom();
   }, [messages]);
 
+
   useEffect(() => {
-    if (currentUser === undefined) return; // Wait for currentUser to be determined
+    if (currentUser === undefined) return; 
 
     if (!currentUser) {
       router.push(`/login?redirect=/messages/${conversationId}`);
@@ -92,28 +103,41 @@ export default function ConversationPage() {
     }
   }, [conversationId, currentUser, router, toast]);
 
-  const handleReplySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!replyContent.trim() || !currentUser || !conversation) return;
+  const handleReplySubmit = async (values: ReplyFormValues) => {
+    if (!values.content.trim() || !currentUser || !conversation || !otherParticipant) return;
 
     setIsSending(true);
-    // Mock sending message
-    await new Promise(resolve => setTimeout(resolve, 700));
+    
     const newMessage: DirectMessage = {
       id: `dm_new_${Date.now()}`,
       conversationId: conversation.id,
       senderId: currentUser.id,
-      receiverId: otherParticipant?.id || '', // This needs to be accurate
-      content: replyContent.trim(),
+      receiverId: otherParticipant.id,
+      content: values.content.trim(),
       timestamp: new Date().toISOString(),
-      isRead: false,
+      isRead: false, // Receiver hasn't read it yet
     };
+
+    // Mock adding to placeholder-data (in a real app, this would be an API call)
+    mockDirectMessages.push(newMessage);
+
+    // Update conversation's lastMessage (important for conversation list)
+    const convIndex = mockConversations.findIndex(c => c.id === conversation.id);
+    if (convIndex !== -1) {
+      mockConversations[convIndex].lastMessage = {
+        content: newMessage.content,
+        timestamp: newMessage.timestamp,
+        senderId: newMessage.senderId,
+      };
+      // Manually trigger an event that the conversation list page might listen to
+      window.dispatchEvent(new CustomEvent('conversationUpdated', { detail: { conversationId: conversation.id }}));
+    }
+    
     setMessages(prev => [...prev, newMessage]);
-    setReplyContent('');
-    // In a real app, you'd update placeholder-data.ts (or your backend)
-    // and likely update the lastMessage of the conversation.
-    toast({title: "Mesaj Gönderildi (Mock)"});
+    form.reset({ content: '' });
+    toast({title: "Mesaj Gönderildi"});
     setIsSending(false);
+    scrollToBottom();
   };
 
   if (currentUser === undefined || isLoading) {
@@ -181,7 +205,6 @@ export default function ConversationPage() {
                  </Link>
               )}
             </div>
-            {/* Add more actions like block user, etc. here */}
           </div>
         </CardHeader>
 
@@ -229,7 +252,7 @@ export default function ConversationPage() {
                       </p>
                     </div>
                      {isSenderCurrentUser && senderInfo && (
-                      <Avatar className="h-8 w-8 self-end flex-shrink-0 hidden"> {/* Hidden for current user, for symmetry */}
+                      <Avatar className="h-8 w-8 self-end flex-shrink-0 opacity-0 pointer-events-none"> {}
                         <AvatarImage src={senderInfo.avatarUrl || `https://placehold.co/32x32.png`} alt={senderInfo.username} data-ai-hint={senderInfo.dataAiHint || "user avatar"}/>
                         <AvatarFallback>{senderInfo.username.substring(0,1).toUpperCase()}</AvatarFallback>
                       </Avatar>
@@ -238,33 +261,50 @@ export default function ConversationPage() {
                 );
               })
             )}
+            <div ref={messagesEndRef} />
           </CardContent>
         </ScrollArea>
 
         <CardFooter className="p-3 sm:p-4 border-t mt-auto">
-          <form onSubmit={handleReplySubmit} className="w-full flex items-center gap-2">
-            <Textarea
-              placeholder="Bir mesaj yazın..."
-              value={replyContent}
-              onChange={(e) => setReplyContent(e.target.value)}
-              className="flex-1 min-h-[40px] max-h-[120px] resize-none text-sm py-2.5"
-              rows={1}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  handleReplySubmit(e);
-                }
-              }}
-            />
-            <Button type="submit" size="icon" disabled={isSending || !replyContent.trim()} className="h-10 w-10">
-              {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-              <span className="sr-only">Gönder</span>
-            </Button>
-          </form>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleReplySubmit)} className="w-full flex items-start gap-2">
+              <Avatar className="h-10 w-10 flex-shrink-0 mt-1.5 hidden sm:flex">
+                <AvatarImage src={currentUser.avatarUrl || `https://placehold.co/40x40.png`} alt={currentUser.username} data-ai-hint={currentUser.dataAiHint || "user avatar"} />
+                <AvatarFallback>{currentUser.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <FormField
+                control={form.control}
+                name="content"
+                render={({ field }) => (
+                  <FormItem className="flex-1">
+                    <FormLabel htmlFor="reply-content" className="sr-only">Cevabınız</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        id="reply-content"
+                        placeholder="Bir mesaj yazın..."
+                        className="flex-1 min-h-[40px] max-h-[120px] resize-none text-sm py-2.5"
+                        rows={1}
+                        {...field}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            form.handleSubmit(handleReplySubmit)();
+                          }
+                        }}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-xs pt-1" />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" size="icon" disabled={isSending || !form.formState.isValid} className="h-10 w-10 mt-1.5">
+                {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+                <span className="sr-only">Gönder</span>
+              </Button>
+            </form>
+          </Form>
         </CardFooter>
       </Card>
     </div>
   );
 }
-
-    
