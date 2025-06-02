@@ -1,3 +1,4 @@
+
 import TopicList from '@/components/forum/TopicList';
 import { getTopicsByCategoryId, getCategoryBySlug } from '@/lib/placeholder-data';
 import type { Topic, Category } from '@/types';
