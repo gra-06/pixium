@@ -50,17 +50,20 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
     }
-    async function fetchData() {
+
+    async function fetchData(currentTopicId: string) {
       setIsLoading(true);
       try {
-        const topicData = await getTopicById(params.topicId);
+        const topicData = await getTopicById(currentTopicId);
         if (!topicData) {
-          console.error(`[TopicPageClient] getTopicById returned undefined for ID: ${params.topicId}`);
+          // Bu console.error, currentTopicId'nin (önceki params.topicId) getTopicById'ye geçirilmiş olan değer olduğunu gösterir.
+          // Eğer buraya düşersek, ID placeholder-data.ts'de bulunamamıştır.
+          console.error(`[TopicPageClient] getTopicById, ID: ${currentTopicId} için tanımsız döndü.`);
           toast({
             title: "Veri Yükleme Hatası (İstemci)",
-            description: `Konu verisi (ID: ${params.topicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
+            description: `Konu verisi (ID: ${currentTopicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
             variant: "destructive",
-            duration: 10000, // Show longer for debugging
+            duration: 10000,
           });
         }
         setTopic(topicData);
@@ -69,14 +72,14 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
           const postsData = await getPostsByTopicId(topicData.id);
           setPosts(postsData);
         } else {
-          setPosts([]); // Ensure posts are cleared if topic is not found
+          setPosts([]); 
         }
         
         const fetchedCategories = await getFlattenedCategoriesForMoveDialog();
         setAllCategories(fetchedCategories);
 
       } catch (error) {
-        console.error("Failed to fetch topic data:", error);
+        console.error("Konu verileri çekilirken hata:", error);
         toast({
           title: "Veri Yüklenemedi",
           description: "Konu veya kategori verileri yüklenirken bir hata oluştu.",
@@ -85,8 +88,22 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       }
       setIsLoading(false);
     }
-    fetchData();
-  }, [params.topicId, toast]);
+
+    if (params && typeof params.topicId === 'string' && params.topicId.trim() !== '') {
+      fetchData(params.topicId);
+    } else {
+      // params.topicId tanımsız veya geçersizse bu blok çalışır.
+      console.warn(`[TopicPageClient useEffect] Geçersiz topicId ile veri çekme denemesi. params:`, params);
+      toast({
+        title: "Geçersiz Konu Erişimi",
+        description: "Konu ID'si bulunamadığından içerik yüklenemiyor. Lütfen geçerli bir konu bağlantısı kullanın.",
+        variant: "destructive",
+      });
+      setIsLoading(false);
+      setTopic(undefined);
+      setPosts([]);
+    }
+  }, [params.topicId, toast]); // params.topicId bağımlılığını koruyoruz.
 
   const handleQuote = (text: string) => {
     setQuotedTextForReply(text);
@@ -112,7 +129,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       });
       return;
     }
-    console.log(`Mock: Moving topic ${topic?.id} to category ${selectedCategoryForMove}`);
+    console.log(`Mock: Konu ${topic?.id} kategori ${selectedCategoryForMove}'e taşınıyor`);
     await new Promise(resolve => setTimeout(resolve, 500));
     toast({
       title: "Konu Taşındı (Mock)",
