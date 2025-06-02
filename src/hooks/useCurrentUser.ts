@@ -1,24 +1,44 @@
 import type { User } from '@/types';
 import { mockUsers } from '@/lib/placeholder-data';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 // This is a mock hook. In a real app, you'd use a proper auth solution.
 export function useCurrentUser(): User | null {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
 
-  useEffect(() => {
-    // Simulate fetching user data. For demo, pick the first admin user.
-    // In a real app, this would involve checking a session or token.
+  const updateUserState = useCallback(() => {
     const userFromStorage = localStorage.getItem('currentUser');
     if (userFromStorage) {
       const foundUser = mockUsers.find(u => u.id === userFromStorage);
       setCurrentUser(foundUser || null);
     } else {
-      // Default to no user or a guest state if desired
-      // For this example, let's default to null for not logged in
-       setCurrentUser(null); 
+      setCurrentUser(null);
     }
   }, []);
+
+  useEffect(() => {
+    updateUserState(); // Initial check
+
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === 'currentUser') {
+        updateUserState();
+      }
+    };
+
+    // Listen for storage changes from other tabs/windows
+    window.addEventListener('storage', handleStorageChange);
+
+    // Listen for custom event for same-tab updates
+    const handleAuthChange = () => {
+      updateUserState();
+    };
+    window.addEventListener('userAuthChanged', handleAuthChange);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('userAuthChanged', handleAuthChange);
+    };
+  }, [updateUserState]);
   
   return currentUser;
 }
@@ -30,6 +50,7 @@ export const mockLogin = (userId: string): Promise<User | null> => {
       const user = mockUsers.find(u => u.id === userId);
       if (user) {
         localStorage.setItem('currentUser', user.id);
+        window.dispatchEvent(new CustomEvent('userAuthChanged')); // Dispatch custom event
         resolve(user);
       } else {
         resolve(null);
@@ -43,6 +64,7 @@ export const mockLogout = (): Promise<void> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       localStorage.removeItem('currentUser');
+      window.dispatchEvent(new CustomEvent('userAuthChanged')); // Dispatch custom event
       resolve();
     }, 100);
   });
