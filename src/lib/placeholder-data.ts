@@ -4,12 +4,12 @@ import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCirc
 
 const Car = LucideCarIcon || Gamepad2; // Fallback
 
-// BASİTLEŞTİRİLMİŞ KULLANICI LİSTESİ
+// KULLANICI LİSTESİ - TÜM KULLANICILAR ARTIK VIP
 export const mockUsers: User[] = [
   {
     id: 'user1',
     username: 'GamerGod',
-    avatarUrl: '/placeholder-images/gamergod-avatar.png', // Assuming this local image exists
+    avatarUrl: '/placeholder-images/gamergod-avatar.png',
     coverImageUrl: 'https://placehold.co/600x200.png',
     dataAiHint: 'gaming avatar space',
     coverDataAiHint: 'gaming background abstract',
@@ -23,12 +23,12 @@ export const mockUsers: User[] = [
     role: 'admin',
     rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
-    isVip: true,
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
   {
     id: 'user2',
     username: 'PixelPrincess',
-    avatarUrl: '/placeholder-images/pixelprincess-avatar.png', // Assuming this local image exists
+    avatarUrl: '/placeholder-images/pixelprincess-avatar.png',
     coverImageUrl: 'https://placehold.co/600x200.png',
     dataAiHint: 'female avatar fantasy',
     coverDataAiHint: 'fantasy landscape magical',
@@ -38,7 +38,7 @@ export const mockUsers: User[] = [
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
-    isVip: true,
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
   {
     id: 'user3',
@@ -53,7 +53,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
-    isVip: false,
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
   { 
     id: 'user4', 
@@ -67,7 +67,7 @@ export const mockUsers: User[] = [
     role: 'user', 
     rank: 'Deneyimli Maceracı', 
     createdAt: new Date(2023, 3, 10).toISOString(), 
-    isVip: false 
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
   {
     id: 'userReviewer',
@@ -82,7 +82,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Kıdemli Analist',
     createdAt: new Date(2023, 4, 5).toISOString(),
-    isVip: false,
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
   {
     id: 'userDebugger',
@@ -97,7 +97,7 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Sistem Analisti',
     createdAt: new Date(2022, 10, 10).toISOString(),
-    isVip: false,
+    isVip: true, // Artık tüm kullanıcılar VIP
   },
 ];
 
@@ -154,14 +154,14 @@ export const mockCategories: Category[] = [
 const now = new Date();
 
 export let mockTopics: Topic[] = [
-  {
+ {
     id: 'topic-kral-test',
     title: "Süper Basit Test Konusu - Bu Çalışmalı!",
     categoryId: 'cat-genel',
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, // Will be updated by updateTopicCounts
+    postCount: 2, // Manuel olarak ayarlandı
     viewCount: 5,
     tags: ['debug', 'test', 'basit'],
     isFeatured: true,
@@ -173,7 +173,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 3, // Manuel olarak ayarlandı
     viewCount: 150,
     tags: ['topluluk', 'tanışma', 'hoşgeldiniz'],
     isPinned: true,
@@ -185,7 +185,7 @@ export let mockTopics: Topic[] = [
     author: pixelPrincessUser,
     createdAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 2, // Manuel olarak ayarlandı
     viewCount: 75,
     tags: ['oyunlar', 'haftalık', 'sohbet'],
   },
@@ -196,7 +196,7 @@ export let mockTopics: Topic[] = [
     author: cyberNinjaUser,
     createdAt: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 3, // Manuel olarak ayarlandı
     viewCount: 220,
     tags: ['valorant', 'yeni ajan', 'eclipse', 'tartışma'],
   },
@@ -207,7 +207,7 @@ export let mockTopics: Topic[] = [
     author: gamerGodUser,
     createdAt: new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 2, // Manuel olarak ayarlandı
     viewCount: 310,
     tags: ['pc toplama', 'rehber', 'donanım', 'başlangıç'],
     isFeatured: true,
@@ -484,12 +484,13 @@ const updateTopicCounts = () => {
       .filter(post => post.topicId === topic.id)
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
-    topic.postCount = relevantPosts.length;
+    // topic.postCount burada doğrudan mockTopics içinde manuel ayarlandığı için bu satırı kaldırıyoruz
+    // topic.postCount = relevantPosts.length;
 
     if (relevantPosts.length > 0) {
       const firstPost = relevantPosts[0];
       if (firstPost && firstPost.content) {
-          topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
+          topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
       } else {
           topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
       }
@@ -501,13 +502,13 @@ const updateTopicCounts = () => {
       topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
       topic.lastReplyAuthorId = lastReply.author.id;
       if (lastReply && lastReply.content) {
-          topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+          topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').replace(/\\n/g, ' ').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
       } else {
           topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
       }
 
     } else { 
-      topic.postCount = 0;
+      // topic.postCount = 0; // Eğer konu manuel olarak 0 ayarlanmışsa bu kalabilir
       topic.lastReplyAt = topic.createdAt; 
       topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
       topic.likeCount = 0;
@@ -520,3 +521,15 @@ const updateTopicCounts = () => {
 };
 
 updateTopicCounts(); 
+
+// Log to verify mockTopics structure after manual postCount setting and updates
+// console.log("[DEBUG placeholder-data.ts] Final mockTopics structure:", JSON.stringify(mockTopics, null, 2));
+
+// Example of how to ensure a specific topic exists for testing getTopicById
+// if (!mockTopics.find(t => t.id === 'topic-kral-test')) {
+//   console.error("[CRITICAL ERROR] topic-kral-test is MISSING from mockTopics before export!");
+// } else {
+//   console.log("[INFO] topic-kral-test IS PRESENT in mockTopics before export.");
+// }
+// console.log("[DEBUG placeholder-data.ts] Exporting mockTopics with IDs:", mockTopics.map(t=>t.id));
+// console.log("[DEBUG placeholder-data.ts] Exporting mockPosts for topic-kral-test:", mockPosts.filter(p=>p.topicId === 'topic-kral-test').map(p=>p.id));
