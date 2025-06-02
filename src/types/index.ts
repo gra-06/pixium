@@ -122,3 +122,22 @@ export interface Notification {
   isRead: boolean;
   triggerUser?: Pick<User, 'id' | 'username' | 'avatarUrl'>; // User who triggered the notification
 }
+
+// Direct Messaging System Types
+export interface DirectMessage {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  receiverId: string; // For context, though conversationId implies participants
+  content: string;
+  timestamp: string; // ISO date string
+  isRead: boolean;
+}
+
+export interface Conversation {
+  id: string; // e.g., sorted alphabetically user1Id_user2Id
+  participantIds: string[];
+  participants: Pick<User, 'id' | 'username' | 'avatarUrl' | 'dataAiHint'>[]; // Store minimal participant info for easy display
+  lastMessage?: Pick<DirectMessage, 'content' | 'timestamp' | 'senderId'>;
+  unreadCount?: number; // For the currently viewing user
+}

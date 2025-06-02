@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette, Bell } from 'lucide-react'; // Added Bell
+import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette, Bell, MessageSquareText as MessagesIcon } from 'lucide-react'; // Added Bell, MessagesIcon
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -222,6 +222,12 @@ const Header = () => {
                     <span>Profil</span>
                   </Link>
                 </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                  <Link href="/messages" className="cursor-pointer">
+                    <MessagesIcon className="mr-2 h-4 w-4" />
+                    <span>Mesajlar</span>
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/profile/settings" className="cursor-pointer">
                     <Settings className="mr-2 h-4 w-4" />
@@ -284,6 +290,19 @@ const Header = () => {
                 </div>
                 <nav className="flex flex-col space-y-2 flex-grow">
                    {renderNavItems(true)}
+                   {currentUser && (
+                     <>
+                      <DropdownMenuSeparator className="my-1 bg-border"/>
+                       <SheetClose asChild>
+                         <Button variant="ghost" asChild className="justify-start w-full">
+                           <Link href="/messages" className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
+                             <MessagesIcon className="h-4 w-4" />
+                             <span>Mesajlar</span>
+                           </Link>
+                         </Button>
+                       </SheetClose>
+                     </>
+                   )}
                    {currentUser && currentUser.role === 'admin' && (
                      <>
                         <DropdownMenuSeparator className="my-1 bg-border"/>

@@ -1,5 +1,5 @@
 
-import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo, Notification } from '@/types';
+import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo, Notification, Conversation, DirectMessage } from '@/types';
 import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban, TestTube2, FlaskConical, Bug } from 'lucide-react';
 
 const Car = LucideCarIcon || Gamepad2; // Fallback
@@ -105,8 +105,8 @@ const gamerGodUser = mockUsers.find(u => u.id === 'user1')!;
 const pixelPrincessUser = mockUsers.find(u => u.id === 'user2')!;
 const noobMasterUser = mockUsers.find(u => u.id === 'user3')!;
 const cyberNinjaUser = mockUsers.find(u => u.id === 'user4')!;
-const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!;
-const debuggerUser = mockUsers.find(u => u.id === 'userDebugger')!;
+// const reviewerUser = mockUsers.find(u => u.id === 'userReviewer')!; // unused
+// const debuggerUser = mockUsers.find(u => u.id === 'userDebugger')!; // unused
 
 
 export const mockCategories: Category[] = [
@@ -380,14 +380,109 @@ export const mockNotifications: Notification[] = [
   }
 ];
 
+// --- DIRECT MESSAGING MOCK DATA ---
+const createConversationId = (userId1: string, userId2: string): string => {
+  return [userId1, userId2].sort().join('_');
+};
+
+export const mockDirectMessages: DirectMessage[] = [
+  {
+    id: 'dm1',
+    conversationId: createConversationId(gamerGodUser.id, pixelPrincessUser.id),
+    senderId: gamerGodUser.id,
+    receiverId: pixelPrincessUser.id,
+    content: "Selam PixelPrincess, yeni indie oyun rehberin harikaydı! Özellikle o gizli geçit kısmını çok beğendim.",
+    timestamp: new Date(now.getTime() - 26 * 60 * 60 * 1000).toISOString(), // 26 hours ago
+    isRead: true,
+  },
+  {
+    id: 'dm2',
+    conversationId: createConversationId(gamerGodUser.id, pixelPrincessUser.id),
+    senderId: pixelPrincessUser.id,
+    receiverId: gamerGodUser.id,
+    content: "Teşekkürler GamerGod! Beğenmene sevindim. Sen de o speedrun taktiğini denedin mi?",
+    timestamp: new Date(now.getTime() - 25 * 60 * 60 * 1000).toISOString(), // 25 hours ago
+    isRead: true,
+  },
+  {
+    id: 'dm3',
+    conversationId: createConversationId(gamerGodUser.id, pixelPrincessUser.id),
+    senderId: gamerGodUser.id,
+    receiverId: pixelPrincessUser.id,
+    content: "Henüz değil, ama bu akşam deneyeceğim. Sonuçları yazarım!",
+    timestamp: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), // 24 hours ago
+    isRead: false, // Unread for PixelPrincess if GamerGod sent it
+  },
+  {
+    id: 'dm4',
+    conversationId: createConversationId(cyberNinjaUser.id, noobMasterUser.id),
+    senderId: cyberNinjaUser.id,
+    receiverId: noobMasterUser.id,
+    content: "NoobMaster, forumda sormuşsun, Valorant'a başlamak için istersen birkaç temel taktik verebilirim.",
+    timestamp: new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+    isRead: true,
+  },
+  {
+    id: 'dm5',
+    conversationId: createConversationId(cyberNinjaUser.id, noobMasterUser.id),
+    senderId: noobMasterUser.id,
+    receiverId: cyberNinjaUser.id,
+    content: "Oo süper olur CyberNinja! Çok sevinirim.",
+    timestamp: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
+    isRead: false, // Unread for CyberNinja
+  },
+];
+
+export const mockConversations: Conversation[] = [];
+
+// Populate mockConversations based on mockDirectMessages
+const conversationMap = new Map<string, Conversation>();
+mockDirectMessages.forEach(dm => {
+  const p1 = mockUsers.find(u => u.id === dm.senderId);
+  const p2 = mockUsers.find(u => u.id === dm.receiverId);
+  if (!p1 || !p2) return;
+
+  const participants = [
+    { id: p1.id, username: p1.username, avatarUrl: p1.avatarUrl, dataAiHint: p1.dataAiHint },
+    { id: p2.id, username: p2.username, avatarUrl: p2.avatarUrl, dataAiHint: p2.dataAiHint },
+  ].sort((a,b) => a.id.localeCompare(b.id)); // Ensure participant order for consistent ID
+
+  const conversationId = createConversationId(dm.senderId, dm.receiverId);
+
+
+  if (!conversationMap.has(conversationId)) {
+    conversationMap.set(conversationId, {
+      id: conversationId,
+      participantIds: participants.map(p => p.id),
+      participants: participants,
+      lastMessage: {
+        content: dm.content,
+        timestamp: dm.timestamp,
+        senderId: dm.senderId,
+      },
+      // Unread count would be calculated per user viewing the conversation
+    });
+  } else {
+    const conv = conversationMap.get(conversationId)!;
+    if (new Date(dm.timestamp) > new Date(conv.lastMessage!.timestamp)) {
+      conv.lastMessage = {
+        content: dm.content,
+        timestamp: dm.timestamp,
+        senderId: dm.senderId,
+      };
+    }
+  }
+});
+mockConversations.push(...Array.from(conversationMap.values()));
+
+
+// --- API Benzeri Fonksiyonlar ---
+
 export const getNotifications = async (): Promise<Notification[]> => {
   return new Promise(resolve => setTimeout(() => resolve(
     [...mockNotifications].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
   ), 10));
 };
-
-
-// --- API Benzeri Fonksiyonlar ---
 
 export const getCategories = async (): Promise<Category[]> => {
   const calculateCounts = (category: Category): Category => {
@@ -520,6 +615,50 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
   const allCategories = await getCategories();
   return flattenCategoriesForSelect(allCategories);
 };
+
+
+// --- DIRECT MESSAGING MOCK FUNCTIONS ---
+export const getConversationsForUser = async (userId: string): Promise<Conversation[]> => {
+  return new Promise(resolve => setTimeout(() => {
+    const userConversations = mockConversations
+      .filter(conv => conv.participantIds.includes(userId))
+      .map(conv => {
+        // Calculate unread count for the current user
+        const unreadMessages = mockDirectMessages.filter(
+          dm => dm.conversationId === conv.id && dm.receiverId === userId && !dm.isRead
+        );
+        return { ...conv, unreadCount: unreadMessages.length };
+      })
+      .sort((a, b) => {
+        const dateA = a.lastMessage ? new Date(a.lastMessage.timestamp).getTime() : 0;
+        const dateB = b.lastMessage ? new Date(b.lastMessage.timestamp).getTime() : 0;
+        return dateB - dateA;
+      });
+    resolve(userConversations);
+  }, 10));
+};
+
+export const getMessagesForConversation = async (conversationId: string): Promise<DirectMessage[]> => {
+  return new Promise(resolve => setTimeout(() => {
+    const messages = mockDirectMessages
+      .filter(dm => dm.conversationId === conversationId)
+      .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+    resolve(messages);
+  }, 10));
+};
+
+export const markConversationAsRead = async (conversationId: string, currentUserId: string): Promise<void> => {
+    return new Promise(resolve => setTimeout(() => {
+        mockDirectMessages.forEach(dm => {
+            if (dm.conversationId === conversationId && dm.receiverId === currentUserId && !dm.isRead) {
+                dm.isRead = true;
+            }
+        });
+        // In a real app, you might also update the conversation's unreadCount on the server/client state
+        resolve();
+    }, 5));
+};
+
 
 // --- OTOMATİK HESAPLAMALAR ---
 const updateTopicCounts = () => {
