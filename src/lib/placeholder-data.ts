@@ -1,12 +1,12 @@
 
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye, FolderKanban, TestTube2, FlaskConical } from 'lucide-react';
 
 const Car = LucideCarIcon || Gamepad2;
 
 export const mockUsers: User[] = [
   {
-    id: 'userDebugger', // New user for debugging
+    id: 'userDebugger', 
     username: 'DebuggerUser',
     avatarUrl: 'https://placehold.co/160x160.png?text=DB',
     dataAiHint: 'debugger avatar',
@@ -15,6 +15,8 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date().toISOString(),
+    totalPosts: 0, // Will be recalculated
+    totalTopics: 0, // Will be recalculated
   },
   {
     id: 'userReviewer',
@@ -28,8 +30,8 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
-    totalPosts: 2,
-    totalTopics: 1,
+    totalPosts: 0, // Will be recalculated
+    totalTopics: 0, // Will be recalculated
   },
   {
     id: 'user1',
@@ -194,6 +196,28 @@ const mobileMasterUser = mockUsers.find(u => u.id === 'user10')!;
 
 
 export const mockCategories: Category[] = [
+  {
+    id: 'cat-test-main',
+    name: 'Test Kategorisi Ana',
+    description: 'Bu ana test kategorisi ve alt kategorileri test amaçlıdır.',
+    slug: 'test-kategorisi-ana',
+    topicCount: 0, 
+    postCount: 0,  
+    icon: TestTube2,
+    subCategories: [
+        { id: 'cat-test-sub1', name: 'Test Alt Kategori 1', slug: 'test-alt-kategori-1', description: 'Alt kategori 1 için test alanı.', topicCount: 0, postCount: 0, icon: FlaskConical },
+        { id: 'cat-test-sub2', name: 'Test Alt Kategori 2', slug: 'test-alt-kategori-2', description: 'Alt kategori 2 için test alanı.', topicCount: 0, postCount: 0, icon: FlaskConical },
+    ]
+  },
+  {
+    id: 'cat-test-independent',
+    name: 'Test Kategorisi Bağımsız',
+    description: 'Bu bağımsız bir test kategorisidir.',
+    slug: 'test-kategorisi-bagimsiz',
+    topicCount: 0, 
+    postCount: 0,  
+    icon: TestTube2,
+  },
   {
     id: 'cat-genel',
     name: 'Genel Tartışma',
@@ -383,14 +407,61 @@ export const mockCategories: Category[] = [
 const now = Date.now();
 
 export const mockTopics: Topic[] = [
+  // --- TEST KONULARI ---
   {
-    id: 'topic-debug-test', // New test topic
+    id: 'topic-test-main-1',
+    title: 'Ana Test Kategorisi Deneme Konusu 1',
+    categoryId: 'cat-test-main',
+    author: userDebugger,
+    createdAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
+    lastReplyAt: new Date(now - 2 * 60 * 1000).toISOString(), // 2 mins ago
+    postCount: 0,
+    viewCount: 15,
+    tags: ['test', 'ana-kategori', 'deneme'],
+    isFeatured: true,
+  },
+  {
+    id: 'topic-test-sub1-1',
+    title: 'Test Alt Kategori 1 İçin Konu',
+    categoryId: 'cat-test-sub1',
+    author: reviewerUser,
+    createdAt: new Date(now - 15 * 60 * 1000).toISOString(), // 15 mins ago
+    lastReplyAt: new Date(now - 5 * 60 * 1000).toISOString(), // 5 mins ago
+    postCount: 0,
+    viewCount: 8,
+    tags: ['test', 'alt-kategori', 'sub1'],
+  },
+  {
+    id: 'topic-test-sub2-1',
+    title: 'Test Alt Kategori 2 - Soru & Cevap',
+    categoryId: 'cat-test-sub2',
+    author: userDebugger,
+    createdAt: new Date(now - 20 * 60 * 1000).toISOString(), // 20 mins ago
+    lastReplyAt: new Date(now - 8 * 60 * 1000).toISOString(), // 8 mins ago
+    postCount: 0,
+    viewCount: 12,
+    tags: ['test', 'soru', 'sub2'],
+  },
+  {
+    id: 'topic-test-independent-1',
+    title: 'Bağımsız Test Kategorisi Konusu',
+    categoryId: 'cat-test-independent',
+    author: reviewerUser,
+    createdAt: new Date(now - 25 * 60 * 1000).toISOString(), // 25 mins ago
+    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
+    postCount: 0,
+    viewCount: 5,
+    tags: ['test', 'bağımsız'],
+  },
+  // --- MEVCUT KONULAR ---
+  {
+    id: 'topic-debug-test',
     title: 'Hata Ayıklama Test Konusu - Lütfen Bu Konuya Girin',
     categoryId: 'cat-genel',
     author: userDebugger,
     createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
     lastReplyAt: new Date(now - 30 * 60 * 1000).toISOString(), // 30 mins ago
-    postCount: 0, // will be recalculated
+    postCount: 0,
     viewCount: 5,
     tags: ['test', 'debug', 'görünürlük'],
     isFeatured: true,
@@ -462,7 +533,7 @@ export const mockTopics: Topic[] = [
     postCount: 0, viewCount: 220, tags: ['fps', 'rehber', 'nişan alma'],
   },
   {
-    id: 'topic-fps-crosshair', // New topic for FPS category
+    id: 'topic-fps-crosshair', 
     title: 'En İyi Crosshair Ayarları Nelerdir? (Valorant, CS2)',
     categoryId: 'tur-fps',
     author: cyberNinjaUser,
@@ -498,7 +569,7 @@ export const mockTopics: Topic[] = [
     postCount: 0, viewCount: 450, tags: ['pc', 'donanım', 'yükseltme', 'performans'], isFeatured: true
   },
   {
-    id: 'topic-pc-monitor', // New topic for PC category
+    id: 'topic-pc-monitor',
     title: '2024 İçin İdeal F/P Oyuncu Monitörü Önerileri',
     categoryId: 'platform-pc',
     author: hardwareGuruUser,
@@ -590,8 +661,83 @@ export const mockTopics: Topic[] = [
 ];
 
 export const mockPosts: Post[] = [
+  // --- TEST GÖNDERİLERİ ---
   {
-    id: 'post-debug-test-1', // Post for the new test topic
+    id: 'post-test-main-1-1',
+    topicId: 'topic-test-main-1',
+    author: userDebugger,
+    content: 'Bu ana test kategorisindeki ilk deneme konusunun ana gönderisidir. Bakalım her şey düzgün çalışıyor mu?',
+    createdAt: new Date(now - 10 * 60 * 1000).toISOString(),
+    likes: 3,
+  },
+  {
+    id: 'post-test-main-1-2',
+    topicId: 'topic-test-main-1',
+    author: reviewerUser,
+    content: 'Evet, ana kategori konusu ve bu yorum görünüyor. Güzel!',
+    createdAt: new Date(now - 8 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  {
+    id: 'post-test-main-1-3',
+    topicId: 'topic-test-main-1',
+    author: gamerGodUser,
+    content: '> **ReviewerPerson yazdı:**\n> Evet, ana kategori konusu ve bu yorum görünüyor. Güzel!\n\nAlıntılama da çalışıyor gibi.',
+    createdAt: new Date(now - 2 * 60 * 1000).toISOString(),
+    likes: 2,
+    quotedPostId: 'post-test-main-1-2'
+  },
+  {
+    id: 'post-test-sub1-1-1',
+    topicId: 'topic-test-sub1-1',
+    author: reviewerUser,
+    content: 'Bu, Test Alt Kategori 1 içindeki bir konunun ilk gönderisi. Alt kategori testleri için buradayız.',
+    createdAt: new Date(now - 15 * 60 * 1000).toISOString(),
+    likes: 2,
+  },
+  {
+    id: 'post-test-sub1-1-2',
+    topicId: 'topic-test-sub1-1',
+    author: userDebugger,
+    content: 'Alt kategori 1 de çalışıyor görünüyor. Çok iyi.',
+    createdAt: new Date(now - 5 * 60 * 1000).toISOString(),
+    likes: 0,
+  },
+  {
+    id: 'post-test-sub2-1-1',
+    topicId: 'topic-test-sub2-1',
+    author: userDebugger,
+    content: 'Test Alt Kategori 2 için açılmış bir soru konusu. Sorularınız var mı?',
+    createdAt: new Date(now - 20 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  {
+    id: 'post-test-sub2-1-2',
+    topicId: 'topic-test-sub2-1',
+    author: pixelPrincessUser,
+    content: 'Bu alt kategorideki zaman akışı görünümü nasıl acaba?',
+    createdAt: new Date(now - 8 * 60 * 1000).toISOString(),
+    likes: 4,
+  },
+  {
+    id: 'post-test-independent-1-1',
+    topicId: 'topic-test-independent-1',
+    author: reviewerUser,
+    content: 'Bağımsız test kategorisi için bir gönderi. Bu kategori hiçbir ana kategoriye bağlı değil.',
+    createdAt: new Date(now - 25 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  {
+    id: 'post-test-independent-1-2',
+    topicId: 'topic-test-independent-1',
+    author: gamerGodUser,
+    content: 'Bağımsız kategoriler de sorunsuz çalışmalı.',
+    createdAt: new Date(now - 10 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  // --- MEVCUT GÖNDERİLER ---
+  {
+    id: 'post-debug-test-1',
     topicId: 'topic-debug-test',
     author: userDebugger,
     content: 'Bu, hata ayıklama için oluşturulmuş basit bir test konusunun ilk gönderisidir. Umarım bu sefer konu detayları doğru yüklenir!',
@@ -658,7 +804,7 @@ export const mockPosts: Post[] = [
     quotedPostId: 'post1'
   },
   {
-    id: 'post2_1', // Additional reply to topic1
+    id: 'post2_1', 
     topicId: 'topic1',
     author: noobMasterUser,
     content: 'Merhaba herkese! Yeni üyeyim, umarım güzel vakit geçiririz.',
@@ -741,7 +887,7 @@ export const mockPosts: Post[] = [
     quotedPostId: 'post-fps-1-1',
   },
   {
-    id: 'post-fps-crosshair-1', // New post for new topic
+    id: 'post-fps-crosshair-1', 
     topicId: 'topic-fps-crosshair',
     author: cyberNinjaUser,
     content: 'Selam millet! Valorant ve CS2 gibi oyunlarda kullandığınız en iyi crosshair ayarlarını paylaşabilir misiniz? Benimki nokta şeklinde ama farklı şeyler denemek istiyorum.',
@@ -814,7 +960,7 @@ export const mockPosts: Post[] = [
     likes: 35,
   },
   {
-    id: 'post-pc-monitor-1', // New post for new topic
+    id: 'post-pc-monitor-1', 
     topicId: 'topic-pc-monitor',
     author: hardwareGuruUser,
     content: 'Selamlar, 1080p veya 1440p çözünürlükte, yüksek yenileme hızına sahip (144Hz+) ve uygun fiyatlı oyuncu monitörü arıyorum. Önerileriniz nelerdir?',
@@ -846,12 +992,28 @@ export const mockPosts: Post[] = [
     likes: 20,
   },
   {
+    id: 'post-konsol-1-2',
+    topicId: 'topic-konsol-1',
+    author: gamerGodUser,
+    content: 'Red Dead Redemption 1\'i Xbox Series X\'te oynamak harika bir deneyim.',
+    createdAt: new Date(now - 21 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 15,
+  },
+  {
     id: 'post-mobil-1-1',
     topicId: 'topic-mobil-1',
     author: mobileMasterUser,
     content: 'Reklamsız, gerçekten keyif veren mobil oyun önerilerinizi bekliyorum. Tür fark etmez!',
     createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 40,
+  },
+   {
+    id: 'post-mobil-1-2',
+    topicId: 'topic-mobil-1',
+    author: pixelPrincessUser,
+    content: 'Stardew Valley mobil versiyonu harika. Bir de "Monument Valley" serisini kesinlikle öneririm.',
+    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 25,
   },
   {
     id: 'post-retro-1-1',
@@ -862,12 +1024,28 @@ export const mockPosts: Post[] = [
     likes: 25,
   },
   {
+    id: 'post-retro-1-2',
+    topicId: 'topic-retro-1',
+    author: gamerGodUser,
+    content: 'Pac-Man ve Space Invaders! Klasikler asla eskimez.',
+    createdAt: new Date(now - 29 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 18,
+  },
+  {
     id: 'post-gelistirme-1-1',
     topicId: 'topic-gelistirme-1',
     author: modMakerUser,
     content: 'Oyun geliştirmeye yeni başlıyorum. Unity mi Unreal Engine mi daha iyi bir başlangıç olur? Basit bir 2D platform oyunu yapmak istiyorum.',
     createdAt: new Date(now - 35 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 55,
+  },
+  {
+    id: 'post-gelistirme-1-2',
+    topicId: 'topic-gelistirme-1',
+    author: pixelPrincessUser,
+    content: '2D platformer için Unity genellikle daha kullanıcı dostu bir başlangıç noktası olabilir. Çok fazla kaynak ve topluluk desteği var.',
+    createdAt: new Date(now - 33 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 30,
   },
   {
     id: 'post-espor-1-1',
@@ -884,6 +1062,14 @@ export const mockPosts: Post[] = [
     content: 'İddialara göre Rockstar Games, GTA 6 için yeni bir fragman yayınlamaya hazırlanıyor! Detaylar ve söylentiler burada.',
     createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 70,
+  },
+  {
+    id: 'post-haber-1-2',
+    topicId: 'topic-haber-1',
+    author: noobMasterUser,
+    content: 'Umarım bu sefer gerçekten doğrudur! Yıllardır bekliyoruz.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 45,
   },
   {
     id: 'post-rehber-1-1',
@@ -919,12 +1105,28 @@ export const mockPosts: Post[] = [
     likes: 40,
   },
   {
+    id: 'post-valorant-yeni-harita-2',
+    topicId: 'topic-valorant-yeni-harita',
+    author: pixelPrincessUser,
+    content: 'Abyss\'te özellikle orta alan kontrolü çok kritik gibi geldi bana.',
+    createdAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 28,
+  },
+  {
     id: 'post-lol-meta-analizi-1',
     topicId: 'topic-lol-meta-analizi',
     author: strategyKingUser,
     content: 'Son yamadan sonra orta koridorda hangi şampiyonlar öne çıkıyor? Detaylı bir meta analizi ve şampiyon önerileri.',
     createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 35,
+  },
+   {
+    id: 'post-lol-meta-analizi-2',
+    topicId: 'topic-lol-meta-analizi',
+    author: gamerGodUser,
+    content: 'Ahri ve Syndra hala çok güçlü orta koridorda.',
+    createdAt: new Date(now - 13 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 20,
   },
 ];
 
@@ -1221,15 +1423,25 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
   return flattenCategoriesForSelect(allCategories);
 };
 
+
+// Recalculate post counts for all users
+mockUsers.forEach(user => {
+  user.totalPosts = mockPosts.filter(p => p.author.id === user.id).length;
+  user.totalTopics = mockTopics.filter(t => t.author.id === user.id).length;
+});
+
+// Recalculate topic details based on posts
 mockTopics.forEach(topic => {
   const relevantPosts = mockPosts
     .filter(post => post.topicId === topic.id)
     .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); 
 
+  topic.postCount = relevantPosts.length; 
+
   if (relevantPosts.length > 0) {
     const firstPost = relevantPosts[0];
     topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
-    topic.likeCount = firstPost.likes; 
+    topic.likeCount = firstPost.likes || 0; 
 
     const lastReply = relevantPosts[relevantPosts.length - 1]; 
     topic.lastReplyAt = lastReply.createdAt;
@@ -1242,8 +1454,6 @@ mockTopics.forEach(topic => {
     topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
     topic.likeCount = 0; 
   }
-  topic.postCount = relevantPosts.length; 
 });
     
-
     
