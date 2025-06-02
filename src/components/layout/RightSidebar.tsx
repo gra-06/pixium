@@ -24,7 +24,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
   const onlineUsers = mockUsers.slice(0, 5); // Display first 5 users as online
 
   return (
-    <aside className={cn("space-y-6", className)} {...props}>
+    <aside className={cn("flex flex-col space-y-6", className)} {...props}>
       {/* Patron of the Forum */}
       <Card className="bg-card shadow-md">
         <CardHeader className="p-4 pb-2">
@@ -44,7 +44,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
           </p>
           <div className="mt-4 space-y-1.5 text-xs">
              <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
-             <p><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
+             <p className="mt-1"><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
         </CardContent>
       </Card>
@@ -65,8 +65,8 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
                   <AvatarImage src={user.avatarUrl || `https://placehold.co/32x32.png`} alt={user.username} data-ai-hint="avatar gaming" />
                   <AvatarFallback>{user.username.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
-                <div className="min-w-0"> {/* Added min-w-0 to help with truncation */}
-                  <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent truncate block">{user.username}</Link> {/* Added truncate and block */}
+                <div className="min-w-0">
+                  <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent truncate block">{user.username}</Link>
                   <p className="text-xs text-muted-foreground capitalize">{user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}</p>
                 </div>
               </li>
@@ -74,7 +74,8 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
           </ul>
           <Button
             asChild
-            className="w-full mt-4 text-sm bg-input hover:bg-input/80 text-foreground"
+            variant="outline"
+            className="w-full mt-4 text-sm bg-input hover:bg-input/80 text-foreground border-border hover:border-accent"
           >
             <Link href="/users">
               Tüm Kullanıcıları Görüntüle <ChevronRight className="h-4 w-4 ml-1" />
