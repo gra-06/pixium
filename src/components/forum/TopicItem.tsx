@@ -19,7 +19,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
     <Card className="hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden">
       <CardContent className="p-4 flex flex-col sm:flex-row items-start justify-between gap-4">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <IconComponent className={`h-8 w-8 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
+          <IconComponent className={`h-7 w-7 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
           <div className="flex-1 min-w-0">
             <Link href={`/topic/${topic.id}`} className="block">
               <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
@@ -29,8 +29,8 @@ const TopicItem = ({ topic }: TopicItemProps) => {
             <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
               <span>Başlatan:</span>
               <Link href={`/profile/${topic.author.id}`} className="flex items-center gap-1 hover:text-accent">
-                <Avatar className="h-5 w-5">
-                  <AvatarImage src={topic.author.avatarUrl || 'https://placehold.co/20x20.png'} alt={topic.author.username} data-ai-hint="avatar gaming"/>
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src={topic.author.avatarUrl || 'https://placehold.co/24x24.png'} alt={topic.author.username} data-ai-hint="avatar gaming"/>
                   <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <span className="font-medium text-foreground">{topic.author.username}</span>
