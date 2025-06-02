@@ -2,30 +2,30 @@
 'use server';
 
 /**
- * @fileOverview Trend konulara ve kullanıcı ilgi alanlarına göre forum için ilgi çekici istemler öneren bir akış.
+ * @fileOverview Flow that suggests engaging prompts for the forum.
  *
- * - suggestPrompts - Forum için istemler öneren bir fonksiyon.
- * - SuggestPromptsInput - suggestPrompts fonksiyonu için girdi türü.
- * - SuggestPromptsOutput - suggestPrompts fonksiyonu için dönüş türü.
+ * - suggestPrompts - A function that suggests prompts.
+ * - SuggestPromptsInput - The input type for suggestPrompts.
+ * - SuggestPromptsOutput - The return type for suggestPrompts.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'zod'; // Changed from 'genkit'
+import {z} from 'zod';
 
 const SuggestPromptsInputSchema = z.object({
   trendingTopics: z
     .string()
-    .describe('Oyun topluluğundaki trend konuların virgülle ayrılmış listesi.'),
+    .describe('Comma-separated list of trending topics in the gaming community.'),
   userInterests: z
     .string()
-    .describe('Forumdaki kullanıcı ilgi alanlarının virgülle ayrılmış listesi.'),
+    .describe('Comma-separated list of user interests in the forum.'),
 });
 export type SuggestPromptsInput = z.infer<typeof SuggestPromptsInputSchema>;
 
 const SuggestPromptsOutputSchema = z.object({
   prompts: z
     .array(z.string())
-    .describe('Forum için ilgi çekici istem önerilerinden oluşan bir dizi.'),
+    .describe('An array of engaging prompt suggestions for the forum.'),
 });
 export type SuggestPromptsOutput = z.infer<typeof SuggestPromptsOutputSchema>;
 
@@ -37,12 +37,12 @@ const prompt = ai.definePrompt({
   name: 'suggestPromptsPrompt',
   input: {schema: SuggestPromptsInputSchema},
   output: {schema: SuggestPromptsOutputSchema},
-  prompt: `Sen bir forum yöneticisi asistanısın. Trend konulara ve kullanıcı ilgi alanlarına dayanarak, forum için ilgi çekici istemler öner.
+  prompt: `You are a forum assistant. Based on trending topics and user interests, suggest engaging prompts.
 
-Trend Konular: {{{trendingTopics}}}
-Kullanıcı İlgi Alanları: {{{userInterests}}}
+Trending Topics: {{{trendingTopics}}}
+User Interests: {{{userInterests}}}
 
-Forum katılımını teşvik etmek için 5 istem öner:
+Suggest 5 prompts to encourage forum participation:
 
 -`, // Enforce a list format.
 });
