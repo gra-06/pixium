@@ -1,6 +1,6 @@
 
 import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon } from 'lucide-react';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical, Code2, HardDrive, Youtube, Mic2, Feather, Building, Settings2, BarChart3, MessageCircleQuestion, LifeBuoy, Users2, GitFork, PenTool, Server, Newspaper, Briefcase, Columns, Zap as ZapIcon, Palette as PaletteIcon, Award as AwardIcon, MessageCircleQuestion as FeedbackIcon, BookOpen as GuideIcon, Users as KlanIcon, ServerCog, History, Tags, SortAsc, SortDesc, UserSearch, Clock, CheckCircle, AlertTriangle, Car as LucideCarIcon, Smile, Wrench, MessageSquare as ChatIcon, UserCheck, FilePlus2, ThumbsUp, Gift, Eye } from 'lucide-react';
 
 // Helper function to get Car icon if available, else default Gamepad2
 // Check if LucideCarIcon is the actual Car icon, if not, Gamepad2 is a fallback.
@@ -8,8 +8,6 @@ import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCirc
 // Let's assume LucideCarIcon is the intended car icon for now if it exists, otherwise fallback to Gamepad2.
 // Upon checking, lucide-react does have a "Car" icon. Let's use it.
 // If not, Gamepad2 would be the fallback. Let's assume 'CarIcon' from lucide-react.
-// It seems 'CarFront' or 'CarTaxiFront' or just 'Car' might be available.
-// Let's use 'CarIcon' as a placeholder name and try to import 'Car' from lucide-react.
 // It was imported as LucideCarIcon.
 
 const Car = LucideCarIcon || Gamepad2; // Use imported Car icon, fallback to Gamepad2 if it wasn't found (though it should be)
@@ -30,7 +28,9 @@ export const mockUsers: User[] = [
     badges: [
       { id: 'badge1', name: 'Forum Öncüsü', icon: 'Award', description: 'İlk hafta katıldı!' },
       { id: 'badge2', name: 'En İyi Katkıda Bulunan', icon: 'Star', description: 'Geçen ay en yardımcı gönderiler.' },
-      { id: 'badge-problem-solver', name: 'Problem Çözücü', icon: 'CheckCircle', description: '5 kabul edilmiş çözümü var.'}
+      { id: 'badge-problem-solver', name: 'Problem Çözücü', icon: 'CheckCircle', description: '5 kabul edilmiş çözümü var.'},
+      { id: 'badge-arena-fatihi', name: 'Arena Fatihi', icon: 'Trophy', description: 'Bir forum turnuvası kazandı.' },
+      { id: 'badge-gozcu', name: 'Gözcü', icon: 'Eye', description: '5 onaylanmış rapor gönderdi.' },
     ],
     role: 'admin',
     rank: 'Panteon Eliti',
@@ -49,7 +49,9 @@ export const mockUsers: User[] = [
     points: 8500,
     badges: [
         { id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' },
-        { id: 'badge-librarian', name: 'Kütüphaneci', icon: 'BookOpen', description: '3+ onaylanmış rehber yazdı.'}
+        { id: 'badge-librarian', name: 'Kütüphaneci', icon: 'BookOpen', description: '3+ onaylanmış rehber yazdı.'},
+        { id: 'badge-etkinlik-gediklisi', name: 'Etkinlik Gediklisi', icon: 'CalendarDays', description: '3+ forum etkinliğine katıldı.' },
+        { id: 'badge-soz-ustasi', name: 'Söz Ustası', icon: 'PenTool', description: 'İlk 10 mesajını gönderdi.'}
     ],
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
@@ -65,7 +67,10 @@ export const mockUsers: User[] = [
     dataAiHint: 'anonymous avatar',
     description: 'Sadece öğrenmek için buradayım!',
     points: 50,
-    badges: [ { id: 'badge-welcome', name: 'Hoş Geldin!', icon: 'Smile', description: 'Foruma katıldı.'} ],
+    badges: [ 
+        { id: 'badge-welcome', name: 'Hoş Geldin!', icon: 'Smile', description: 'Foruma katıldı.'},
+        { id: 'badge-tam-donanimli', name: 'Tam Donanımlı', icon: 'UserCheck', description: 'Profilini %100 tamamladı.'}
+    ],
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
@@ -73,10 +78,28 @@ export const mockUsers: User[] = [
     totalTopics: 1,
   },
   // Adding more users
-  { id: 'user4', username: 'CyberNinja', points: 2300, badges: [{id: 'badge-active', name: 'Aktif Katılımcı', icon: 'MessageSquare', description: 'Düzenli olarak katkıda bulunuyor.'}], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', totalPosts: 60, totalTopics: 8 },
-  { id: 'user5', username: 'RetroGamer', points: 1800, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 40, totalTopics: 5 },
-  { id: 'user6', username: 'StrategyKing', points: 3500, badges: [{id: 'badge-strategist', name: 'Baş Stratejist', icon: 'Brain', description: 'Derin analizler paylaşıyor.'}], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king', totalPosts: 70, totalTopics: 10 },
-  { id: 'user7', username: 'RPGQueen', points: 4200, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen', totalPosts: 80, totalTopics: 12 },
+  { id: 'user4', username: 'CyberNinja', points: 2300, 
+    badges: [
+        {id: 'badge-active', name: 'Aktif Katılımcı', icon: 'MessageSquare', description: 'Düzenli olarak katkıda bulunuyor.'},
+        {id: 'badge-konu-kasifi', name: 'Konu Kaşifi', icon: 'FilePlus2', description: 'İlk 5 konusunu başlattı.'}
+    ], 
+    role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', totalPosts: 60, totalTopics: 8 },
+  { id: 'user5', username: 'RetroGamer', points: 1800, 
+    badges: [
+        { id: 'badge-tartismaci', name: 'Tartışmacı', icon: 'MessageCircle', description: '50+ yanıt gönderdi.'}
+    ], 
+    role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 40, totalTopics: 5 },
+  { id: 'user6', username: 'StrategyKing', points: 3500, 
+    badges: [
+        {id: 'badge-strategist', name: 'Baş Stratejist', icon: 'Brain', description: 'Derin analizler paylaşıyor.'},
+        {id: 'badge-populer-icerik', name: 'Popüler İçerik', icon: 'ThumbsUp', description: 'Bir gönderisi 20+ beğeni aldı.'}
+    ], 
+    role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king', totalPosts: 70, totalTopics: 10 },
+  { id: 'user7', username: 'RPGQueen', points: 4200, 
+    badges: [
+        {id: 'badge-comert-oy-veren', name: 'Cömert Oy Veren', icon: 'Gift', description: '100+ beğeni verdi.'}
+    ], 
+    role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen', totalPosts: 80, totalTopics: 12 },
   { id: 'user8', username: 'SpeedRunnerX', points: 2900, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SRX', dataAiHint: 'fast motion', totalPosts: 50, totalTopics: 7 },
   { id: 'user9', username: 'IndieDevFan', points: 1500, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 7, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IDF', dataAiHint: 'indie game', totalPosts: 30, totalTopics: 4 },
   { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming', totalPosts: 20, totalTopics: 3 },
