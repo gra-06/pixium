@@ -17,7 +17,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 
   return (
     <Card className="hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden">
-      <CardContent className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <CardContent className="p-4 flex flex-col sm:flex-row items-start justify-between gap-4">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <IconComponent className={`h-8 w-8 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
           <div className="flex-1 min-w-0">
@@ -49,17 +49,17 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           </div>
         </div>
 
-        <div className="flex flex-row sm:flex-col items-end sm:items-center gap-3 sm:gap-1 text-sm text-muted-foreground flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-border sm:pl-4 w-full sm:w-auto">
-           <div className="flex items-center gap-1" title="Cevaplar">
+        <div className="flex flex-col items-start w-full sm:w-[200px] flex-shrink-0 text-sm text-muted-foreground pt-3 sm:pt-0 sm:pl-4 sm:border-l border-border space-y-1.5 mt-3 sm:mt-0 border-t sm:border-t-0">
+           <div className="flex items-center gap-1.5" title="Cevaplar">
             <MessageSquare className="h-4 w-4" />
-            <span>{topic.postCount}</span>
+            <span>{topic.postCount} Cevap</span>
           </div>
-          <div className="flex items-center gap-1" title="Görüntülenme">
+          <div className="flex items-center gap-1.5" title="Görüntülenme">
             <Eye className="h-4 w-4" />
-            <span>{topic.viewCount}</span>
+            <span>{topic.viewCount} Görüntülenme</span>
           </div>
-          <div className="text-xs whitespace-nowrap">
-            Son cevap: {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
+          <div className="text-xs whitespace-nowrap pt-1">
+            <span className="font-medium">Son cevap:</span> {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
           </div>
         </div>
       </CardContent>
