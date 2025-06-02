@@ -4,13 +4,15 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import TopicList from '@/components/forum/TopicList';
-import { searchTopics, getCategories as fetchMockCategories } from '@/lib/placeholder-data'; // Import getCategories
-import type { Topic, Category as CategoryType } from '@/types'; // Import CategoryType
+import { searchTopics, getCategories as fetchMockCategories } from '@/lib/placeholder-data';
+import type { Topic, Category as CategoryType } from '@/types';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { SearchIcon, Loader2, Filter } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card } from '@/components/ui/card';
+
+const ALL_ITEMS_FILTER_VALUE = "_ALL_"; // Constant for the "all" option
 
 // Helper to flatten categories for select dropdown
 const flattenCategoriesForSelect = (categories: CategoryType[], depth = 0): { id: string; name: string; depth: number }[] => {
@@ -35,9 +37,8 @@ export default function SearchPage() {
 
   const [allCategories, setAllCategories] = useState<{ id: string; name: string; depth: number }[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('');
-  const [selectedTag, setSelectedTag] = useState<string>(''); // Example tags
+  const [selectedTag, setSelectedTag] = useState<string>('');
 
-  // Fetch categories for the dropdown
   useEffect(() => {
     const loadCategories = async () => {
       const fetchedCategories = await fetchMockCategories();
@@ -46,24 +47,28 @@ export default function SearchPage() {
     loadCategories();
   }, []);
 
-
-  const performSearch = async (currentQuery: string) => {
-    if (!currentQuery.trim() && !selectedCategory && !selectedTag) {
-      setResults([]);
-      setHasSearched(true);
-      setIsLoading(false); // Ensure loading is false if nothing to search
-      return;
-    }
+  const performSearch = async (currentQuery: string, categoryFilter?: string, tagFilter?: string) => {
     setIsLoading(true);
     setHasSearched(true);
-    // Mock: In a real app, backend would handle filtering by category and tag along with query
-    let searchResults = await searchTopics(currentQuery); 
     
-    if (selectedCategory) {
-      searchResults = searchResults.filter(topic => topic.categoryId === selectedCategory);
+    const effectiveQuery = currentQuery.trim();
+    // Use passed filters if provided, otherwise default to empty string (no filter)
+    const effectiveCategory = categoryFilter || ""; 
+    const effectiveTag = tagFilter || "";
+
+    if (!effectiveQuery && !effectiveCategory && !effectiveTag) {
+      setResults([]);
+      setIsLoading(false);
+      return;
     }
-    if (selectedTag) {
-      searchResults = searchResults.filter(topic => topic.tags?.includes(selectedTag));
+
+    let searchResults = await searchTopics(effectiveQuery); 
+    
+    if (effectiveCategory) {
+      searchResults = searchResults.filter(topic => topic.categoryId === effectiveCategory);
+    }
+    if (effectiveTag) {
+      searchResults = searchResults.filter(topic => topic.tags?.includes(effectiveTag));
     }
 
     setResults(searchResults);
@@ -71,21 +76,43 @@ export default function SearchPage() {
   };
   
   useEffect(() => {
-    // Perform search if initialQuery exists or if filters are applied without a query
     if (initialQuery || selectedCategory || selectedTag) {
-      performSearch(initialQuery);
+      performSearch(initialQuery, selectedCategory, selectedTag);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialQuery]); // Only re-run on initialQuery change from URL, manual search is via submit
+  }, [initialQuery]);
 
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    performSearch(query);
+    performSearch(query, selectedCategory, selectedTag);
   };
 
-  // Mock list of common tags, in a real app these might be dynamically fetched
   const commonTags = ["rehber", "tartışma", "hata", "güncelleme", "öneri", "soru"];
+
+  const handleCategoryChange = (value: string) => {
+    const newCategoryFilter = value === ALL_ITEMS_FILTER_VALUE ? "" : value;
+    setSelectedCategory(newCategoryFilter);
+    performSearch(query, newCategoryFilter, selectedTag);
+  };
+
+  const handleTagChange = (value: string) => {
+    const newTagFilter = value === ALL_ITEMS_FILTER_VALUE ? "" : value;
+    setSelectedTag(newTagFilter);
+    performSearch(query, selectedCategory, newTagFilter);
+  };
+
+  const clearFiltersAndSearch = () => {
+    setQuery('');
+    setSelectedCategory('');
+    setSelectedTag('');
+    // Instead of manually setting results, trigger a search with cleared filters
+    // This ensures consistent behavior, e.g., "no results found" message
+    performSearch("", "", ""); 
+    // Or, if you want to truly reset to pre-search state:
+    // setResults([]);
+    // setHasSearched(false);
+  };
 
 
   return (
@@ -114,12 +141,12 @@ export default function SearchPage() {
             <Filter className="h-5 w-5 mr-2" />
             <span className="font-medium">Filtreler:</span>
           </div>
-          <Select value={selectedCategory} onValueChange={(value) => {setSelectedCategory(value); performSearch(query);}}>
+          <Select value={selectedCategory || ALL_ITEMS_FILTER_VALUE} onValueChange={handleCategoryChange}>
             <SelectTrigger className="w-full sm:w-[200px] bg-input">
               <SelectValue placeholder="Kategoriye Göre" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Tüm Kategoriler</SelectItem>
+              <SelectItem value={ALL_ITEMS_FILTER_VALUE}>Tüm Kategoriler</SelectItem>
               {allCategories.map(cat => (
                 <SelectItem key={cat.id} value={cat.id} style={{ paddingLeft: `${cat.depth * 1.5 + 1}rem` }}>
                   {cat.name}
@@ -127,18 +154,18 @@ export default function SearchPage() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={selectedTag} onValueChange={(value) => {setSelectedTag(value); performSearch(query);}}>
+          <Select value={selectedTag || ALL_ITEMS_FILTER_VALUE} onValueChange={handleTagChange}>
             <SelectTrigger className="w-full sm:w-[180px] bg-input">
               <SelectValue placeholder="Etikete Göre" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Tüm Etiketler</SelectItem>
+              <SelectItem value={ALL_ITEMS_FILTER_VALUE}>Tüm Etiketler</SelectItem>
               {commonTags.map(tag => (
                  <SelectItem key={tag} value={tag}>{tag.charAt(0).toUpperCase() + tag.slice(1)}</SelectItem>
               ))}
             </SelectContent>
           </Select>
-           <Button variant="ghost" onClick={() => { setQuery(''); setSelectedCategory(''); setSelectedTag(''); setResults([]); setHasSearched(false);}} className="text-sm text-muted-foreground hover:text-primary">
+           <Button variant="ghost" onClick={clearFiltersAndSearch} className="text-sm text-muted-foreground hover:text-primary">
             Filtreleri Temizle
           </Button>
         </div>
@@ -161,9 +188,9 @@ export default function SearchPage() {
               {query && (selectedCategory || selectedTag) && `, `}
               {selectedCategory && allCategories.find(c => c.id === selectedCategory) && ` Kategori: `}
               {selectedCategory && allCategories.find(c => c.id === selectedCategory) && <strong className="text-foreground">{allCategories.find(c => c.id === selectedCategory)?.name}</strong>}
-              {selectedCategory && selectedTag && `, `}
+              {(query || selectedCategory) && selectedTag && `, `}
               {selectedTag && ` Etiket: `}
-              {selectedTag && <strong className="text-foreground">{selectedTag}</strong>}
+              {selectedTag && <strong className="text-foreground">{selectedTag.charAt(0).toUpperCase() + selectedTag.slice(1)}</strong>}
             </p>
           }
           {results.length > 0 ? (
@@ -183,3 +210,4 @@ export default function SearchPage() {
     </div>
   );
 }
+

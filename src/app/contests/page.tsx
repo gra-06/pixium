@@ -19,6 +19,12 @@ const TrophyIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+const iconMap: { [key: string]: React.ElementType } = {
+  Award: AwardIcon,
+  Palette: Palette, 
+  Zap: Zap,
+  default: AwardIcon,
+};
 
 function getStatusBadgeVariant(status: Contest['status']): "default" | "secondary" | "destructive" {
   switch (status) {
@@ -62,13 +68,6 @@ function getStatusIcon(status: Contest['status']): React.ElementType {
 
 export default async function ContestsPage() {
   const contests = await getContests();
-
-  const iconMap: { [key: string]: React.ElementType } = {
-    Award: AwardIcon,
-    Palette: Palette, // Ensures Palette from lucide-react is used
-    Zap: Zap,
-    default: AwardIcon,
-  };
 
   return (
     <div className="max-w-4xl mx-auto">
