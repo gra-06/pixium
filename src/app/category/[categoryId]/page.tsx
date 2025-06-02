@@ -40,10 +40,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 export async function generateMetadata({ params }: CategoryPageProps) {
   const category = await getCategoryBySlug(params.categoryId);
   if (!category) {
-    return { title: 'Kategori Bulunamadı' }
+    return { 
+      title: 'Kategori Bulunamadı - Nexus Hub',
+      description: 'Aradığınız kategori bulunamadı.' 
+    };
   }
   return {
     title: `${category.name} - Nexus Hub`,
-    description: `${category.name} kategorisindeki konulara göz atın. ${category.description}`,
+    description: `${category.name} kategorisindeki konulara göz atın. ${category.description || 'Nexus Hub oyun forumunda tartışmalara katılın.'}`,
   };
 }
