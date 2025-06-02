@@ -64,7 +64,7 @@ const Header = () => {
         <div className="flex items-center space-x-2 lg:space-x-4">
           <div className="relative hidden sm:block">
             <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" placeholder="Konu ara..." className="pl-8 w-40 lg:w-64 h-9" 
+            <Input type="search" placeholder="Konu ara..." className="pl-8 w-40 lg:w-64 h-9 bg-input" 
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.currentTarget.value.trim() !== '') {
                   router.push(`/search?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
@@ -131,7 +131,7 @@ const Header = () => {
                 <nav className="flex flex-col space-y-4 mt-6">
                    <div className="relative mb-4">
                       <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input type="search" placeholder="Konu ara..." className="pl-8 w-full h-9" 
+                      <Input type="search" placeholder="Konu ara..." className="pl-8 w-full h-9 bg-input" 
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' && e.currentTarget.value.trim() !== '') {
                             router.push(`/search?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
