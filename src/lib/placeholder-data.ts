@@ -1,5 +1,5 @@
 import type { User, Category, Topic, Post, Badge } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake } from 'lucide-react'; // Added Handshake
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone } from 'lucide-react'; // Added Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone
 
 export const mockUsers: User[] = [
   {
@@ -50,16 +50,45 @@ export const mockCategories: Category[] = [
     icon: MessageSquare,
   },
   {
-    id: 'cat2',
-    name: 'Oyuna Özel Merkezler',
-    description: 'Belirli oyunlar için tartışmalar.',
-    slug: 'oyun-merkezleri',
+    id: 'cat-oyun-turleri',
+    name: 'Oyun Türleri',
+    description: 'Farklı oyun türlerine özel tartışmalar.',
+    slug: 'oyun-turleri',
+    topicCount: 0, // Başlangıç
+    postCount: 0,  // Başlangıç
+    icon: ListTree,
+    subCategories: [
+      { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine strateji ve taktikler.', topicCount: 20, postCount: 150, icon: Brain },
+      { id: 'tur-fps', name: 'FPS Oyunları', slug: 'fps-oyunlari', description: 'Nişancılık ve aksiyon dolu anlar.', topicCount: 35, postCount: 280, icon: Crosshair },
+      { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet.', topicCount: 15, postCount: 120, icon: Goal },
+    ]
+  },
+  {
+    id: 'cat-oyun-platformlari',
+    name: 'Oyun Platformları',
+    description: 'Farklı oyun platformlarına özel topluluklar.',
+    slug: 'oyun-platformlari',
+    topicCount: 0, // Başlangıç
+    postCount: 0,  // Başlangıç
+    icon: Container,
+    subCategories: [
+      { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 50, postCount: 400, icon: Laptop },
+      { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 40, postCount: 350, icon: Gamepad2 },
+      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 25, postCount: 200, icon: Smartphone },
+    ]
+  },
+  {
+    id: 'cat2', // Bu ID'yi koruyalım ama adını "Popüler Oyunlar" olarak değiştirebiliriz
+    name: 'Popüler Oyunlar ve Seriler', // Önceki "Oyuna Özel Merkezler"
+    description: 'Geniş kitlelere hitap eden oyunlar için özel alanlar.',
+    slug: 'populer-oyunlar', // Slug da güncellendi
     topicCount: 5,
     postCount: 25,
-    icon: Gamepad2,
+    icon: Gamepad2, // İkon kalabilir veya daha genel bir şey seçilebilir
     subCategories: [
       { id: 'subcat2-1', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 2, postCount: 10, icon: Target},
       { id: 'subcat2-2', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 3, postCount: 15, icon: Shield},
+      // Buraya daha fazla popüler oyun eklenebilir
     ]
   },
   {
@@ -78,7 +107,7 @@ export const mockCategories: Category[] = [
     slug: 'rehberler',
     topicCount: 75,
     postCount: 600,
-    icon: Brain,
+    icon: Brain, // Strateji ile aynı ikonu kullanıyor, çeşitlendirilebilir
   },
   {
     id: 'cat5',
@@ -136,7 +165,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 1.5 Tartışması',
-    categoryId: 'subcat2-1',
+    categoryId: 'subcat2-1', // Popüler oyunlar alt kategorisi
     author: mockUsers[0],
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
     lastReplyAt: new Date(2024, 4, 11, 11,0,0).toISOString(),
@@ -147,7 +176,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic4',
     title: 'Mystic Realms - Gizli Boss Rehberi',
-    categoryId: 'subcat2-2',
+    categoryId: 'subcat2-2', // Popüler oyunlar alt kategorisi
     author: mockUsers[1],
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
     lastReplyAt: new Date(2024, 3, 7, 18,0,0).toISOString(),
@@ -158,13 +187,24 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic5',
     title: 'PC Toplama Yardımı - RTX 4090 Aşırı Isınıyor',
-    categoryId: 'cat3',
+    categoryId: 'platform-pc', // Artık PC platformu kategorisinde
     author: mockUsers[2],
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 5, 2, 10,0,0).toISOString(),
     postCount: 12,
     viewCount: 90,
     tags: ['pc-toplama', 'donanım', 'rtx4090'],
+  },
+  {
+    id: 'topic6',
+    title: 'En İyi Strateji Oyunu Hangisi?',
+    categoryId: 'tur-strateji', // Strateji oyunları kategorisi
+    author: mockUsers[0],
+    createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
+    lastReplyAt: new Date(2024, 5, 4, 10,0,0).toISOString(),
+    postCount: 18,
+    viewCount: 150,
+    tags: ['strateji', 'tartışma', 'favoriler'],
   }
 ];
 
@@ -226,6 +266,14 @@ export const mockPosts: Post[] = [
     createdAt: new Date(2024, 5, 1, 12, 15, 0).toISOString(),
     likes: 5,
     isSolution: true,
+  },
+  {
+    id: 'post8',
+    topicId: 'topic6',
+    author: mockUsers[1],
+    content: "Bence Age of Empires II hala en iyisi! Ama Civilization VI da saatlerimi aldı.",
+    createdAt: new Date(2024, 5, 3, 14, 0, 0).toISOString(),
+    likes: 7,
   }
 ];
 
