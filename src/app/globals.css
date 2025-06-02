@@ -4,50 +4,50 @@
 
 @layer base {
   :root {
-    --background: 220 40% 8%; /* Very dark, slightly desaturated blue */
-    --foreground: 220 15% 88%; /* Light greyish blue */
+    --background: 220 20% 96%; /* Very light, cool grey */
+    --foreground: 220 10% 25%; /* Dark, soft grey-blue */
 
-    --card: 220 35% 12%; /* Slightly lighter dark blue for cards */
-    --card-foreground: 220 15% 88%;
+    --card: 220 25% 99%; /* Almost white, slightly cooler */
+    --card-foreground: 220 10% 25%;
 
-    --popover: 220 30% 10%; /* Darker popover */
-    --popover-foreground: 220 15% 88%;
+    --popover: 220 20% 97%; /* Similar to card */
+    --popover-foreground: 220 10% 25%;
 
-    --primary: 210 100% 56%; /* Bright Electric Blue */
-    --primary-foreground: 210 100% 15%; /* Dark blue for text on primary, for contrast */
+    --primary: 220 70% 75%; /* Soft, desaturated blue */
+    --primary-foreground: 220 70% 15%; /* Dark blue for text on primary */
 
-    --secondary: 220 25% 25%; /* A muted blue for secondary elements */
-    --secondary-foreground: 220 15% 88%;
+    --secondary: 220 30% 88%; /* Lighter, muted blue-grey */
+    --secondary-foreground: 220 10% 35%;
 
-    --muted: 220 20% 20%; /* Muted backgrounds */
-    --muted-foreground: 220 15% 65%; /* Muted text */
+    --muted: 220 25% 92%; /* Slightly darker muted background */
+    --muted-foreground: 220 10% 55%; /* Muted text */
 
-    --accent: 145 90% 45%; /* Vibrant Neon Green */
-    --accent-foreground: 145 100% 10%; /* Dark Green for text on accent */
+    --accent: 30 100% 82%; /* Pastel Apricot/Peach */
+    --accent-foreground: 30 100% 20%; /* Dark brown/red for contrast on peach */
 
-    --destructive: 0 70% 55%; /* A standard red for destructive actions */
+    --destructive: 0 70% 60%; /* A standard red for destructive actions */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 25% 18%; /* Subtle border */
-    --input: 220 25% 14%; /* Input background */
-    --ring: 145 90% 50%; /* Accent for rings, slightly brighter accent green */
+    --border: 220 20% 88%; /* Light grey border */
+    --input: 220 20% 94%; /* Input background, slightly off-white */
+    --ring: 30 100% 75%; /* Accent for rings, slightly darker peach */
 
     --radius: 0.5rem;
 
     --chart-1: hsl(var(--primary));
     --chart-2: hsl(var(--accent));
-    --chart-3: 210 70% 65%; /* Lighter Primary */
-    --chart-4: 145 70% 60%; /* Lighter Accent Green */
-    --chart-5: 210 50% 75%; /* Even Lighter Primary */
+    --chart-3: 220 60% 80%; /* Lighter Primary */
+    --chart-4: 30 90% 88%; /* Lighter Accent Peach */
+    --chart-5: 220 50% 85%; /* Even Lighter Primary */
     
     /* Sidebar specific theming */
-    --sidebar-background: 220 38% 10%; 
-    --sidebar-foreground: 220 15% 80%; 
+    --sidebar-background: 220 22% 94%; /* Slightly darker than main bg */
+    --sidebar-foreground: 220 10% 30%; 
     --sidebar-primary: hsl(var(--primary));
     --sidebar-primary-foreground: hsl(var(--primary-foreground));
-    --sidebar-accent: 220 30% 18%; 
-    --sidebar-accent-foreground: 145 80% 85%; /* Light green for text on dark blue sidebar accent */
-    --sidebar-border: 220 25% 15%;
+    --sidebar-accent: 220 30% 90%;  /* Lighter muted blue for hover bg */
+    --sidebar-accent-foreground: hsl(var(--accent)); /* Pastel peach for text on hover */
+    --sidebar-border: 220 20% 85%;
     --sidebar-ring: hsl(var(--ring));
   }
 }
