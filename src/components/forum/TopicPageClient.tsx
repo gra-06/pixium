@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import PostList from '@/components/forum/PostList';
 import ReplyForm from '@/components/forum/ReplyForm';
 import { getTopicById, getPostsByTopicId, getFlattenedCategoriesForMoveDialog } from '@/lib/placeholder-data';
@@ -30,10 +30,10 @@ import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface TopicPageClientProps {
-  params: { topicId: string };
+  topicId: string; // topicId'yi doğrudan prop olarak alıyoruz
 }
 
-export default function TopicPageClient({ params }: TopicPageClientProps) {
+export default function TopicPageClient({ topicId }: TopicPageClientProps) {
   const [topic, setTopic] = useState<Topic | undefined>(undefined);
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -46,69 +46,69 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   const [selectedCategoryForMove, setSelectedCategoryForMove] = useState<string>('');
   const [currentUrl, setCurrentUrl] = useState('');
 
+  const fetchData = useCallback(async (currentTopicId: string) => {
+    console.log(`[DEBUG TopicPageClient fetchData] Attempting to fetch topic with ID: ${currentTopicId}`);
+    setIsLoading(true);
+    try {
+      const topicData = await getTopicById(currentTopicId);
+      console.log(`[DEBUG TopicPageClient fetchData] Topic data received: `, topicData ? JSON.stringify(topicData) : 'undefined');
+
+      if (!topicData) {
+        console.error(`[DEBUG TopicPageClient fetchData] getTopicById returned undefined for ID: ${currentTopicId}`);
+        toast({
+          title: "Veri Yükleme Hatası (İstemci)",
+          description: `Konu verisi (ID: ${currentTopicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
+          variant: "destructive",
+          duration: 10000,
+        });
+        setTopic(undefined);
+        setPosts([]);
+        setIsLoading(false);
+        return;
+      }
+      setTopic(topicData);
+
+      const postsData = await getPostsByTopicId(topicData.id);
+      setPosts(postsData);
+      
+      const fetchedCategories = await getFlattenedCategoriesForMoveDialog();
+      setAllCategories(fetchedCategories);
+
+    } catch (error) {
+      console.error("Konu verileri çekilirken hata:", error);
+      toast({
+        title: "Veri Yüklenemedi",
+        description: "Konu veya kategori verileri yüklenirken bir hata oluştu.",
+        variant: "destructive",
+      });
+    }
+    setIsLoading(false);
+  }, [toast]); // toast bağımlılığını koruyoruz, fetchData içinde kullanılıyor.
+
   useEffect(() => {
-    console.log(`[DEBUG TopicPageClient useEffect] Running with params.topicId: ${params?.topicId}`);
+    console.log(`[DEBUG TopicPageClient useEffect] Running with direct topicId prop: ${topicId}`);
+
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
     }
 
-    async function fetchData(currentTopicId: string) {
-      console.log(`[DEBUG TopicPageClient fetchData] Attempting to fetch topic with ID: ${currentTopicId}`);
-      setIsLoading(true);
-      try {
-        const topicData = await getTopicById(currentTopicId);
-        console.log(`[DEBUG TopicPageClient fetchData] Topic data received: `, topicData);
-
-        if (!topicData) {
-          console.error(`[TopicPageClient fetchData] getTopicById returned undefined for ID: ${currentTopicId}`);
-          toast({
-            title: "Veri Yükleme Hatası (İstemci)",
-            description: `Konu verisi (ID: ${currentTopicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
-            variant: "destructive",
-            duration: 10000,
-          });
-          setTopic(undefined);
-          setPosts([]);
-          setIsLoading(false);
-          return;
-        }
-        setTopic(topicData);
-
-        if (topicData) {
-          const postsData = await getPostsByTopicId(topicData.id);
-          setPosts(postsData);
-        } else {
-          setPosts([]);
-        }
-        
-        const fetchedCategories = await getFlattenedCategoriesForMoveDialog();
-        setAllCategories(fetchedCategories);
-
-      } catch (error) {
-        console.error("Konu verileri çekilirken hata:", error);
-        toast({
-          title: "Veri Yüklenemedi",
-          description: "Konu veya kategori verileri yüklenirken bir hata oluştu.",
-          variant: "destructive",
-        });
-      }
-      setIsLoading(false);
-    }
-
-    if (params && typeof params.topicId === 'string' && params.topicId.trim() !== '') {
-      fetchData(params.topicId);
+    // Doğrudan gelen topicId prop'unu kontrol ediyoruz
+    if (topicId && typeof topicId === 'string' && topicId.trim() !== '') {
+      console.log(`[DEBUG TopicPageClient useEffect] Condition PASSED for direct topicId. Calling fetchData with: ${topicId}`);
+      fetchData(topicId);
     } else {
-      console.warn(`[TopicPageClient useEffect] Invalid topicId. params:`, params);
+      console.warn(`[DEBUG TopicPageClient useEffect] Condition FAILED for direct topicId. Received: '${topicId}'.`);
       toast({
-        title: "Geçersiz Konu Erişimi",
-        description: "Konu ID'si bulunamadığından içerik yüklenemiyor. Lütfen geçerli bir konu bağlantısı kullanın.",
+        title: "Geçersiz Konu Erişimi (Direct Prop)",
+        description: "Konu ID'si (direct prop) bulunamadığından içerik yüklenemiyor. Lütfen geçerli bir konu bağlantısı kullanın.",
         variant: "destructive",
       });
       setIsLoading(false);
       setTopic(undefined);
       setPosts([]);
     }
-  }, [params, toast]); // params dependency might be better as params.topicId if params itself is stable
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topicId, fetchData]); // fetchData'yı da bağımlılıklara ekledik, çünkü useCallback ile tanımlı.
 
   const handleQuote = (text: string) => {
     setQuotedTextForReply(text);
@@ -207,17 +207,17 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   }
 
   if (!isLoading && !topic) {
-    return <p className="text-center text-destructive py-10">Konu bulunamadı veya yüklenirken bir sorun oluştu.</p>;
+    // Bu blok, fetchData'dan sonra topic hala undefined ise veya ilk kontrolde topicId geçersizse tetiklenir.
+    // Toast mesajı zaten useEffect içinde gösteriliyor eğer topicId baştan geçersizse.
+    // Eğer fetchData sonrası topic bulunamazsa, oradaki toast daha spesifik olacaktır.
+    return <p className="text-center text-destructive py-10">Konu yüklenemedi. Lütfen bağlantıyı kontrol edin veya daha sonra tekrar deneyin.</p>;
   }
   
-  // Bu kontrolü !isLoading && !topic bloğundan sonraya taşıdık.
-  // isLoading false ve topic var ama topic.author yoksa bu mesaj gösterilecek.
   if (topic && (!topic.author || typeof topic.author.id === 'undefined')) {
     console.error("[TopicPageClient] Invalid topic data after load: topic.author or topic.author.id is missing.", topic);
     return <p className="text-center text-destructive py-10">Konu verileri eksik veya hatalı. Yazar bilgisi bulunamıyor.</p>;
   }
   
-  // topic! kullanımı, yukarıdaki kontrollerden sonra topic'in tanımsız olmayacağını varsayar.
   const canManageTopic = currentUser && (currentUser.role === 'admin' || currentUser.role === 'moderator');
 
   return (
@@ -281,7 +281,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
 
       <PostList
         posts={posts}
-        topicAuthorId={topic!.author.id} // topic kesinleştiği için topic! kullanımı
+        topicAuthorId={topic!.author.id}
         topicTitle={topic!.title} 
         topicTags={topic!.tags}   
         onQuote={handleQuote}

@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
 
 export default async function TopicPage({ params }: TopicPageProps) {
   // Server Component, TopicPageClient'ı render eder.
-  // Gerekirse burada TopicPageClient'a ek props'lar da geçilebilir.
+  // topicId'yi doğrudan prop olarak geçiriyoruz.
   return (
-    <div className="container mx-auto px-4 py-8"> {/* Added container here */}
-      <TopicPageClient params={params} />
+    <div className="container mx-auto px-4 py-8">
+      <TopicPageClient topicId={params.topicId} />
     </div>
   );
 }
