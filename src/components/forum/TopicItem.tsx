@@ -15,36 +15,49 @@ interface TopicItemProps {
 
 const TopicItem = ({ topic }: TopicItemProps) => {
   const iconColor = topic.isPinned ? 'text-accent' : topic.isLocked ? 'text-destructive' : 'text-primary';
-
   let StatusIcon = null;
   if (topic.isPinned) StatusIcon = Pin;
   else if (topic.isLocked) StatusIcon = Lock;
 
   return (
     <Card className={cn(
-      "relative group overflow-hidden bg-card shadow-md border border-border/30 transition-all duration-300 ease-in-out",
-      // Removed hover styles from here, will be handled by the animated border
-      topic.isFeatured && "border-2 border-accent shadow-accent/25"
+      "relative group overflow-hidden shadow-md transition-all duration-300 ease-in-out",
+      "border-0", // Remove default Card border to let animated div be the border
+      topic.isFeatured && "ring-2 ring-offset-2 ring-offset-card ring-yellow-500" // isFeatured uses ring, which is fine
     )}>
-      <div className="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-primary via-accent to-secondary opacity-0 group-hover:opacity-75 transition-opacity duration-300 group-hover:animate-background-pan blur-sm z-[-1]" style={{ backgroundSize: '400% 400%' }}></div>
-      <div className="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-primary via-accent to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:animate-background-pan z-[-1]" style={{ backgroundSize: '200% 200%', filter: 'blur(0px)' }}></div>
+      {/* Animated Border Layer - Placed behind CardContent */}
+      {!topic.isFeatured && ( // Apply only if not featured, as featured has a ring
+        <div
+          className={cn(
+            "absolute -inset-px rounded-lg", // -inset-px for a 1px border effect. Card itself needs rounded-lg.
+            "bg-gradient-to-r from-primary via-accent to-secondary",
+            "opacity-0 group-hover:opacity-100 transition-opacity duration-300",
+            "group-hover:animate-background-pan",
+            "z-[-1]" // Ensure it's behind the CardContent
+          )}
+          style={{ backgroundSize: '200% auto' }} // Correct size for the background-pan animation
+        />
+      )}
       
-      {/* Ensure CardContent has its own background to sit on top of the animated border glow */}
-      <CardContent className="relative bg-card p-3 flex flex-row gap-3 rounded-[calc(var(--radius)-1px)]"> {/* Slightly smaller rounding for content to ensure border is visible */}
+      <CardContent className={cn(
+        "relative bg-card p-2.5 sm:p-3 flex flex-row gap-2.5 sm:gap-3",
+        "rounded-lg" // Match Card's rounding. If -inset-px is used, content rounding needs to be slightly less to reveal border.
+                     // Let's use rounded-lg on content, and if Card is also rounded-lg, the -inset-px makes the border.
+      )}>
         {/* Author Avatar - Left Side */}
         <Link href={`/profile/${topic.author.id}`} className="flex-shrink-0 mt-0.5">
-          <Avatar className="h-10 w-10 border-2 border-transparent hover:border-primary transition-colors">
+          <Avatar className="h-9 w-9 sm:h-10 sm:w-10 border-2 border-transparent hover:border-primary transition-colors">
             <AvatarImage src={topic.author.avatarUrl || `https://placehold.co/40x40.png`} alt={topic.author.username} data-ai-hint="avatar gaming"/>
             <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
           </Avatar>
         </Link>
 
         {/* Main Content - Middle */}
-        <div className="flex-1 min-w-0 space-y-1">
+        <div className="flex-1 min-w-0 space-y-0.5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
             <Link href={`/topic/${topic.id}`} className="block min-w-0 group/title">
-              <h3 className="font-headline text-md font-semibold text-foreground group-hover/title:text-primary transition-colors break-words" title={topic.title}>
-                {StatusIcon && <StatusIcon className={cn("inline h-3.5 w-3.5 mr-1 align-middle -mt-0.5", iconColor)} />}
+              <h3 className="font-headline text-sm sm:text-base font-semibold text-foreground group-hover/title:text-primary transition-colors break-words" title={topic.title}>
+                {StatusIcon && <StatusIcon className={cn("inline h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1 align-middle -mt-0.5", iconColor)} />}
                 {topic.title}
               </h3>
             </Link>
@@ -65,21 +78,21 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 
           {topic.firstPostSnippet && (
             <Link href={`/topic/${topic.id}`} className="block">
-              <p className="text-xs text-foreground/80 line-clamp-2 break-words">
+              <p className="text-xs text-foreground/80 line-clamp-1 sm:line-clamp-2 break-words">
                 {topic.firstPostSnippet}
               </p>
             </Link>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs mt-1.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs mt-1">
             {topic.likeCount !== undefined && (
               <div className="flex items-center text-muted-foreground" title="Beğeniler">
-                <ThumbsUp className="h-3.5 w-3.5 mr-0.5 text-blue-500" />
+                <ThumbsUp className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-0.5 text-primary" /> 
                 <span>{topic.likeCount}</span>
               </div>
             )}
             <div className="flex items-center text-muted-foreground" title="Yorumlar">
-              <MessageSquare className="h-3.5 w-3.5 mr-0.5 text-green-500" />
+              <MessageSquare className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-0.5 text-green-500" />
               <span>{topic.postCount}</span>
             </div>
             {topic.tags && topic.tags.length > 0 && (
@@ -104,11 +117,11 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           </div>
           
           {/* Last Reply Info */}
-          {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && (
-            <div className="mt-2 pt-2 border-t border-border/30 flex items-center gap-1.5 text-xs text-muted-foreground">
+          {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && topic.lastReplyAuthorAvatarUrl && (
+            <div className="mt-1.5 pt-1.5 border-t border-border/20 flex items-center gap-1.5 text-xs text-muted-foreground">
               <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
-                <Avatar className="h-5 w-5">
-                  <AvatarImage src={topic.lastReplyAuthorAvatarUrl || `https://placehold.co/20x20.png`} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
+                <Avatar className="h-4 w-4 sm:h-5 sm:w-5">
+                  <AvatarImage src={topic.lastReplyAuthorAvatarUrl} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
                   <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
                 </Avatar>
               </Link>
@@ -130,4 +143,3 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 };
 
 export default TopicItem;
-
