@@ -4,12 +4,12 @@
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import RightSidebar from '@/components/layout/RightSidebar';
 import TopicList from '@/components/forum/TopicList';
-import { mockTopics, getFeaturedTopics, mockUsers } from '@/lib/placeholder-data'; // Import getFeaturedTopics
-import type { Topic, User } from '@/types';
+import { mockTopics, getFeaturedTopics, mockUsers, getCategories } from '@/lib/placeholder-data'; // Import getCategories
+import type { Topic, User, Category } from '@/types'; // Import Category
 import { Button } from '@/components/ui/button';
 import { ChevronDown, Star, MessageCircle } from 'lucide-react'; // Import Star & MessageCircle
 import Link from 'next/link';
-import SidebarCategoryList from '@/components/layout/SidebarCategoryList'; 
+// Removed: import SidebarCategoryList from '@/components/layout/SidebarCategoryList'; 
 import { useToast } from '@/hooks/use-toast'; // Import useToast
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'; // Import Avatar components
 import React from 'react'; // Import React for JSX
@@ -24,20 +24,29 @@ export default function HomePage() {
   const { toast } = useToast(); // Initialize useToast
   const [feedTopics, setFeedTopics] = React.useState<Topic[]>([]);
   const [featuredTopics, setFeaturedTopics] = React.useState<Topic[]>([]);
+  const [categories, setCategories] = React.useState<Category[]>([]); // ADDED categories state
   const [isLoading, setIsLoading] = React.useState(true);
+  const [isLoadingCategories, setIsLoadingCategories] = React.useState(true); // ADDED categories loading state
+
 
   React.useEffect(() => {
-    async function loadTopics() {
+    async function loadData() { // Renamed to loadData
       setIsLoading(true);
-      const [feed, featured] = await Promise.all([
+      setIsLoadingCategories(true); // Set category loading true
+
+      const [feed, featured, fetchedCategories] = await Promise.all([
         getFeedTopics(),
-        getFeaturedTopics()
+        getFeaturedTopics(),
+        getCategories() // Fetch categories
       ]);
       setFeedTopics(feed);
       setFeaturedTopics(featured);
+      setCategories(fetchedCategories); // Set categories state
+
       setIsLoading(false);
+      setIsLoadingCategories(false); // Set category loading false
     }
-    loadTopics();
+    loadData();
   }, []);
 
   const simulateNewMessage = () => {
@@ -62,7 +71,7 @@ export default function HomePage() {
     });
   };
 
-  if (isLoading) {
+  if (isLoading || isLoadingCategories) { // Check both loading states
     // Optional: Add a loading skeleton here
     return (
       <div className="container mx-auto px-4 py-8 text-center">
@@ -82,7 +91,8 @@ export default function HomePage() {
       <div className="flex flex-col lg:flex-row gap-6 lg:items-start">
         <LeftSidebar 
           className="lg:w-[280px] xl:w-[300px] shrink-0 hidden lg:flex" 
-          categoryListSlot={<SidebarCategoryList />}
+          // categoryListSlot={<SidebarCategoryList />} // REMOVED
+          categories={categories} // ADDED categories prop
         />
         
         <main className="flex-1 min-w-0 space-y-6">

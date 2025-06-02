@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { ComponentProps } from 'react';
@@ -6,12 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Search, MessageSquareText, Edit3 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import SidebarCategoryList from './SidebarCategoryList'; // Import SidebarCategoryList
+import type { Category } from '@/types'; // Import Category type
 
 interface LeftSidebarProps extends ComponentProps<'aside'> {
-  categoryListSlot: React.ReactNode;
+  // categoryListSlot: React.ReactNode; // REMOVED
+  categories: Category[]; // ADDED categories prop
 }
 
-export default function LeftSidebar({ className, categoryListSlot, ...props }: LeftSidebarProps) {
+export default function LeftSidebar({ className, categories, ...props }: LeftSidebarProps) {
   const currentUser = useCurrentUser();
 
   const buttonLink = currentUser ? "/topic/create" : "/login";
@@ -38,7 +42,8 @@ export default function LeftSidebar({ className, categoryListSlot, ...props }: L
       </Link>
       
       <div className="flex-grow overflow-y-auto -mr-2 pr-2"> {/* Negative margin for scrollbar aesthetics */}
-         {categoryListSlot}
+         {/* {categoryListSlot} REMOVED */}
+         <SidebarCategoryList categories={categories} /> {/* ADDED direct rendering */}
       </div>
     </aside>
   );

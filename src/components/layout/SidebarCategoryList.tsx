@@ -2,11 +2,11 @@
 
 import type { Category } from '@/types';
 import Link from 'next/link';
-import { getCategories } from '@/lib/placeholder-data'; // To fetch categories
+// Removed: import { getCategories } from '@/lib/placeholder-data'; // To fetch categories
 
 interface SidebarCategoryListProps {
   categories: Category[];
-  currentLevel?: number;
+  // currentLevel?: number; // This seems unused in the provided code for SidebarCategoryList
 }
 
 const CategoryItemDisplay = ({ category, level }: { category: Category; level: number }) => {
@@ -37,8 +37,8 @@ const CategoryItemDisplay = ({ category, level }: { category: Category; level: n
   );
 };
 
-export default async function SidebarCategoryList() {
-  const categories: Category[] = await getCategories();
+export default function SidebarCategoryList({ categories }: SidebarCategoryListProps) {
+  // const categories: Category[] = await getCategories(); // REMOVED
 
   if (!categories || categories.length === 0) {
     return <p className="px-3 text-sm text-muted-foreground">Kategori bulunamadı.</p>;
