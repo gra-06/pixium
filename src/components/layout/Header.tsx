@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy } from 'lucide-react';
+import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -53,6 +53,7 @@ const Header = () => {
 
   const adminNavItems: NavItem[] = [
      { href: '/admin/prompt-suggestions', label: 'AI İstemleri', icon: Sparkles, adminRequired: true },
+     { href: '/admin/users', label: 'Kullanıcı Yönetimi', icon: UserCog, adminRequired: true }, // Added User Management
   ];
 
   const allNavItems = currentUser?.role === 'admin' ? [...baseNavItems, ...otherNavItems, ...adminNavItems] : [...baseNavItems, ...otherNavItems];
@@ -153,12 +154,22 @@ const Header = () => {
                   </Link>
                 </DropdownMenuItem>
                 {currentUser.role === 'admin' && (
-                   <DropdownMenuItem asChild>
-                     <Link href="/admin/prompt-suggestions" className="cursor-pointer">
-                       <Sparkles className="mr-2 h-4 w-4" />
-                       <span>AI İstemleri</span>
-                     </Link>
-                   </DropdownMenuItem>
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5">Admin Paneli</DropdownMenuLabel>
+                    <DropdownMenuItem asChild>
+                      <Link href="/admin/prompt-suggestions" className="cursor-pointer">
+                        <Sparkles className="mr-2 h-4 w-4" />
+                        <span>AI İstemleri</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/admin/users" className="cursor-pointer">
+                        <UserCog className="mr-2 h-4 w-4" />
+                        <span>Kullanıcı Yönetimi</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
                 )}
                 <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive-foreground focus:bg-destructive">
                   <LogOut className="mr-2 h-4 w-4" />
@@ -221,3 +232,4 @@ const Header = () => {
 };
 
 export default Header;
+
