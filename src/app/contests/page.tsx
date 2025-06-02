@@ -6,6 +6,8 @@ import { CalendarDays, Award as AwardIcon, Zap, Palette, AlertTriangle, CheckCir
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 // Dummy icon for Trophy if not available in lucide-react or to ensure it's always defined
 const TrophyIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -89,6 +91,7 @@ export default async function ContestsPage() {
         {contests.map((contest) => {
           const ContestIcon = contest.icon && typeof contest.icon !== 'string' ? contest.icon : (contest.icon && typeof contest.icon === 'string' && iconMap[contest.icon]) ? iconMap[contest.icon] : iconMap.default;
           const StatusIcon = getStatusIcon(contest.status);
+          const isActive = contest.status === 'active';
           return (
             <Card key={contest.id} className="bg-card shadow-lg hover:shadow-accent/20 transition-shadow duration-300 flex flex-col">
               <CardHeader>
@@ -115,9 +118,17 @@ export default async function ContestsPage() {
                 </div>
               </CardContent>
               <CardFooter>
-                 <button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-2 px-4 rounded-md text-sm font-medium disabled:opacity-50" disabled={contest.status !== 'active'}>
-                    {contest.status === 'active' ? 'Şimdi Katıl!' : contest.status === 'upcoming' ? 'Yakında Başlıyor' : 'Yarışma Sona Erdi'}
-                </button>
+                 {isActive ? (
+                    <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium">
+                      <Link href={`/topic/create?contestTitle=${encodeURIComponent(contest.title)}`}>
+                        Şimdi Katıl!
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium" disabled>
+                      {contest.status === 'upcoming' ? 'Yakında Başlıyor' : 'Yarışma Sona Erdi'}
+                    </Button>
+                  )}
               </CardFooter>
             </Card>
           );

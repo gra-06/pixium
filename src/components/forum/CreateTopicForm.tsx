@@ -27,9 +27,10 @@ type TopicFormValues = z.infer<typeof topicSchema>;
 interface CreateTopicFormProps {
   categories: { id: string; name: string; depth: number }[];
   initialCategoryId?: string;
+  initialTitle?: string; // Added to accept initialTitle
 }
 
-const CreateTopicForm = ({ categories, initialCategoryId }: CreateTopicFormProps) => {
+const CreateTopicForm = ({ categories, initialCategoryId, initialTitle }: CreateTopicFormProps) => {
   const { toast } = useToast();
   const router = useRouter();
   const currentUser = useCurrentUser();
@@ -38,7 +39,7 @@ const CreateTopicForm = ({ categories, initialCategoryId }: CreateTopicFormProps
   const form = useForm<TopicFormValues>({
     resolver: zodResolver(topicSchema),
     defaultValues: {
-      title: '',
+      title: initialTitle || '', // Use initialTitle if provided
       categoryId: initialCategoryId || '',
       content: '',
       tags: [],

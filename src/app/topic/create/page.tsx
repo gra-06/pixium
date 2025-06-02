@@ -5,10 +5,14 @@ import type { Category } from '@/types';
 export default async function CreateTopicPage({
   searchParams,
 }: {
-  searchParams?: { categoryId?: string };
+  searchParams?: { 
+    categoryId?: string;
+    contestTitle?: string; // Added to accept contestTitle from query
+  };
 }) {
   const categories = await getCategories();
   const initialCategoryId = searchParams?.categoryId;
+  const initialTitle = searchParams?.contestTitle;
 
   // Flatten categories for the select dropdown, including subcategories
   const flattenedCategories: { id: string; name: string; depth: number }[] = [];
@@ -28,7 +32,11 @@ export default async function CreateTopicPage({
         <h1 className="text-4xl font-headline text-primary">Yeni Konu Oluştur</h1>
         <p className="text-muted-foreground mt-2">Düşüncelerinizi paylaşın, soru sorun veya bir tartışma başlatın.</p>
       </header>
-      <CreateTopicForm categories={flattenedCategories} initialCategoryId={initialCategoryId} />
+      <CreateTopicForm 
+        categories={flattenedCategories} 
+        initialCategoryId={initialCategoryId}
+        initialTitle={initialTitle} // Pass initialTitle to the form
+      />
     </div>
   );
 }
