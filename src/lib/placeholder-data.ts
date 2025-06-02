@@ -369,11 +369,11 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic-debug-test',
     title: 'Hata Ayıklama Test Konusu - Lütfen Bu Konuya Girin',
-    categoryId: 'cat-genel',
-    author: userDebugger,
-    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
-    postCount: 0, // Recalculated
+    categoryId: 'cat-genel', // Bu kategori mockCategories'de tanımlı olmalı
+    author: userDebugger, // Bu kullanıcı mockUsers'da tanımlı olmalı
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 saat önce
+    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 dakika önce
+    postCount: 0, // Yeniden hesaplanacak
     viewCount: 5,
     tags: ['test', 'debug', 'görünürlük'],
     isFeatured: true,
@@ -381,11 +381,11 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic-test-main-1',
     title: 'Ana Test Kategorisi Deneme Konusu 1',
-    categoryId: 'cat-test-main',
-    author: userDebugger,
-    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
-    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    postCount: 0, // Recalculated
+    categoryId: 'cat-test-main', // Bu kategori mockCategories'de tanımlı olmalı
+    author: userDebugger, // Bu kullanıcı mockUsers'da tanımlı olmalı
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 saat önce
+    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 saat önce
+    postCount: 0, // Yeniden hesaplanacak
     viewCount: 15,
     tags: ['test', 'ana-kategori', 'deneme'],
     isFeatured: true,
@@ -393,13 +393,35 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic-test-sub1-1',
     title: 'Test Alt Kategori 1 İçin Konu',
-    categoryId: 'cat-test-sub1',
-    author: reviewerUser,
-    createdAt: new Date(now - 3 * 60 * 60 * 1000).toISOString(), // 3 hours ago
-    lastReplyAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
-    postCount: 0, // Recalculated
+    categoryId: 'cat-test-sub1', // Bu kategori mockCategories'de tanımlı olmalı
+    author: reviewerUser, // Bu kullanıcı mockUsers'da tanımlı olmalı
+    createdAt: new Date(now - 3 * 60 * 60 * 1000).toISOString(), // 3 saat önce
+    lastReplyAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 saat önce
+    postCount: 0, // Yeniden hesaplanacak
     viewCount: 8,
     tags: ['test', 'alt-kategori', 'sub1'],
+  },
+  {
+    id: 'topic-test-sub2-1',
+    title: 'Test Alt Kategori 2 İçin Konu',
+    categoryId: 'cat-test-sub2', // Bu kategori mockCategories'de tanımlı olmalı
+    author: userDebugger,
+    createdAt: new Date(now - 4 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 3 * 30 * 60 * 1000).toISOString(),
+    postCount: 0,
+    viewCount: 3,
+    tags: ['test', 'alt-kategori', 'sub2'],
+  },
+  {
+    id: 'topic-test-independent-1',
+    title: 'Bağımsız Kategori Test Konusu',
+    categoryId: 'cat-test-independent', // Bu kategori mockCategories'de tanımlı olmalı
+    author: reviewerUser,
+    createdAt: new Date(now - 5 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 4 * 30 * 60 * 1000).toISOString(),
+    postCount: 0,
+    viewCount: 7,
+    tags: ['test', 'bağımsız'],
   },
   {
     id: 'topic1',
@@ -466,6 +488,106 @@ export const mockTopics: Topic[] = [
     lastReplyAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
     postCount: 0, // Recalculated
     viewCount: 750, tags: ['rehber', 'boss', 'strateji', 'zor oyun'],
+  },
+  {
+    id: 'topic-aksiyon-1',
+    title: "En İyi Aksiyon & Macera Oyunları Hangileri?",
+    categoryId: 'tur-aksiyon-macera',
+    author: gamerGodUser,
+    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 120, tags: ["aksiyon", "macera", "en iyiler"],
+  },
+  {
+    id: 'topic-rpg-1',
+    title: "Unutulmaz RPG Karakterleri ve Hikayeleri",
+    categoryId: 'tur-rpg',
+    author: pixelPrincessUser,
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 95, tags: ["rpg", "karakterler", "hikaye"],
+  },
+  {
+    id: 'topic-strateji-1',
+    title: "Strateji Oyunlarında Uzun Vadeli Planlama",
+    categoryId: 'tur-strateji',
+    author: strategyKingUser,
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000 - 10000).toISOString(),
+    postCount: 0, viewCount: 70, tags: ["strateji", "taktik", "planlama"],
+  },
+  {
+    id: 'topic-konsol-1',
+    title: "Yeni Nesil Konsollarda Geriye Uyumluluk Deneyimleri",
+    categoryId: 'platform-konsol',
+    author: gamerGodUser,
+    createdAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 150, tags: ["konsol", "ps5", "xbox", "geriye uyumluluk"],
+  },
+  {
+    id: 'topic-mobil-1',
+    title: "Bağımlılık Yapan Mobil Oyunlar (Reklamsız!)",
+    categoryId: 'platform-mobil',
+    author: mobileMasterUser,
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 12 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 200, tags: ["mobil", "oyun", "bağımlılık", "reklamsız"],
+  },
+  {
+    id: 'topic-retro-1',
+    title: "Çocukluğumuzun Efsane Atari Oyunları",
+    categoryId: 'cat-retro',
+    author: retroGamerUser,
+    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 80, tags: ["retro", "atari", "nostalji"],
+  },
+  {
+    id: 'topic-gelistirme-1',
+    title: "Oyun Geliştirmeye Yeni Başlayanlar İçin Kaynaklar",
+    categoryId: 'cat-oyun-gelistirme',
+    author: modMakerUser,
+    createdAt: new Date(now - 8 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 110, tags: ["oyun geliştirme", "başlangıç", "kaynaklar"],
+  },
+  {
+    id: 'topic-espor-1',
+    title: "Türkiye E-Spor Sahnesindeki Gelişmeler",
+    categoryId: 'cat-espor',
+    author: eSportsNutUser,
+    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 8 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 130, tags: ["espor", "türkiye", "turnuva"],
+  },
+  {
+    id: 'topic-haber-1',
+    title: "Yeni Çıkacak Büyük Bir Oyunun Sızıntıları!",
+    categoryId: 'cat-oyun-haberleri',
+    author: storySeekerUser,
+    createdAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 300, tags: ["sızıntı", "oyun haberi", "yeni oyun"],
+    isFeatured: true,
+  },
+  {
+    id: 'topic-valorant-yeni-harita',
+    title: "Valorant Yeni Harita: Abyss İncelemesi",
+    categoryId: 'oyun-valorant',
+    author: gamerGodUser,
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000 - 5 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 90, tags: ["valorant", "yeni harita", "abyss", "inceleme"],
+  },
+  {
+    id: 'topic-lol-meta-analizi',
+    title: "LoL: Orta Koridor Meta Analizi ve Şampiyon Önerileri",
+    categoryId: 'oyun-lol',
+    author: strategyKingUser,
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000 - 3 * 60 * 60 * 1000).toISOString(),
+    lastReplyAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, viewCount: 115, tags: ["league of legends", "meta", "orta koridor", "şampiyon"],
   },
 ];
 
@@ -541,6 +663,41 @@ export const mockPosts: Post[] = [
     createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
     likes: 0,
   },
+  // For topic-test-sub2-1
+  {
+    id: 'post-test-sub2-1-1',
+    topicId: 'topic-test-sub2-1',
+    author: userDebugger,
+    content: 'Bu da Test Alt Kategori 2 için bir gönderi. Acaba burada kaç yorum olacak?',
+    createdAt: new Date(now - 4 * 60 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+  {
+    id: 'post-test-sub2-1-2',
+    topicId: 'topic-test-sub2-1',
+    author: reviewerUser,
+    content: 'Bence bu alt kategori için de en az 2 yorum olmalı.',
+    createdAt: new Date(now - 3 * 30 * 60 * 1000).toISOString(),
+    likes: 4,
+  },
+  // For topic-test-independent-1
+  {
+    id: 'post-test-independent-1-1',
+    topicId: 'topic-test-independent-1',
+    author: reviewerUser,
+    content: 'Bağımsız test kategorisi için ilk gönderi. Bu kategorinin alt kategorisi yok.',
+    createdAt: new Date(now - 5 * 60 * 60 * 1000).toISOString(),
+    likes: 5,
+  },
+  {
+    id: 'post-test-independent-1-2',
+    topicId: 'topic-test-independent-1',
+    author: userDebugger,
+    content: 'Bağımsız kategoriler de düzgün listeleniyor mu diye kontrol ediyorum.',
+    createdAt: new Date(now - 4 * 30 * 60 * 1000).toISOString(),
+    likes: 1,
+  },
+
   // For topic1
   {
     id: 'post1',
@@ -694,6 +851,130 @@ export const mockPosts: Post[] = [
     content: 'Harika bir rehber olmuş, tebrikler! Ben de birkaç ekleme yapmak isterim...\n\n**Ek Taktik:** Mimic Tear ruhunu kullanmak işleri kolaylaştırabilir.',
     createdAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 25,
+  },
+  // For topic-aksiyon-1
+  {
+    id: 'post-aksiyon-1-1',
+    topicId: 'topic-aksiyon-1',
+    author: gamerGodUser,
+    content: 'Sizce son zamanlarda çıkan en iyi aksiyon & macera oyunları hangileri? Benim favorim kesinlikle "Uncharted: Legacy of Thieves Collection" oldu PC\'de.',
+    createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 25,
+  },
+  {
+    id: 'post-aksiyon-1-2',
+    topicId: 'topic-aksiyon-1',
+    author: pixelPrincessUser,
+    content: 'Ben de "Horizon Forbidden West"e bayıldım. Grafikler ve hikaye muhteşemdi.',
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 18,
+  },
+  // For topic-rpg-1
+  {
+    id: 'post-rpg-1-1',
+    topicId: 'topic-rpg-1',
+    author: pixelPrincessUser,
+    content: 'Hangi RPG karakterleri ve hikayeleri sizde derin izler bıraktı? Benim için "The Witcher 3"teki Geralt ve Ciri\'nin hikayesi unutulmaz.',
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 30,
+  },
+  // For topic-strateji-1
+  {
+    id: 'post-strateji-1-1',
+    topicId: 'topic-strateji-1',
+    author: strategyKingUser,
+    content: 'Derin strateji oyunlarında (Civilization, Crusader Kings gibi) uzun vadeli planlama yaparken nelere dikkat ediyorsunuz? Benim için en önemlisi kaynak yönetimi.',
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 22,
+  },
+  // For topic-konsol-1
+  {
+    id: 'post-konsol-1-1',
+    topicId: 'topic-konsol-1',
+    author: gamerGodUser,
+    content: 'Yeni nesil konsollarda (PS5, Xbox Series X/S) geriye uyumluluk performansından memnun musunuz? Hangi eski oyunları tekrar oynadınız?',
+    createdAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 15,
+  },
+  // For topic-mobil-1
+  {
+    id: 'post-mobil-1-1',
+    topicId: 'topic-mobil-1',
+    author: mobileMasterUser,
+    content: 'Gerçekten bağımlılık yapan ama can sıkıcı reklamları olmayan mobil oyun önerileriniz var mı? "Monument Valley" gibi.',
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 28,
+  },
+  // For topic-retro-1
+  {
+    id: 'post-retro-1-1',
+    topicId: 'topic-retro-1',
+    author: retroGamerUser,
+    content: 'Çocukluğunuzda saatlerinizi harcadığınız, unutamadığınız Atari oyunları nelerdi? Benim için River Raid ve Pac-Man efsanedir.',
+    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 19,
+  },
+  // For topic-gelistirme-1
+  {
+    id: 'post-gelistirme-1-1',
+    topicId: 'topic-gelistirme-1',
+    author: modMakerUser,
+    content: 'Oyun geliştirmeye yeni başlamak isteyenler için hangi kaynakları (kurslar, kitaplar, topluluklar) önerirsiniz?',
+    createdAt: new Date(now - 8 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 23,
+  },
+  // For topic-espor-1
+  {
+    id: 'post-espor-1-1',
+    topicId: 'topic-espor-1',
+    author: eSportsNutUser,
+    content: 'Türkiye e-spor sahnesindeki son gelişmeler neler? Hangi takımlar ve oyuncular yükselişte?',
+    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 17,
+  },
+  // For topic-haber-1
+  {
+    id: 'post-haber-1-1',
+    topicId: 'topic-haber-1',
+    author: storySeekerUser,
+    content: 'Arkadaşlar, internette dolaşan şu sızıntıları gördünüz mü? Yakında çıkacak olan [Oyun Adı] hakkında inanılmaz detaylar var! Sizce gerçek olabilir mi?',
+    createdAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 45,
+  },
+  // For topic-valorant-yeni-harita
+  {
+    id: 'post-valorant-harita-1',
+    topicId: 'topic-valorant-yeni-harita',
+    author: gamerGodUser,
+    content: 'Valorant\'ın yeni haritası Abyss hakkındaki ilk izlenimlerim oldukça olumlu. Özellikle dikey oynanışa getirdiği yenilikler çok hoşuma gitti. Siz ne düşünüyorsunuz?',
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000 - 5 * 60 * 60 * 1000).toISOString(),
+    likes: 20,
+  },
+  {
+    id: 'post-valorant-harita-2',
+    topicId: 'topic-valorant-yeni-harita',
+    author: cyberNinjaUser,
+    content: 'Abyss\'te Viper oynamak çok keyifli. Dumanlarıyla görüşü kapatıp rakipleri şaşırtmak kolaylaşıyor.',
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 12,
+  },
+  // For topic-lol-meta-analizi
+  {
+    id: 'post-lol-meta-1',
+    topicId: 'topic-lol-meta-analizi',
+    author: strategyKingUser,
+    content: 'Son yamadan sonra orta koridor metası nasıl şekillendi? Hangi şampiyonlar şu an daha güçlü? Benim gözlemim suikastçıların biraz daha öne çıktığı yönünde.',
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000 - 3 * 60 * 60 * 1000).toISOString(),
+    likes: 18,
+  },
+  {
+    id: 'post-lol-meta-2',
+    topicId: 'topic-lol-meta-analizi',
+    author: pixelPrincessUser,
+    content: '> **StrategyKing yazdı:**\n> Benim gözlemim suikastçıların biraz daha öne çıktığı yönünde.\n\nKatılıyorum, özellikle Zed ve Akali ban oranları da arttı gibi.',
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 9,
+    quotedPostId: 'post-lol-meta-1'
   },
 ];
 
@@ -864,9 +1145,17 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 };
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
+  // Teşhis amaçlı loglar
+  // console.log(`[getTopicById] Çağrıldı. Aranan topicId: "${topicId}"`);
+  // console.log('[getTopicById] mockTopics içindeki mevcut IDler:', mockTopics.map(t => t.id));
+  
   const topic = mockTopics.find(t => t.id === topicId);
-  // Topic properties like postCount are now recalculated globally at the end of this file,
-  // so they should be up-to-date when the topic is found.
+  
+  // if (!topic) {
+  //   console.warn(`[getTopicById] KONU BULUNAMADI! ID: "${topicId}" mockTopics içinde yok.`);
+  // } else {
+  //   console.log(`[getTopicById] Konu bulundu: ID: "${topicId}", Başlık: "${topic.title}"`);
+  // }
   return new Promise(resolve => setTimeout(() => resolve(topic), 50));
 };
 
@@ -1017,10 +1306,11 @@ mockTopics.forEach(topic => {
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
     // For topics with no posts
-    topic.lastReplyAt = topic.createdAt; // Default to topic creation time
-    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Use title as snippet
+    topic.postCount = 0;
+    topic.lastReplyAt = topic.createdAt;
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
     topic.likeCount = 0;
-    topic.lastReplyAuthorUsername = undefined; // Explicitly undefined
+    topic.lastReplyAuthorUsername = undefined;
     topic.lastReplyAuthorAvatarUrl = undefined;
     topic.lastReplyAuthorId = undefined;
     topic.lastReplySnippet = undefined;
