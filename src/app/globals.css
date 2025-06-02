@@ -4,51 +4,51 @@
 
 @layer base {
   :root {
-    --background: 280 19% 12%; /* #231A29 - Very dark desaturated purple */
-    --foreground: 280 10% 85%; /* Light gray for text */
+    --background: 220 40% 8%; /* Very dark, slightly desaturated blue */
+    --foreground: 220 15% 88%; /* Light greyish blue */
 
-    --card: 280 17% 15%; /* Slightly lighter dark purple for cards */
-    --card-foreground: 280 10% 85%;
+    --card: 220 35% 12%; /* Slightly lighter dark blue for cards */
+    --card-foreground: 220 15% 88%;
 
-    --popover: 280 16% 14%; /* Darker popover */
-    --popover-foreground: 280 10% 85%;
+    --popover: 220 30% 10%; /* Darker popover */
+    --popover-foreground: 220 15% 88%;
 
-    --primary: 277 100% 41%; /* #9400D3 - Saturated purple */
-    --primary-foreground: 277 80% 95%; /* Light purple/white for text on primary */
+    --primary: 210 100% 56%; /* Bright Electric Blue */
+    --primary-foreground: 210 100% 15%; /* Dark blue for text on primary, for contrast */
 
-    --secondary: 280 15% 25%; /* A bit lighter for secondary elements */
-    --secondary-foreground: 280 10% 85%;
+    --secondary: 220 25% 25%; /* A muted blue for secondary elements */
+    --secondary-foreground: 220 15% 88%;
 
-    --muted: 280 15% 28%; /* Muted backgrounds */
-    --muted-foreground: 280 10% 60%; /* Muted text */
+    --muted: 220 20% 20%; /* Muted backgrounds */
+    --muted-foreground: 220 15% 65%; /* Muted text */
 
-    --accent: 328 100% 54%; /* #FF1493 - Vibrant magenta */
-    --accent-foreground: 328 80% 96%; /* Light magenta/white for text on accent */
+    --accent: 330 100% 58%; /* Vibrant Neon Pink/Magenta */
+    --accent-foreground: 330 100% 97%; /* Very light pink/white for text on accent */
 
     --destructive: 0 70% 55%; /* A standard red for destructive actions */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 280 15% 20%; /* Subtle border */
-    --input: 280 15% 18%; /* Input background */
-    --ring: 328 100% 58%; /* Accent for rings, slightly brighter accent */
+    --border: 220 25% 18%; /* Subtle border */
+    --input: 220 25% 14%; /* Input background */
+    --ring: 210 100% 60%; /* Accent for rings, slightly brighter primary */
 
     --radius: 0.5rem;
 
     --chart-1: hsl(var(--primary));
     --chart-2: hsl(var(--accent));
-    --chart-3: 277 70% 55%;
-    --chart-4: 328 70% 65%;
-    --chart-5: 277 50% 70%;
+    --chart-3: 210 70% 65%; /* Lighter Primary */
+    --chart-4: 330 70% 70%; /* Lighter Accent */
+    --chart-5: 210 50% 75%; /* Even Lighter Primary */
     
     /* Sidebar specific theming */
-    --sidebar-background: 280 17% 14%; 
-    --sidebar-foreground: 280 10% 75%; 
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: 280 15% 22%; 
-    --sidebar-accent-foreground: var(--accent-foreground); 
-    --sidebar-border: 280 15% 18%;
-    --sidebar-ring: var(--ring);
+    --sidebar-background: 220 38% 10%; 
+    --sidebar-foreground: 220 15% 80%; 
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: 220 30% 18%; 
+    --sidebar-accent-foreground: hsl(var(--accent-foreground)); 
+    --sidebar-border: 220 25% 15%;
+    --sidebar-ring: hsl(var(--ring));
   }
 }
 

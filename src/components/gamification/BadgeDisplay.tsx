@@ -47,7 +47,7 @@ const BadgeDisplay = ({ badges, large = false }: BadgeDisplayProps) => {
               <TooltipTrigger asChild>
                 <ShadBadge 
                   variant="secondary" 
-                  className={`cursor-default ${large ? 'px-2.5 py-1.5 text-sm' : 'px-1.5 py-0.5 text-xs'} bg-muted hover:bg-muted/80`}
+                  className={`cursor-default ${large ? 'px-2.5 py-1.5 text-sm' : 'px-1.5 py-0.5 text-xs'}`}
                 >
                   <IconComponent className={`${large ? 'h-5 w-5 mr-1.5' : 'h-3 w-3 mr-1'}`} />
                   {large ? badge.name : ''}
