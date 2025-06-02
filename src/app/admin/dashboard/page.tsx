@@ -5,6 +5,7 @@ import { Users, MessageSquare, MessagesSquare, Trophy, Settings, Lightbulb, User
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { mockUsers, mockTopics, mockPosts, mockContests } from '@/lib/placeholder-data';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Admin Kontrol Paneli - PixiumGame',
@@ -59,7 +60,10 @@ export default async function AdminDashboardPage() {
           {stats.map((stat) => {
             const StatIcon = stat.icon;
             return (
-              <Card key={stat.title} className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card 
+                key={stat.title} 
+                className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105"
+              >
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-base font-semibold text-foreground">{stat.title}</CardTitle>
                   <div className={`p-2.5 rounded-full ${stat.iconBgColor}`}>
@@ -82,7 +86,10 @@ export default async function AdminDashboardPage() {
           {placeholderChartSections.slice(0, 2).map(section => {
             const SectionIcon = section.icon;
             return (
-              <Card key={section.title} className="shadow-lg">
+              <Card 
+                key={section.title} 
+                className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105"
+              >
                 <CardHeader className="flex flex-row items-center space-x-3 space-y-0 pb-2">
                    <div className="p-3 rounded-full bg-muted/50">
                     <SectionIcon className="h-7 w-7 text-muted-foreground" />
@@ -103,7 +110,10 @@ export default async function AdminDashboardPage() {
           {placeholderChartSections.slice(2, 4).map(section => {
             const SectionIcon = section.icon;
             return (
-              <Card key={section.title} className="shadow-lg">
+              <Card 
+                key={section.title} 
+                className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105"
+              >
                  <CardHeader className="flex flex-row items-center space-x-3 space-y-0 pb-2">
                    <div className="p-3 rounded-full bg-muted/50">
                     <SectionIcon className="h-7 w-7 text-muted-foreground" />
@@ -130,7 +140,10 @@ export default async function AdminDashboardPage() {
           {adminSections.map((section) => {
             const SectionIcon = section.icon;
             return (
-              <Card key={section.title} className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card 
+                key={section.title} 
+                className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105"
+              >
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
                     <div className={`p-3 rounded-full bg-opacity-10 ${section.color.replace('text-', 'bg-')}/10`}>

@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import type { Category } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -15,8 +16,8 @@ const CategoryItem = ({ category }: CategoryItemProps) => {
 
   return (
     <Card className={cn(
-      "border hover:shadow-accent/30 hover:shadow-xl hover:border-accent/70 transition-all duration-300 ease-in-out flex flex-col",
-      "border-border/50" // Default border
+      "group border border-border/50 hover:border-accent/70 transition-all duration-300 ease-in-out flex flex-col transform-gpu",
+      "group-hover:shadow-xl group-hover:shadow-accent/30 group-hover:scale-105"
       )}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">

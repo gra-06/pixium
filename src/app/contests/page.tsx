@@ -98,8 +98,11 @@ export default async function ContestsPage() {
               <Card 
                 key={contest.id} 
                 className={cn(
-                  "bg-card shadow-lg hover:shadow-accent/20 transition-all duration-300 flex flex-col",
-                  isActive && "ring-2 ring-primary shadow-primary/30 hover:shadow-primary/40"
+                  "group bg-card shadow-lg transition-all duration-300 flex flex-col transform-gpu",
+                  "group-hover:scale-105",
+                  isActive 
+                    ? "ring-2 ring-primary shadow-primary/30 group-hover:shadow-primary/50" 
+                    : "group-hover:shadow-xl group-hover:shadow-accent/20"
                 )}
               >
                 <CardHeader>

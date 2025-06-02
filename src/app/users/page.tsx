@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card'; 
 import { Trophy, ShieldCheck } from 'lucide-react'; 
 import PointsDisplay from '@/components/gamification/PointsDisplay';
+import { cn } from '@/lib/utils';
 
 export default async function UsersPage() {
   const users: User[] = [...mockUsers].sort((a, b) => b.points - a.points); 
@@ -25,19 +26,25 @@ export default async function UsersPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {users.map((user, index) => (
-            <Card key={user.id} className="bg-card hover:shadow-lg transition-shadow duration-200 flex flex-col">
+            <Card 
+              key={user.id} 
+              className={cn(
+                "group bg-card shadow-md hover:shadow-xl transition-all duration-300 flex flex-col transform-gpu",
+                "group-hover:scale-105"
+              )}
+            >
               <CardContent className="p-6 flex flex-col items-center text-center flex-grow">
                 <div className="mb-3 flex items-center gap-4">
                   <span className="text-3xl font-bold text-accent">#{index + 1}</span>
                   <Link href={`/profile/${user.id}`} className="block">
-                    <Avatar className="h-24 w-24 border-4 border-primary hover:border-accent transition-colors">
+                    <Avatar className="h-24 w-24 border-4 border-primary group-hover:border-accent transition-colors">
                       <AvatarImage src={user.avatarUrl || `https://placehold.co/100x100.png`} alt={user.username} data-ai-hint={user.dataAiHint || "user avatar"}/>
                       <AvatarFallback className="text-2xl">{user.username.substring(0, 2).toUpperCase()}</AvatarFallback>
                     </Avatar>
                   </Link>
                 </div>
                 <Link href={`/profile/${user.id}`}>
-                  <h3 className="font-headline text-xl text-foreground hover:text-primary transition-colors">{user.username}</h3>
+                  <h3 className="font-headline text-xl text-foreground group-hover:text-primary transition-colors">{user.username}</h3>
                 </Link>
                 
                 {user.rank && (
@@ -53,7 +60,7 @@ export default async function UsersPage() {
                 <div className="mt-3">
                   <PointsDisplay points={user.points} large />
                 </div>
-                <p className="text-sm text-muted-foreground mt-4 line-clamp-2 h-[2.5em] flex-grow">
+                <p className="text-sm text-muted-foreground mt-4 line-clamp-2 h-[2.em] flex-grow">
                   {user.description || 'Açıklama sağlanmamış.'}
                 </p>
               </CardContent>

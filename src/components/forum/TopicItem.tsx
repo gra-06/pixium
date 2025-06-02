@@ -23,7 +23,8 @@ const TopicItem = ({ topic }: TopicItemProps) => {
 
   return (
     <Card className={cn(
-      "relative group overflow-hidden shadow-md transition-all duration-300 ease-in-out",
+      "relative group overflow-hidden shadow-md transition-all duration-300 ease-in-out transform-gpu",
+      "group-hover:shadow-xl group-hover:-translate-y-1",
       "border-0",
       topic.isFeatured && "ring-2 ring-offset-2 ring-offset-card ring-yellow-500"
     )}>

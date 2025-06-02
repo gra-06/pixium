@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Users, Eye, BarChartHorizontalBig, TrendingUp, TrendingDown, Users2, Percent } from 'lucide-react';
 import type { Metadata } from 'next';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Ziyaretçi Raporları - PixiumGame Admin',
@@ -44,7 +45,10 @@ export default async function VisitorReportsPage() {
           {reportCards.map((card) => {
             const CardIcon = card.icon;
             return (
-              <Card key={card.title} className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card 
+                key={card.title} 
+                className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105"
+              >
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-semibold text-foreground">{card.title}</CardTitle>
                   <div className={`p-2 rounded-full ${card.bgColor}`}>
@@ -64,7 +68,7 @@ export default async function VisitorReportsPage() {
       {/* Grafik Alanı */}
       <section>
         <h2 className="text-2xl font-semibold text-foreground mb-4 mt-8">Ziyaretçi Trendleri (Yakında)</h2>
-        <Card className="shadow-lg">
+        <Card className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105">
           <CardHeader className="flex flex-row items-center space-x-3 space-y-0 pb-2">
             <div className="p-3 rounded-full bg-muted/50">
               <BarChartHorizontalBig className="h-7 w-7 text-muted-foreground" />
@@ -81,7 +85,7 @@ export default async function VisitorReportsPage() {
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-        <Card className="shadow-lg">
+        <Card className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105">
           <CardHeader>
             <CardTitle className="text-xl font-semibold text-foreground flex items-center">
                 <TrendingUp className="h-6 w-6 mr-2 text-green-500"/> En Çok Görüntülenen Sayfalar
@@ -94,7 +98,7 @@ export default async function VisitorReportsPage() {
              </div>
           </CardContent>
         </Card>
-        <Card className="shadow-lg">
+        <Card className="group shadow-lg transition-all duration-300 transform-gpu group-hover:shadow-xl group-hover:scale-105">
           <CardHeader>
             <CardTitle className="text-xl font-semibold text-foreground flex items-center">
                 <TrendingDown className="h-6 w-6 mr-2 text-red-500"/> En Yüksek Hemen Çıkma Oranına Sahip Sayfalar
