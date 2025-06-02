@@ -1,0 +1,69 @@
+import Link from 'next/link';
+import type { Topic } from '@/types';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { MessageSquare, Eye, ThumbsUp, Tag, Pin, Lock } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
+
+interface TopicItemProps {
+  topic: Topic;
+}
+
+const TopicItem = ({ topic }: TopicItemProps) => {
+  const IconComponent = topic.isPinned ? Pin : topic.isLocked ? Lock : MessageSquare;
+  const iconColor = topic.isPinned ? 'text-accent' : topic.isLocked ? 'text-destructive' : 'text-primary';
+
+  return (
+    <Card className="hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden">
+      <CardContent className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <IconComponent className={`h-8 w-8 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
+          <div className="flex-1 min-w-0">
+            <Link href={`/topic/${topic.id}`} className="block">
+              <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
+                {topic.title}
+              </h3>
+            </Link>
+            <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
+              <span>Started by:</span>
+              <Link href={`/profile/${topic.author.id}`} className="flex items-center gap-1 hover:text-accent">
+                <Avatar className="h-5 w-5">
+                  <AvatarImage src={topic.author.avatarUrl || 'https://placehold.co/20x20.png'} alt={topic.author.username} data-ai-hint="avatar gaming"/>
+                  <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <span className="font-medium text-foreground">{topic.author.username}</span>
+              </Link>
+              <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true })}</span>
+            </div>
+            {topic.tags && topic.tags.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1">
+                {topic.tags.map(tag => (
+                  <Badge key={tag} variant="secondary" className="text-xs px-1.5 py-0.5 bg-muted hover:bg-muted/80">
+                    <Tag className="h-3 w-3 mr-1"/> {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-row sm:flex-col items-end sm:items-center gap-3 sm:gap-1 text-sm text-muted-foreground flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-border sm:pl-4 w-full sm:w-auto">
+           <div className="flex items-center gap-1" title="Replies">
+            <MessageSquare className="h-4 w-4" />
+            <span>{topic.postCount}</span>
+          </div>
+          <div className="flex items-center gap-1" title="Views">
+            <Eye className="h-4 w-4" />
+            <span>{topic.viewCount}</span>
+          </div>
+          <div className="text-xs whitespace-nowrap">
+            Last reply: {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true })}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default TopicItem;

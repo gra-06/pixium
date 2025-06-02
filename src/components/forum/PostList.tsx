@@ -1,0 +1,23 @@
+import type { Post } from '@/types';
+import PostItem from './PostItem';
+
+interface PostListProps {
+  posts: Post[];
+  topicAuthorId: string;
+}
+
+const PostList = ({ posts, topicAuthorId }: PostListProps) => {
+  if (!posts || posts.length === 0) {
+    return <p className="text-muted-foreground p-4 text-center bg-card rounded-lg shadow">No posts in this topic yet.</p>;
+  }
+
+  return (
+    <div className="space-y-6">
+      {posts.map((post, index) => (
+        <PostItem key={post.id} post={post} isOriginalPost={index === 0} topicAuthorId={topicAuthorId}/>
+      ))}
+    </div>
+  );
+};
+
+export default PostList;

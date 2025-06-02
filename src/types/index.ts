@@ -1,0 +1,63 @@
+export interface User {
+  id: string;
+  username: string;
+  avatarUrl?: string;
+  description?: string;
+  linkedGameAccounts?: { platform: string; accountId: string }[];
+  points: number;
+  badges: Badge[];
+  role: 'user' | 'moderator' | 'admin';
+  createdAt: string;
+}
+
+export interface Badge {
+  id: string;
+  name: string;
+  icon: string; // Could be a Lucide icon name or URL
+  description: string;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+  slug: string; // For URL generation
+  topicCount: number;
+  postCount: number;
+  icon?: React.ElementType; // Lucide icon component
+  subCategories?: Category[];
+}
+
+export interface Topic {
+  id: string;
+  title: string;
+  categoryId: string;
+  author: User;
+  createdAt: string;
+  lastReplyAt: string;
+  postCount: number;
+  viewCount: number;
+  tags?: string[];
+  isLocked?: boolean;
+  isPinned?: boolean;
+}
+
+export interface Post {
+  id: string;
+  topicId: string;
+  author: User;
+  content: string;
+  createdAt: string;
+  updatedAt?: string;
+  likes: number;
+  isSolution?: boolean;
+  quotedPostId?: string; // ID of the post being quoted
+}
+
+export interface NavItem {
+  href: string;
+  label: string;
+  icon?: React.ElementType;
+  authRequired?: boolean; // Does this link require authentication?
+  adminRequired?: boolean; // Does this link require admin role?
+}
