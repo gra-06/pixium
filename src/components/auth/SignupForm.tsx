@@ -6,7 +6,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Checkbox } from '@/components/ui/checkbox'; // Added Checkbox
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -18,9 +19,12 @@ const signupSchema = z.object({
   email: z.string().email({ message: "Geçersiz e-posta adresi." }),
   password: z.string().min(8, { message: "Şifre en az 8 karakter olmalıdır." }),
   confirmPassword: z.string(),
+  ageConfirmation: z.boolean().refine(value => value === true, {
+    message: "Devam etmek için yaşınızı ve koşulları onaylamalısınız.",
+  }),
 }).refine(data => data.password === data.confirmPassword, {
   message: "Şifreler eşleşmiyor.",
-  path: ["confirmPassword"], // path of error
+  path: ["confirmPassword"],
 });
 
 type SignupFormValues = z.infer<typeof signupSchema>;
@@ -36,6 +40,7 @@ const SignupForm = () => {
       email: '',
       password: '',
       confirmPassword: '',
+      ageConfirmation: false,
     },
   });
 
@@ -111,6 +116,35 @@ const SignupForm = () => {
                 <Input id="confirmPassword" type="password" placeholder="Şifrenizi tekrar girin" {...field} />
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="ageConfirmation"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm bg-background">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  id="ageConfirmation"
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel htmlFor="ageConfirmation" className="text-sm font-normal text-muted-foreground">
+                  13 yaşından büyük olduğumu ve{' '}
+                  <Link href="/terms-of-service" className="text-primary hover:underline" target="_blank">
+                    Kullanım Koşullarını
+                  </Link>{' '}
+                  ile{' '}
+                  <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">
+                    Gizlilik Politikasını
+                  </Link>{' '}
+                  okuyup kabul ettiğimi onaylıyorum.
+                </FormLabel>
+                <FormMessage />
+              </div>
             </FormItem>
           )}
         />
