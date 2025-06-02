@@ -1,3 +1,4 @@
+
 import LeftSidebar from '@/components/layout/LeftSidebar';
 import RightSidebar from '@/components/layout/RightSidebar';
 import TopicList from '@/components/forum/TopicList';
@@ -62,3 +63,4 @@ export default async function HomePage() {
     </div>
   );
 }
+
