@@ -1389,15 +1389,16 @@ mockTopics.forEach(topic => {
     const lastReply = relevantPosts[relevantPosts.length - 1]; // Last post is the actual last reply
     topic.lastReplyAt = lastReply.createdAt;
     topic.lastReplyAuthorUsername = lastReply.author.username;
+    topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
+    const lastReplyAuthor = mockUsers.find(u => u.username === lastReply.author.username);
+    topic.lastReplyAuthorId = lastReplyAuthor ? lastReplyAuthor.id : undefined;
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
     topic.lastReplyAt = topic.createdAt; // If no posts, last reply is topic creation
     topic.firstPostSnippet = topic.title; // Fallback snippet
     topic.likeCount = 0; // Default like count
   }
-  topic.postCount = relevantPosts.length; // This is actually reply count, if first post is topic content
-                                        // If first post is also in mockPosts, then topic.postCount might be more like "total messages"
-                                        // For "comments" in social media, postCount is fine.
+  topic.postCount = relevantPosts.length; 
 });
     
 
@@ -1433,5 +1434,3 @@ const recalculateParentPostCounts = (categories: Category[]): void => {
   });
 };
 recalculateParentPostCounts(mockCategories);
-
-

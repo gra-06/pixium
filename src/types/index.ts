@@ -47,8 +47,10 @@ export interface Topic {
   isLocked?: boolean;
   isPinned?: boolean;
   isFeatured?: boolean; // Added for featured content
-  lastReplyAuthorUsername?: string; // Added for tooltip
-  lastReplySnippet?: string; // Added for tooltip
+  lastReplyAuthorUsername?: string; 
+  lastReplyAuthorAvatarUrl?: string; 
+  lastReplyAuthorId?: string; // Added for direct linking to last reply author's profile
+  lastReplySnippet?: string; 
   isHidden?: boolean; // Added for moderation
   firstPostSnippet?: string; // Snippet of the first post
   likeCount?: number; // Likes for the topic/first post
@@ -96,4 +98,3 @@ export interface RankSet {
   icon?: React.ElementType;
   ranks: RankInfo[];
 }
-
