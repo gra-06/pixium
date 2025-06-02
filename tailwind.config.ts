@@ -97,7 +97,7 @@ export default {
         },
         'background-pan': {
           '0%': { backgroundPosition: '0% center' },
-          '100%': { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '-100% center' }, // Corrected from -200%
         }
       },
       animation: {
