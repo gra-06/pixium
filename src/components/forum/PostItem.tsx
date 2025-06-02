@@ -4,7 +4,7 @@
 import type { Post } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock, Heart, Laugh, Flame, Sparkles, Skull } from 'lucide-react';
+import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Edit, Trash2, FolderKanban, Pin, Lock, Flame, Sparkles, Skull, Laugh } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -68,7 +68,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
 
   const formattedDate = format(new Date(post.createdAt), "dd MMM yyyy, HH:mm", { locale: tr });
   
-  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem] group-scope:ml-[5.5rem] sm:group-scope:ml-[6.5rem]";
+  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[5.5rem] sm:ml-[6.5rem]";
 
 
   const handleMouseDownOnLike = () => {
@@ -98,15 +98,15 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
   };
 
   const reactions = [
-    { name: 'Beğen', icon: ThumbsUp, color: 'hover:text-blue-500' }, // GG, WP
-    { name: 'Efsane', icon: Flame, color: 'hover:text-orange-500' }, // Lit, Fire
-    { name: 'Komik', icon: Laugh, color: 'hover:text-yellow-500' }, // LOL
-    { name: 'Vay!', icon: Sparkles, color: 'hover:text-purple-500' }, // Wow, Pog
-    { name: 'Üzücü', icon: Skull, color: 'hover:text-slate-500' },    // F, RIP, Oof
+    { name: 'Beğen', icon: ThumbsUp, color: 'hover:text-blue-500' },
+    { name: 'Efsane', icon: Flame, color: 'hover:text-orange-500' },
+    { name: 'Komik', icon: Laugh, color: 'hover:text-yellow-500' },
+    { name: 'Vay!', icon: Sparkles, color: 'hover:text-purple-500' },
+    { name: 'Üzücü', icon: Skull, color: 'hover:text-slate-500' },
   ];
 
   return (
-    <div className={cn("relative group-scope")}>
+    <div className={cn("relative")}>
       <div className="absolute top-4 left-6 transform -translate-x-1/2 z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-background">
         {isOriginalPost ? (
           <div className="h-full w-full rounded-full bg-primary/10 flex items-center justify-center ring-1 ring-primary/30">
@@ -197,23 +197,22 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
                     <ThumbsUp className="h-3.5 w-3.5 mr-1" /> Beğen ({post.likes})
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent side="top" align="start" className="w-auto p-1 bg-background border-border shadow-lg rounded-full">
-                  <div className="flex space-x-0.5">
+                <PopoverContent side="top" align="start" className="w-auto p-2 bg-background border-border shadow-xl rounded-lg">
+                  <div className="flex items-center space-x-1">
                     {reactions.map((reaction) => {
                       const Icon = reaction.icon;
                       return (
                         <Button
                           key={reaction.name}
                           variant="ghost"
-                          size="icon"
                           className={cn(
-                            "p-1 h-7 w-7 sm:h-8 sm:w-8 rounded-full text-muted-foreground transition-transform hover:scale-125",
+                            "px-2 py-1 h-auto rounded-md text-muted-foreground transition-colors duration-150 flex flex-col items-center space-y-0.5 group",
                             reaction.color
                            )}
                           onClick={() => handleReactionSelect(reaction.name)}
-                          title={reaction.name}
                         >
-                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                          <Icon className="h-5 w-5 transition-transform group-hover:scale-110" />
+                          <span className="text-xs font-medium">{reaction.name}</span>
                         </Button>
                       );
                     })}
