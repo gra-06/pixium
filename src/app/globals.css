@@ -4,52 +4,50 @@
 
 @layer base {
   :root {
-    --background: 278 23% 13%; /* #231A29 */
-    --foreground: 278 15% 85%; /* Light grey/off-white for text on dark bg */
+    --background: 220 10% 10%; /* Very dark desaturated blue/gray */
+    --foreground: 220 10% 85%; /* Light gray for text */
 
-    --card: 278 20% 18%; /* Slightly lighter than background */
-    --card-foreground: 278 15% 85%;
+    --card: 220 10% 14%; /* Slightly lighter dark gray for cards */
+    --card-foreground: 220 10% 85%;
 
-    --popover: 278 20% 16%; /* Darker popover */
-    --popover-foreground: 278 15% 85%;
+    --popover: 220 10% 12%; /* Darker popover */
+    --popover-foreground: 220 10% 85%;
 
-    --primary: 282 100% 41%; /* #9400D3 */
-    --primary-foreground: 282 80% 90%; /* Lighter violet for text on primary */
+    --primary: 145 60% 45%; /* Vibrant Green from image */
+    --primary-foreground: 145 20% 95%; /* Very light green/white for text on primary */
 
-    --secondary: 278 25% 25%; /* A bit lighter for secondary elements */
-    --secondary-foreground: 278 15% 85%;
+    --secondary: 220 10% 25%; /* A bit lighter for secondary elements */
+    --secondary-foreground: 220 10% 85%;
 
-    --muted: 278 15% 30%;
-    --muted-foreground: 278 10% 60%; /* Muted text on muted bg */
+    --muted: 220 10% 28%; /* Muted backgrounds */
+    --muted-foreground: 220 10% 60%; /* Muted text */
 
-    --accent: 328 100% 54%; /* #FF1493 */
-    --accent-foreground: 328 80% 95%; /* Very light pink/white for text on accent */
-
-    --custom-green: 145 63% 42%; /* Custom Green for buttons/highlights from image */
-    --custom-green-foreground: 145 20% 95%;
+    --accent: 145 60% 50%; /* Green accent, slightly brighter than primary */
+    --accent-foreground: 145 20% 95%;
 
     --destructive: 0 70% 55%; /* A standard red for destructive actions */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 278 15% 25%;
-    --input: 278 15% 22%; /* Input background */
-    --ring: 328 100% 60%; /* Accent color for rings */
+    --border: 220 10% 20%; /* Subtle border */
+    --input: 220 10% 18%; /* Input background */
+    --ring: 145 60% 55%; /* Green for rings, slightly brighter accent */
 
     --radius: 0.5rem;
 
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
+    --chart-1: 145 60% 50%;
+    --chart-2: 173 58% 39%; /* Keep some variety if used */
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     
-    --sidebar-background: 278 20% 16%;
-    --sidebar-foreground: 278 15% 80%;
+    /* Sidebar specific themeing based on the image */
+    --sidebar-background: 220 10% 12%; /* Darker sidebar background */
+    --sidebar-foreground: 220 10% 75%; /* Sidebar text */
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: 278 25% 28%;
-    --sidebar-accent-foreground: var(--accent-foreground);
-    --sidebar-border: 278 15% 22%;
+    --sidebar-accent: 220 10% 20%; /* Hover/active background for sidebar items */
+    --sidebar-accent-foreground: var(--accent-foreground); /* Text color for active/hovered sidebar items */
+    --sidebar-border: 220 10% 18%;
     --sidebar-ring: var(--ring);
   }
 }
@@ -60,5 +58,21 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background) / 0.5);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted)); 
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--secondary)); 
   }
 }

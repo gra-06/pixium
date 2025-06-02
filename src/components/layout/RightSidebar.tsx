@@ -21,7 +21,7 @@ const otherLinks = [
 ];
 
 export default function RightSidebar({ className, ...props }: RightSidebarProps) {
-  const onlineUsers = mockUsers.slice(0, 5); // Display first 5 users as online
+  const onlineUsers = mockUsers.slice(0, 3); // Display first 3 users as online for a cleaner look
 
   return (
     <aside className={cn("flex flex-col space-y-6", className)} {...props}>
@@ -33,14 +33,14 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
         </CardHeader>
         <CardContent className="p-4 pt-2">
           <div className="flex items-center space-x-3">
-            <Image src="https://placehold.co/60x60.png" alt="Cerberus" width={60} height={60} className="rounded-md" data-ai-hint="logo abstract" />
+            <Image src="https://placehold.co/60x60.png" alt="Cerberus Logosu" width={60} height={60} className="rounded-md" data-ai-hint="logo abstract" />
             <div>
               <h4 className="font-semibold text-foreground">Cerberus</h4>
               <p className="text-sm text-accent font-bold">1 850 000 P</p>
             </div>
           </div>
           <p className="text-xs text-muted-foreground mt-3 leading-relaxed break-words">
-            Cerberus - her şeyi yapmaya hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Stack C++, Go, Assembler, WEB(React, Electron..) ve daha fazlası.
+            Cerberus - her göreve hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Teknoloji yığını: C++, Go, Assembler, WEB (React, Electron..) ve daha fazlası.
           </p>
           <div className="mt-4 space-y-1.5 text-xs">
              <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
