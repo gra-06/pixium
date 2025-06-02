@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react'; // Removed ShoppingCart, ShieldCheckIcon
+import { FileText, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -52,7 +52,7 @@ const Header = () => {
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Liderlik Tablosu', icon: Trophy },
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
-    { href: '/ranks', label: 'Rütbeler', icon: Shield }, // Changed icon to generic Shield
+    { href: '/ranks', label: 'Rütbeler', icon: Shield },
   ];
 
   const adminSpecificNavItemsForMobileHeader: NavItem[] = [
@@ -66,14 +66,6 @@ const Header = () => {
 
   const renderNavItems = (isMobile: boolean) => (
     <>
-      {regularNavItemsForDisplay.map((item) => (
-        <Button key={item.label} variant="ghost" asChild className={isMobile ? "justify-start w-full" : ""}>
-          <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
-            {item.icon && <item.icon className="h-4 w-4" />}
-            <span>{item.label}</span>
-          </Link>
-        </Button>
-      ))}
       {dropdownNavItemsForDisplay.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -96,6 +88,14 @@ const Header = () => {
           </DropdownMenuPortal>
         </DropdownMenu>
       )}
+      {regularNavItemsForDisplay.map((item) => (
+        <Button key={item.label} variant="ghost" asChild className={isMobile ? "justify-start w-full" : ""}>
+          <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
+            {item.icon && <item.icon className="h-4 w-4" />}
+            <span>{item.label}</span>
+          </Link>
+        </Button>
+      ))}
     </>
   );
 
