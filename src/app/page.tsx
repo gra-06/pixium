@@ -19,7 +19,7 @@ export default async function HomePage() {
   const feedTopics: Topic[] = await getFeedTopics();
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6">
+    <div className="flex flex-col lg:flex-row gap-6 lg:items-start">
       {/* Left Sidebar */}
       <LeftSidebar className="lg:w-[280px] xl:w-[300px] shrink-0 hidden lg:flex" />
       

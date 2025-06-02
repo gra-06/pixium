@@ -27,11 +27,11 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
     <aside className={cn("space-y-6", className)} {...props}>
       {/* Patron of the Forum */}
       <Card className="bg-card shadow-md">
-        <CardHeader className="pb-3">
+        <CardHeader className="p-4 pb-2">
           <CardTitle className="text-lg font-headline text-primary">Forum Hamisi</CardTitle>
           <CardDescription className="text-xs">14.04 - 14.05</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-2">
           <div className="flex items-center space-x-3">
             <Image src="https://placehold.co/60x60.png" alt="Cerberus" width={60} height={60} className="rounded-md" data-ai-hint="logo abstract" />
             <div>
@@ -39,10 +39,10 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
               <p className="text-sm text-accent font-bold">1 850 000 P</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+          <p className="text-xs text-muted-foreground mt-2 leading-normal">
             Cerberus - her şeyi yapmaya hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Stack C++, Go, Assembler, WEB(React, Electron..) ve daha fazlası.
           </p>
-          <div className="mt-2 space-y-1 text-xs">
+          <div className="mt-3 space-y-1 text-xs">
              <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
              <p><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
@@ -51,13 +51,13 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
 
       {/* Online Users */}
       <Card className="bg-card shadow-md">
-        <CardHeader className="pb-3">
+        <CardHeader className="p-4 pb-2">
           <CardTitle className="text-lg font-headline text-primary flex items-center">
             <Users className="h-5 w-5 mr-2"/>
             2470 Kullanıcı Çevrimiçi
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-2">
           <ul className="space-y-3">
             {onlineUsers.map((user: User) => (
               <li key={user.id} className="flex items-center space-x-2.5">
@@ -72,7 +72,10 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
               </li>
             ))}
           </ul>
-          <Button variant="outline" asChild className="w-full mt-4 text-sm">
+          <Button
+            asChild
+            className="w-full mt-4 text-sm bg-input hover:bg-input/80 text-foreground"
+          >
             <Link href="/users">
               Tüm Kullanıcıları Görüntüle <ChevronRight className="h-4 w-4 ml-1" />
             </Link>
@@ -82,10 +85,10 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
 
       {/* Other Links */}
       <Card className="bg-card shadow-md">
-        <CardHeader className="pb-3">
+        <CardHeader className="p-4 pb-2">
           <CardTitle className="text-lg font-headline text-primary">Diğer</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-2">
           <ul className="space-y-1">
             {otherLinks.map(link => {
               const Icon = link.icon || UserCircle;
