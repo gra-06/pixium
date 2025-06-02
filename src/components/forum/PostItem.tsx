@@ -14,6 +14,9 @@ import { marked } from 'marked';
 import React from 'react';
 import { Badge as ShadBadge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import UserProfilePopup from '@/components/shared/UserProfilePopup';
+
 
 interface PostItemProps {
   post: Post;
@@ -60,30 +63,32 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
 
   const formattedDate = format(new Date(post.createdAt), "dd MMM yyyy, HH:mm", { locale: tr });
   
-  // Avatar/Icon node is 10-11 units wide (2.5rem - 2.75rem). Centered at 1.5rem (left-6).
-  // So right edge of avatar is at 1.5rem + ~1.3rem = ~2.8rem.
-  // Content card should start after this. ml-12 (3rem) for OP, ml-20 (5rem) for replies.
-  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem]"; // ~1.5rem indentation for replies
+  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem]";
 
   return (
-    <div className="relative"> {/* PostItem Root */}
-      {/* Avatar/Icon Node - Centered on the timeline line */}
+    <div className="relative">
       <div className="absolute top-4 left-6 transform -translate-x-1/2 z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-background">
         {isOriginalPost ? (
           <div className="h-full w-full rounded-full bg-primary/10 flex items-center justify-center ring-1 ring-primary/30">
             <FolderKanban className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
           </div>
         ) : (
-          <Link href={`/profile/${author.id}`}>
-            <Avatar className="h-full w-full border-2 border-border hover:border-accent transition-colors">
-              <AvatarImage src={author.avatarUrl || `https://placehold.co/44x44.png`} alt={author.username} data-ai-hint={author.dataAiHint || "avatar user"} />
-              <AvatarFallback className="text-sm">{author.username.substring(0, 2).toUpperCase()}</AvatarFallback>
-            </Avatar>
-          </Link>
+          <HoverCard openDelay={200} closeDelay={100}>
+            <HoverCardTrigger asChild>
+              <Link href={`/profile/${author.id}`}>
+                <Avatar className="h-full w-full border-2 border-border hover:border-accent transition-colors">
+                  <AvatarImage src={author.avatarUrl || `https://placehold.co/44x44.png`} alt={author.username} data-ai-hint={author.dataAiHint || "avatar user"}/>
+                  <AvatarFallback className="text-sm">{author.username.substring(0, 2).toUpperCase()}</AvatarFallback>
+                </Avatar>
+              </Link>
+            </HoverCardTrigger>
+            <HoverCardContent className="w-72" side="top" align="center">
+              <UserProfilePopup user={author} />
+            </HoverCardContent>
+          </HoverCard>
         )}
       </div>
 
-      {/* Content Card */}
       <div className={cn(
           "bg-card rounded-lg shadow-sm border border-border/50 overflow-hidden",
           contentMarginClass
@@ -91,9 +96,16 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
         <div className="p-3 sm:p-4">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <Link href={`/profile/${author.id}`} className="font-semibold text-sm sm:text-base text-foreground hover:text-primary transition-colors">
-                {author.username}
-              </Link>
+              <HoverCard openDelay={200} closeDelay={100}>
+                <HoverCardTrigger asChild>
+                  <Link href={`/profile/${author.id}`} className="font-semibold text-sm sm:text-base text-foreground hover:text-primary transition-colors">
+                    {author.username}
+                  </Link>
+                </HoverCardTrigger>
+                <HoverCardContent className="w-72" side="top" align="start">
+                   <UserProfilePopup user={author} />
+                </HoverCardContent>
+              </HoverCard>
               <p className="text-xs text-muted-foreground">
                 {isOriginalPost ? "konuyu başlattı" : "bir cevap yazdı"}
               </p>
