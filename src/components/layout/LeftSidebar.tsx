@@ -20,7 +20,7 @@ export default function LeftSidebar({ className, categoryListSlot, ...props }: L
 
   return (
     <aside className={cn("p-4 bg-card rounded-lg shadow-md flex flex-col space-y-4", className)} {...props}>
-      <Button asChild className="w-full bg-[hsl(var(--custom-green))] hover:bg-[hsl(var(--custom-green)/0.9)] text-[hsl(var(--custom-green-foreground))] py-3 text-base flex items-center justify-center">
+      <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground py-3 text-base flex items-center justify-center">
         <Link href={buttonLink}>
           <ButtonIcon className="h-5 w-5 mr-2" />
           {buttonText}
