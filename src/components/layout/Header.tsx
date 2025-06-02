@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy } from 'lucide-react'; // Removed LayoutDashboard, Component, Accessibility, Zap, LayoutList. Added Trophy
+import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
@@ -34,13 +34,13 @@ const Header = () => {
   const handleLogout = async () => {
     await mockLogout();
     router.push('/');
-    router.refresh(); 
+    router.refresh();
   };
 
   const baseNavItems: NavItem[] = [
     { href: '/market', label: 'Pazar Yeri', icon: ShoppingCart },
     { href: '/articles', label: 'Makaleler', icon: FileText },
-    { href: '/guarantee', label: 'Garantör', icon: ShieldCheck },
+    { href: '/guarantee', label: 'Garantör', icon: ShieldCheckIcon },
     { href: '/social', label: 'Sosyal Medya', icon: Users },
   ];
 
@@ -48,14 +48,15 @@ const Header = () => {
     { href: '/rules', label: 'Kurallar', icon: Shield },
     { href: '/users', label: 'Üyeler', icon: Users },
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
+    { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, // Added Ranks page
   ];
-  
+
   const adminNavItems: NavItem[] = [
      { href: '/admin/prompt-suggestions', label: 'AI İstemleri', icon: Sparkles, adminRequired: true },
   ];
 
   const allNavItems = currentUser?.role === 'admin' ? [...baseNavItems, ...otherNavItems, ...adminNavItems] : [...baseNavItems, ...otherNavItems];
-  
+
   const regularNavItemsForDisplay = currentUser?.role === 'admin' ? baseNavItems : baseNavItems;
   const dropdownNavItemsForDisplay = currentUser?.role === 'admin' ? [...otherNavItems, ...adminNavItems] : otherNavItems;
 
@@ -107,10 +108,10 @@ const Header = () => {
         <div className="flex items-center space-x-2 lg:space-x-3">
           <div className="relative">
             <SearchIconLucide className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input 
-              type="search" 
-              placeholder="Ara..." 
-              className="pl-8 pr-2 w-32 sm:w-40 lg:w-56 h-9 bg-input text-sm" 
+            <Input
+              type="search"
+              placeholder="Ara..."
+              className="pl-8 pr-2 w-32 sm:w-40 lg:w-56 h-9 bg-input text-sm"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.currentTarget.value.trim() !== '') {
                   router.push(`/search?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
@@ -214,4 +215,3 @@ const Header = () => {
 };
 
 export default Header;
-

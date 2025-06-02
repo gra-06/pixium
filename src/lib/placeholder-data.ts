@@ -1,16 +1,16 @@
-import type { User, Category, Topic, Post, Badge, Contest } from '@/types';
-import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap } from 'lucide-react'; // Added Palette, Zap
+import type { User, Category, Topic, Post, Badge, Contest, RankSet, RankInfo } from '@/types';
+import { MessageSquare, Shield, Users, Gamepad2, Puzzle, Brain, Target, HelpCircle, Trophy, Ghost, Handshake, ListTree, Crosshair, Goal, Container, Laptop, Smartphone, CalendarDays, Award, Palette, Zap, BookOpen, Rocket, Sparkles, ShieldCheck, MoveVertical } from 'lucide-react';
 
 export const mockUsers: User[] = [
   {
     id: 'user1',
-    username: 'GamerGod', // Kept as is
+    username: 'GamerGod',
     avatarUrl: 'https://placehold.co/160x160.png',
     coverImageUrl: 'https://placehold.co/1200x300.png?text=GamerGod+Cover',
     dataAiHint: 'gaming avatar space',
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
     linkedGameAccounts: [
-      { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' }, 
+      { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' },
       { platform: 'PSN', accountId: 'GamerGod_PS' }
     ],
     points: 1250,
@@ -19,12 +19,12 @@ export const mockUsers: User[] = [
       { id: 'badge2', name: 'En İyi Katkıda Bulunan', icon: 'Star', description: 'Geçen ay en yardımcı gönderiler.' },
     ],
     role: 'admin',
-    rank: 'Efsanevi Oyuncu',
+    rank: 'Efsanevi Kahraman', // Updated rank
     createdAt: new Date(2023, 0, 15).toISOString(),
   },
   {
     id: 'user2',
-    username: 'PixelPrincess', // Kept as is
+    username: 'PixelPrincess',
     avatarUrl: 'https://placehold.co/160x160.png?text=PP',
     coverImageUrl: 'https://placehold.co/1200x300.png?text=PixelPrincess+Cover',
     dataAiHint: 'female avatar fantasy',
@@ -33,12 +33,12 @@ export const mockUsers: User[] = [
     points: 800,
     badges: [{ id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' }],
     role: 'moderator',
-    rank: 'Usta Oyuncu',
+    rank: 'Bilge Rehber', // Updated rank
     createdAt: new Date(2023, 1, 20).toISOString(),
   },
   {
     id: 'user3',
-    username: 'NoobMaster69', // Kept as is
+    username: 'NoobMaster69',
     avatarUrl: 'https://placehold.co/160x160.png?text=NM',
     coverImageUrl: 'https://placehold.co/1200x300.png?text=NoobMaster+Cover',
     dataAiHint: 'anonymous avatar',
@@ -46,7 +46,7 @@ export const mockUsers: User[] = [
     points: 50,
     badges: [],
     role: 'user',
-    rank: 'Acemi Oyuncu',
+    rank: 'Acemi Kaşif', // Updated rank
     createdAt: new Date(2024, 5, 1).toISOString(),
   },
 ];
@@ -66,8 +66,8 @@ export const mockCategories: Category[] = [
     name: 'Oyun Türleri',
     description: 'Farklı oyun türlerine özel tartışmalar.',
     slug: 'oyun-turleri',
-    topicCount: 0, // Başlangıç
-    postCount: 0,  // Başlangıç
+    topicCount: 0,
+    postCount: 0,
     icon: ListTree,
     subCategories: [
       { id: 'tur-strateji', name: 'Strateji Oyunları', slug: 'strateji-oyunlari', description: 'Derinlemesine strateji ve taktikler.', topicCount: 20, postCount: 150, icon: Brain },
@@ -80,8 +80,8 @@ export const mockCategories: Category[] = [
     name: 'Oyun Platformları',
     description: 'Farklı oyun platformlarına özel topluluklar.',
     slug: 'oyun-platformlari',
-    topicCount: 0, // Başlangıç
-    postCount: 0,  // Başlangıç
+    topicCount: 0,
+    postCount: 0,
     icon: Container,
     subCategories: [
       { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 50, postCount: 400, icon: Laptop },
@@ -90,13 +90,13 @@ export const mockCategories: Category[] = [
     ]
   },
   {
-    id: 'cat2', 
-    name: 'Popüler Oyunlar ve Seriler', 
+    id: 'cat2',
+    name: 'Popüler Oyunlar ve Seriler',
     description: 'Geniş kitlelere hitap eden oyunlar için özel alanlar.',
-    slug: 'populer-oyunlar', 
+    slug: 'populer-oyunlar',
     topicCount: 5,
     postCount: 25,
-    icon: Gamepad2, 
+    icon: Gamepad2,
     subCategories: [
       { id: 'subcat2-1', name: 'CyberRush 2088', slug: 'cyberrush-2088', description: 'CyberRush 2088 hakkında her şey', topicCount: 2, postCount: 10, icon: Target},
       { id: 'subcat2-2', name: 'Mystic Realms RPG', slug: 'mystic-realms-rpg', description: 'Görevler, yapılar ve hikaye', topicCount: 3, postCount: 15, icon: Shield},
@@ -118,7 +118,7 @@ export const mockCategories: Category[] = [
     slug: 'rehberler',
     topicCount: 75,
     postCount: 600,
-    icon: Brain, 
+    icon: Brain,
   },
   {
     id: 'cat5',
@@ -178,7 +178,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 1.5 Tartışması',
-    categoryId: 'subcat2-1', 
+    categoryId: 'subcat2-1',
     author: mockUsers[0],
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
     lastReplyAt: new Date(2024, 4, 11, 11,0,0).toISOString(),
@@ -189,7 +189,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic4',
     title: 'Mystic Realms - Gizli Boss Rehberi',
-    categoryId: 'subcat2-2', 
+    categoryId: 'subcat2-2',
     author: mockUsers[1],
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
     lastReplyAt: new Date(2024, 3, 7, 18,0,0).toISOString(),
@@ -201,7 +201,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic5',
     title: 'PC Toplama Yardımı - RTX 4090 Aşırı Isınıyor',
-    categoryId: 'platform-pc', 
+    categoryId: 'platform-pc',
     author: mockUsers[2],
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 5, 2, 10,0,0).toISOString(),
@@ -212,7 +212,7 @@ export const mockTopics: Topic[] = [
   {
     id: 'topic6',
     title: 'En İyi Strateji Oyunu Hangisi?',
-    categoryId: 'tur-strateji', 
+    categoryId: 'tur-strateji',
     author: mockUsers[0],
     createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 5, 4, 10,0,0).toISOString(),
@@ -324,6 +324,80 @@ export const mockContests: Contest[] = [
   }
 ];
 
+export const rankSets: RankSet[] = [
+  {
+    id: 'general-epic',
+    title: 'Genel Epik Oyun Temalı Rütbeler',
+    icon: Shield,
+    ranks: [
+      { name: 'Acemi Kaşif', description: 'Foruma yeni adım atmış, keşfetmeye başlıyor' },
+      { name: 'Yolcu', description: 'Forumda gezinmeye ve temel bilgilere ulaşmaya başlamış' },
+      { name: 'Çırak Savaşçı', description: 'İlk mesajlarını atmış, tartışmalara katılmaya istekli' },
+      { name: 'Lonca Yoldaşı', description: 'Topluluğun bir parçası olmaya başlamış, düzenli katkıda bulunuyor' },
+      { name: 'Deneyimli Maceracı', description: 'Forumda aktif, çeşitli konularda bilgi sahibi' },
+      { name: 'Bilge Rehber', description: 'Başkalarına yardım eden, yol gösteren, faydalı içerikler üreten' },
+      { name: 'Arena Şampiyonu', description: 'Tartışmalarda öne çıkan, bilgisiyle saygı uyandıran' },
+      { name: 'Krallık Muhafızı', description: 'Topluluğun değerlerini koruyan, örnek üye' },
+      { name: 'Efsanevi Kahraman', description: 'Forumda iz bırakmış, unutulmaz katkıları olan' },
+      { name: 'Diyar Lordu/Leydisi', description: 'Forumun gidişatında söz sahibi, derinlemesine bilgiye sahip' },
+      { name: 'Yıldızların Fatihi', description: 'Ulaşılması zor bir seviye, forumun en saygınlarından' },
+      { name: 'Panteon Eliti', description: 'Forumun zirvesi, adeta ölümsüzleşmiş bir üye' },
+    ],
+  },
+  {
+    id: 'fantasy-rpg',
+    title: 'Fantastik / RPG Temalı Rütbeler',
+    icon: BookOpen,
+    ranks: [
+      { name: 'Tılsımlı Çırak' },
+      { name: 'Büyücü Kalfası' },
+      { name: 'Kudretli Savaşçı' },
+      { name: 'Kadim Büyücü' },
+      { name: 'Ejderha Süvarisi' },
+      { name: 'Mitolojik Varlık' },
+    ],
+  },
+  {
+    id: 'modern-esports',
+    title: 'Modern / E-Spor Temalı Rütbeler',
+    icon: Trophy,
+    ranks: [
+      { name: 'Bronz Stratejist' },
+      { name: 'Gümüş Nişancı' },
+      { name: 'Altın Takım Lideri' },
+      { name: 'Platin Analist' },
+      { name: 'Elmas Elit Oyuncu' },
+      { name: 'Efsaneler Ligi Üyesi' },
+    ],
+  },
+  {
+    id: 'space-scifi',
+    title: 'Uzay / Bilim Kurgu Temalı Rütbeler',
+    icon: Rocket,
+    ranks: [
+      { name: 'Yıldız Tozu Yolcusu' },
+      { name: 'Kozmik Pilot' },
+      { name: 'Filo Amirali' },
+      { name: 'Galaktik İmparator' },
+      { name: 'Nebula Kaşifi' },
+      { name: 'Evrenin Mimarı' },
+    ],
+  },
+  {
+    id: 'community-contribution',
+    title: 'Topluluk Katkısı Odaklı Rütbeler',
+    icon: Users,
+    ranks: [
+      { name: 'Sessiz Gözlemci (Lurker)' },
+      { name: 'Fikir Paylaşan' },
+      { name: 'Aktif Katılımcı' },
+      { name: 'Yardımsever Üye' },
+      { name: 'İçerik Üreticisi' },
+      { name: 'Topluluk Elçisi' },
+    ],
+  },
+];
+
 
 // API-like functions
 export const getCategories = async (): Promise<Category[]> => {
@@ -368,8 +442,8 @@ export const getUserById = async (userId: string): Promise<User | undefined> => 
 export const searchTopics = async (query: string): Promise<Topic[]> => {
   const lowerQuery = query.toLowerCase();
   return new Promise(resolve => setTimeout(() => resolve(
-    mockTopics.filter(topic => 
-      topic.title.toLowerCase().includes(lowerQuery) || 
+    mockTopics.filter(topic =>
+      topic.title.toLowerCase().includes(lowerQuery) ||
       (topic.tags && topic.tags.some(tag => tag.toLowerCase().includes(lowerQuery)))
     )
   ), 400));
@@ -377,4 +451,21 @@ export const searchTopics = async (query: string): Promise<Topic[]> => {
 
 export const getContests = async (): Promise<Contest[]> => {
   return new Promise(resolve => setTimeout(() => resolve(mockContests), 300));
+};
+
+export const getAllRankSets = async (): Promise<RankSet[]> => {
+  return new Promise(resolve => setTimeout(() => resolve(rankSets), 100));
+};
+
+
+// Helper function for hierarchical category select in TopicPage (move topic)
+export const flattenCategoriesForSelect = (categories: Category[], depth = 0): { id: string; name: string; depth: number }[] => {
+  const flattened: { id: string; name: string; depth: number }[] = [];
+  for (const cat of categories) {
+    flattened.push({ id: cat.id, name: cat.name, depth });
+    if (cat.subCategories) {
+      flattened.push(...flattenCategoriesForSelect(cat.subCategories, depth + 1));
+    }
+  }
+  return flattened;
 };

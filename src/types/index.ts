@@ -8,9 +8,9 @@ export interface User {
   points: number;
   badges: Badge[];
   role: 'user' | 'moderator' | 'admin';
-  rank?: string; // Added for user rank/title
+  rank?: string; // Existing rank field, will use names from Genel Epik set
   createdAt: string;
-  dataAiHint?: string; 
+  dataAiHint?: string;
 }
 
 export interface Badge {
@@ -75,4 +75,16 @@ export interface Contest {
   prize: string;
   status: 'active' | 'past' | 'upcoming';
   icon?: React.ElementType;
+}
+
+export interface RankInfo { // Changed from Rank to RankInfo to avoid conflict
+  name: string;
+  description?: string;
+}
+
+export interface RankSet {
+  id: string;
+  title: string;
+  icon?: React.ElementType;
+  ranks: RankInfo[];
 }
