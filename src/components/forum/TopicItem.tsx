@@ -49,7 +49,14 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           </div>
         </div>
 
-        <div className="flex flex-col items-start w-full sm:w-[200px] flex-shrink-0 text-sm text-muted-foreground pt-3 sm:pt-0 sm:pl-4 sm:border-l border-border space-y-1.5 mt-3 sm:mt-0 border-t sm:border-t-0">
+        <div className="
+          w-full text-sm text-muted-foreground
+          mt-4 pt-4 border-t border-border 
+          sm:mt-0 sm:pt-0 sm:border-t-0 
+          sm:w-[200px] sm:flex-shrink-0 
+          sm:pl-4 sm:border-l sm:border-border 
+          flex flex-col space-y-1.5 items-start
+        ">
            <div className="flex items-center gap-1.5" title="Cevaplar">
             <MessageSquare className="h-4 w-4" />
             <span>{topic.postCount} Cevap</span>
@@ -58,7 +65,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
             <Eye className="h-4 w-4" />
             <span>{topic.viewCount} Görüntülenme</span>
           </div>
-          <div className="text-xs whitespace-nowrap pt-1">
+          <div className="text-xs whitespace-nowrap">
             <span className="font-medium">Son cevap:</span> {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
           </div>
         </div>
