@@ -46,30 +46,32 @@ export default function PlatformFeaturesPage() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <header className="mb-10 text-center">
-        <h1 className="text-5xl font-headline text-primary">Platform Seçimi Özellikleri</h1>
-        <p className="text-muted-foreground mt-3 text-lg">
-          Doğru forum platformunu seçerken göz önünde bulundurmanız gereken temel özellikler.
-        </p>
-      </header>
+    <div className="container mx-auto px-4 py-8"> {/* Added container */}
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-10 text-center">
+          <h1 className="text-5xl font-headline text-primary">Platform Seçimi Özellikleri</h1>
+          <p className="text-muted-foreground mt-3 text-lg">
+            Doğru forum platformunu seçerken göz önünde bulundurmanız gereken temel özellikler.
+          </p>
+        </header>
 
-      <div className="space-y-6">
-        {features.map((feature, index) => (
-          <Card key={index} className="bg-card shadow-lg">
-            <CardHeader className="flex flex-row items-center gap-3">
-              <feature.icon className="h-8 w-8 text-accent flex-shrink-0" />
-              <CardTitle className="font-headline text-2xl text-foreground">{feature.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/90 leading-relaxed">{feature.content}</p>
-            </CardContent>
-          </Card>
-        ))}
+        <div className="space-y-6">
+          {features.map((feature, index) => (
+            <Card key={index} className="bg-card shadow-lg">
+              <CardHeader className="flex flex-row items-center gap-3">
+                <feature.icon className="h-8 w-8 text-accent flex-shrink-0" />
+                <CardTitle className="font-headline text-2xl text-foreground">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground/90 leading-relaxed">{feature.content}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-10 text-center text-muted-foreground">
+          Bu özellikler, projenizin başarısı için kritik öneme sahiptir. İhtiyaçlarınıza en uygun platformu seçmek için dikkatlice değerlendirin.
+        </p>
       </div>
-      <p className="mt-10 text-center text-muted-foreground">
-        Bu özellikler, projenizin başarısı için kritik öneme sahiptir. İhtiyaçlarınıza en uygun platformu seçmek için dikkatlice değerlendirin.
-      </p>
     </div>
   );
 }

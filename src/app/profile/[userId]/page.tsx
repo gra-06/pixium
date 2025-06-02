@@ -23,7 +23,7 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
     // This is a very rough mock, combine topics from a few categories
 
   return (
-    <div className="space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8"> {/* Added container here */}
       <UserProfileCard user={user} />
       
       <Card>

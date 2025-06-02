@@ -2,13 +2,13 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard } from 'lucide-react'; // Added LayoutDashboard
+import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
 import type { NavItem } from '@/types';
 import Logo from '@/components/shared/Logo';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation'; // Added usePathname
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,6 +30,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 const Header = () => {
   const currentUser = useCurrentUser();
   const router = useRouter();
+  const pathname = usePathname(); // Get current path
+
+  // Hide header if in admin section
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
 
   const handleLogout = async () => {
     await mockLogout();
@@ -46,20 +52,17 @@ const Header = () => {
 
   const otherNavItems: NavItem[] = [
     { href: '/rules', label: 'Kurallar', icon: Shield },
-    { href: '/users', label: 'Üyeler', icon: Users },
+    { href: '/users', label: 'Liderlik Tablosu', icon: Trophy }, // Changed from Üyeler to Liderlik Tablosu
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
     { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, 
   ];
 
-  // Admin navigation items will be handled separately in the user dropdown
-  const adminSpecificNavItems: NavItem[] = [
-     { href: '/admin/dashboard', label: 'Admin Kontrol Paneli', icon: LayoutDashboard, adminRequired: true }, // New Dashboard link
-     { href: '/admin/users', label: 'Kullanıcı Yönetimi', icon: UserCog, adminRequired: true },
-     { href: '/admin/prompt-suggestions', label: 'AI İstem Önerileri', icon: Sparkles, adminRequired: true },
-     // Add other admin-specific links here in the future
+  // Admin navigation items are now handled by AdminSidebar and AdminLayout
+  // They are kept here for the mobile menu if the user is admin and not in /admin path
+  const adminSpecificNavItemsForMobileHeader: NavItem[] = [
+     { href: '/admin/dashboard', label: 'Admin Paneli', icon: LayoutDashboard, adminRequired: true },
   ];
 
-  const allNavItems = [...baseNavItems, ...otherNavItems]; // Removed admin items for general nav rendering
 
   const regularNavItemsForDisplay = baseNavItems;
   const dropdownNavItemsForDisplay = otherNavItems;
@@ -134,7 +137,7 @@ const Header = () => {
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-60 bg-popover text-popover-foreground border-border shadow-lg" align="end" forceMount> {/* Increased width to w-60 */}
+              <DropdownMenuContent className="w-60 bg-popover text-popover-foreground border-border shadow-lg" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none font-headline">{currentUser.username}</p>
@@ -159,15 +162,12 @@ const Header = () => {
                 {currentUser.role === 'admin' && (
                   <>
                     <DropdownMenuSeparator />
-                    <DropdownMenuLabel className="text-xs text-muted-foreground px-2 py-1.5">Admin Araçları</DropdownMenuLabel>
-                    {adminSpecificNavItems.map(item => (
-                      <DropdownMenuItem key={item.label} asChild>
-                        <Link href={item.href} className="cursor-pointer">
-                          {item.icon && <item.icon className="mr-2 h-4 w-4" />}
-                          <span>{item.label}</span>
+                     <DropdownMenuItem asChild>
+                        <Link href="/admin/dashboard" className="cursor-pointer">
+                          <LayoutDashboard className="mr-2 h-4 w-4" />
+                          <span>Admin Paneli</span>
                         </Link>
                       </DropdownMenuItem>
-                    ))}
                   </>
                 )}
                 <DropdownMenuSeparator />
@@ -202,12 +202,10 @@ const Header = () => {
               <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-card border-l-border p-4">
                 <nav className="flex flex-col space-y-3 mt-6">
                    {renderNavItems(true)}
-                   {/* Mobile Admin Links */}
                    {currentUser && currentUser.role === 'admin' && (
                      <>
                         <DropdownMenuSeparator className="my-2 bg-border"/>
-                        <p className="px-2 text-xs font-semibold text-muted-foreground">Admin Araçları</p>
-                        {adminSpecificNavItems.map(item => (
+                        {adminSpecificNavItemsForMobileHeader.map(item => ( // Use mobile-specific admin links
                            <SheetClose key={item.label} asChild>
                              <Button variant="ghost" asChild className="justify-start w-full">
                                <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">

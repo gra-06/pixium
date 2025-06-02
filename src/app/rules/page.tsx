@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShieldAlert, Users, MessageCircle, AlertOctagon, CheckSquare, BookOpen, EyeOff, CopyPlus, Drama, Handshake, Scale, Sparkles as PositiveIcon } from 'lucide-react'; // Added new icons
+import { ShieldAlert, Users, MessageCircle, AlertOctagon, CheckSquare, BookOpen, EyeOff, CopyPlus, Drama, Handshake, Scale, Sparkles as PositiveIcon } from 'lucide-react'; 
 
 export default function RulesPage() {
   const rules = [
@@ -50,7 +50,7 @@ export default function RulesPage() {
       content: "Bazı forum bölümleri (örneğin, \"Teknik Destek\", \"Turnuva Kayıtları\", \"Alım-Satım\") kendi özel işleyişlerine veya amaçlarına yönelik ek kurallar veya farklılaştırılmış yönergeler içerebilir. Lütfen bu bölümlere gönderi yapmadan önce ilgili kategori başlığındaki sabitlenmiş kuralları okuyun."
     },
     {
-      icon: Handshake, // Changed from PositiveIcon to Handshake for better semantics with "Olumlu Davranışlar"
+      icon: Handshake, 
       title: "Olumlu Davranışların Teşviki",
       content: "Forumumuz sadece yasaklardan ibaret değildir. Yapıcı eleştirilerde bulunmak, yeni üyelere yardımcı olmak, bilgi ve deneyimleri cömertçe paylaşmak, farklı görüşlere saygı duymak ve genel olarak pozitif bir atmosfer oluşturmak teşvik edilir. Unutmayın, bu topluluğu değerli kılan sizlersiniz!"
     },
@@ -62,33 +62,35 @@ export default function RulesPage() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <header className="mb-10 text-center">
-        <div className="inline-flex items-center justify-center bg-primary/10 p-4 rounded-full mb-6 mx-auto shadow-lg">
-            <ShieldAlert className="h-16 w-16 text-primary"/>
-        </div>
-        <h1 className="text-5xl font-headline text-primary">Forum Kuralları & Yönergeleri</h1>
-        <p className="text-muted-foreground mt-3 text-lg">
-          PixiumGame'deki tüm üyeler için olumlu, güvenli ve keyifli bir deneyim sağlamak amacıyla lütfen bu kuralları dikkatlice okuyun.
-        </p>
-      </header>
+    <div className="container mx-auto px-4 py-8"> {/* Added container */}
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-10 text-center">
+          <div className="inline-flex items-center justify-center bg-primary/10 p-4 rounded-full mb-6 mx-auto shadow-lg">
+              <ShieldAlert className="h-16 w-16 text-primary"/>
+          </div>
+          <h1 className="text-5xl font-headline text-primary">Forum Kuralları & Yönergeleri</h1>
+          <p className="text-muted-foreground mt-3 text-lg">
+            PixiumGame'deki tüm üyeler için olumlu, güvenli ve keyifli bir deneyim sağlamak amacıyla lütfen bu kuralları dikkatlice okuyun.
+          </p>
+        </header>
 
-      <div className="space-y-6">
-        {rules.map((rule, index) => (
-          <Card key={index} className="bg-card shadow-lg border-border hover:border-accent/50 transition-colors duration-200">
-            <CardHeader className="flex flex-row items-center gap-4 p-4 sm:p-6">
-              <rule.icon className="h-10 w-10 sm:h-12 sm:w-12 text-accent flex-shrink-0" />
-              <CardTitle className="font-headline text-2xl sm:text-3xl text-foreground">{rule.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 sm:p-6 pt-0">
-              <p className="text-foreground/90 leading-relaxed text-sm sm:text-base">{rule.content}</p>
-            </CardContent>
-          </Card>
-        ))}
+        <div className="space-y-6">
+          {rules.map((rule, index) => (
+            <Card key={index} className="bg-card shadow-lg border-border hover:border-accent/50 transition-colors duration-200">
+              <CardHeader className="flex flex-row items-center gap-4 p-4 sm:p-6">
+                <rule.icon className="h-10 w-10 sm:h-12 sm:w-12 text-accent flex-shrink-0" />
+                <CardTitle className="font-headline text-2xl sm:text-3xl text-foreground">{rule.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6 pt-0">
+                <p className="text-foreground/90 leading-relaxed text-sm sm:text-base">{rule.content}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-12 text-center text-muted-foreground text-base">
+          Bu kurallar zaman zaman güncellenebilir. Önemli değişiklikler forum üzerinden duyurulacaktır. PixiumGame'e katılarak bu kurallara uymayı kabul etmiş olursunuz.
+        </p>
       </div>
-      <p className="mt-12 text-center text-muted-foreground text-base">
-        Bu kurallar zaman zaman güncellenebilir. Önemli değişiklikler forum üzerinden duyurulacaktır. PixiumGame'e katılarak bu kurallara uymayı kabul etmiş olursunuz.
-      </p>
     </div>
   );
 }

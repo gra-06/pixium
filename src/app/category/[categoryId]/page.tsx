@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const topics: Topic[] = await getTopicsByCategoryId(category.id);
 
   return (
-    <div className="space-y-6">
+    <div className="container mx-auto px-4 py-8 space-y-6"> {/* Added container here */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 bg-card rounded-lg shadow">
         <div>
           <h1 className="text-4xl font-headline text-primary">{category.name}</h1>

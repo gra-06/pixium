@@ -27,37 +27,39 @@ export default function KategoriYapisiIcerikStratejisiPage() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <header className="mb-10 text-center">
-        <div className="inline-flex items-center justify-center bg-primary/10 p-3 rounded-full mb-4 mx-auto">
-         <LayoutList className="h-12 w-12 text-primary" />
-        </div>
-        <h1 className="text-5xl font-headline text-primary">Forumun Kalbi: Kategori Yapısı ve İçerik Stratejisi</h1>
-        <p className="text-muted-foreground mt-3 text-lg">
-          Oyun odaklı bir topluluk için etkili bir kategori mimarisi ve içerik düzenlemesi nasıl olmalı?
+    <div className="container mx-auto px-4 py-8"> {/* Added container */}
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-10 text-center">
+          <div className="inline-flex items-center justify-center bg-primary/10 p-3 rounded-full mb-4 mx-auto">
+          <LayoutList className="h-12 w-12 text-primary" />
+          </div>
+          <h1 className="text-5xl font-headline text-primary">Forumun Kalbi: Kategori Yapısı ve İçerik Stratejisi</h1>
+          <p className="text-muted-foreground mt-3 text-lg">
+            Oyun odaklı bir topluluk için etkili bir kategori mimarisi ve içerik düzenlemesi nasıl olmalı?
+          </p>
+        </header>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-headline text-accent mb-6 text-center">Kategori Mimarisi Özellikleri</h2>
+          <div className="space-y-6">
+            {kategoriMimarisiFeatures.map((feature, index) => (
+              <Card key={index} className="bg-card shadow-lg">
+                <CardHeader className="flex flex-row items-center gap-3">
+                  <feature.icon className="h-8 w-8 text-primary flex-shrink-0" />
+                  <CardTitle className="font-headline text-2xl text-foreground">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-foreground/90 leading-relaxed">{feature.content}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <p className="mt-10 text-center text-muted-foreground">
+          Doğru kategori yapısı, kullanıcıların aradıklarını kolayca bulmalarını ve forumda aktif kalmalarını sağlar.
         </p>
-      </header>
-
-      <section className="mb-12">
-        <h2 className="text-3xl font-headline text-accent mb-6 text-center">Kategori Mimarisi Özellikleri</h2>
-        <div className="space-y-6">
-          {kategoriMimarisiFeatures.map((feature, index) => (
-            <Card key={index} className="bg-card shadow-lg">
-              <CardHeader className="flex flex-row items-center gap-3">
-                <feature.icon className="h-8 w-8 text-primary flex-shrink-0" />
-                <CardTitle className="font-headline text-2xl text-foreground">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-foreground/90 leading-relaxed">{feature.content}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <p className="mt-10 text-center text-muted-foreground">
-        Doğru kategori yapısı, kullanıcıların aradıklarını kolayca bulmalarını ve forumda aktif kalmalarını sağlar.
-      </p>
+      </div>
     </div>
   );
 }

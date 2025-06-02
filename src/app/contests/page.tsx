@@ -8,7 +8,7 @@ import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils'; // Import cn utility
+import { cn } from '@/lib/utils'; 
 
 // Dummy icon for Trophy if not available in lucide-react or to ensure it's always defined
 const TrophyIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -73,77 +73,79 @@ export default async function ContestsPage() {
   const contests = await getContests();
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <header className="mb-10 text-center">
-        <div className="inline-flex items-center justify-center bg-primary/10 p-3 rounded-full mb-4 mx-auto">
-         <TrophyIcon className="h-12 w-12 text-primary" />
+    <div className="container mx-auto px-4 py-8"> {/* Added container */}
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-10 text-center">
+          <div className="inline-flex items-center justify-center bg-primary/10 p-3 rounded-full mb-4 mx-auto">
+          <TrophyIcon className="h-12 w-12 text-primary" />
+          </div>
+          <h1 className="text-5xl font-headline text-primary">İçerik Yarışmaları</h1>
+          <p className="text-muted-foreground mt-3 text-lg">
+            Yaratıcılığınızı sergileyin, toplulukla etkileşim kurun ve harika ödüller kazanın!
+          </p>
+        </header>
+
+        {contests.length === 0 && (
+          <p className="text-center text-muted-foreground text-lg">Şu anda aktif veya planlanmış bir yarışma bulunmamaktadır. Lütfen daha sonra tekrar kontrol edin!</p>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {contests.map((contest) => {
+            const ContestIcon = contest.icon && typeof contest.icon !== 'string' ? contest.icon : (contest.icon && typeof contest.icon === 'string' && iconMap[contest.icon]) ? iconMap[contest.icon] : iconMap.default;
+            const StatusIcon = getStatusIcon(contest.status);
+            const isActive = contest.status === 'active';
+            return (
+              <Card 
+                key={contest.id} 
+                className={cn(
+                  "bg-card shadow-lg hover:shadow-accent/20 transition-all duration-300 flex flex-col",
+                  isActive && "ring-2 ring-primary shadow-primary/30 hover:shadow-primary/40"
+                )}
+              >
+                <CardHeader>
+                  <div className="flex justify-between items-start mb-2">
+                      <ContestIcon className="h-10 w-10 text-accent flex-shrink-0 mr-3" />
+                      <Badge variant={getStatusBadgeVariant(contest.status)} className="whitespace-nowrap">
+                          <StatusIcon className="h-4 w-4 mr-1.5" />
+                          {getStatusText(contest.status)}
+                      </Badge>
+                  </div>
+                  <CardTitle className="font-headline text-2xl text-foreground">{contest.title}</CardTitle>
+                  <CardDescription className="text-muted-foreground pt-1 h-20 overflow-hidden">{contest.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <div className="text-sm space-y-2">
+                    <div className="flex items-center text-muted-foreground">
+                      <CalendarDays className="h-4 w-4 mr-2 text-primary" />
+                      <span>{format(new Date(contest.startDate), "d MMMM yyyy", { locale: tr })} - {format(new Date(contest.endDate), "d MMMM yyyy", { locale: tr })}</span>
+                    </div>
+                    <div className="flex items-center text-muted-foreground">
+                      <AwardIcon className="h-4 w-4 mr-2 text-primary" />
+                      <span className="font-bold text-accent">{contest.prize}</span>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  {isActive ? (
+                      <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium">
+                        <Link href={`/topic/create?contestTitle=${encodeURIComponent(contest.title)}`}>
+                          Şimdi Katıl!
+                        </Link>
+                      </Button>
+                    ) : (
+                      <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium" disabled>
+                        {contest.status === 'upcoming' ? 'Yakında Başlıyor' : 'Yarışma Sona Erdi'}
+                      </Button>
+                    )}
+                </CardFooter>
+              </Card>
+            );
+          })}
         </div>
-        <h1 className="text-5xl font-headline text-primary">İçerik Yarışmaları</h1>
-        <p className="text-muted-foreground mt-3 text-lg">
-          Yaratıcılığınızı sergileyin, toplulukla etkileşim kurun ve harika ödüller kazanın!
+        <p className="mt-10 text-center text-muted-foreground">
+          Yeni yarışmalar için duyurularımızı takip edin!
         </p>
-      </header>
-
-      {contests.length === 0 && (
-        <p className="text-center text-muted-foreground text-lg">Şu anda aktif veya planlanmış bir yarışma bulunmamaktadır. Lütfen daha sonra tekrar kontrol edin!</p>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {contests.map((contest) => {
-          const ContestIcon = contest.icon && typeof contest.icon !== 'string' ? contest.icon : (contest.icon && typeof contest.icon === 'string' && iconMap[contest.icon]) ? iconMap[contest.icon] : iconMap.default;
-          const StatusIcon = getStatusIcon(contest.status);
-          const isActive = contest.status === 'active';
-          return (
-            <Card 
-              key={contest.id} 
-              className={cn(
-                "bg-card shadow-lg hover:shadow-accent/20 transition-all duration-300 flex flex-col",
-                isActive && "ring-2 ring-primary shadow-primary/30 hover:shadow-primary/40"
-              )}
-            >
-              <CardHeader>
-                <div className="flex justify-between items-start mb-2">
-                    <ContestIcon className="h-10 w-10 text-accent flex-shrink-0 mr-3" />
-                    <Badge variant={getStatusBadgeVariant(contest.status)} className="whitespace-nowrap">
-                        <StatusIcon className="h-4 w-4 mr-1.5" />
-                        {getStatusText(contest.status)}
-                    </Badge>
-                </div>
-                <CardTitle className="font-headline text-2xl text-foreground">{contest.title}</CardTitle>
-                <CardDescription className="text-muted-foreground pt-1 h-20 overflow-hidden">{contest.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <div className="text-sm space-y-2">
-                  <div className="flex items-center text-muted-foreground">
-                    <CalendarDays className="h-4 w-4 mr-2 text-primary" />
-                    <span>{format(new Date(contest.startDate), "d MMMM yyyy", { locale: tr })} - {format(new Date(contest.endDate), "d MMMM yyyy", { locale: tr })}</span>
-                  </div>
-                  <div className="flex items-center text-muted-foreground">
-                    <AwardIcon className="h-4 w-4 mr-2 text-primary" />
-                    <span className="font-bold text-accent">{contest.prize}</span>
-                  </div>
-                </div>
-              </CardContent>
-              <CardFooter>
-                 {isActive ? (
-                    <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium">
-                      <Link href={`/topic/create?contestTitle=${encodeURIComponent(contest.title)}`}>
-                        Şimdi Katıl!
-                      </Link>
-                    </Button>
-                  ) : (
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium" disabled>
-                      {contest.status === 'upcoming' ? 'Yakında Başlıyor' : 'Yarışma Sona Erdi'}
-                    </Button>
-                  )}
-              </CardFooter>
-            </Card>
-          );
-        })}
       </div>
-       <p className="mt-10 text-center text-muted-foreground">
-        Yeni yarışmalar için duyurularımızı takip edin!
-      </p>
     </div>
   );
 }
