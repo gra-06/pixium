@@ -54,11 +54,24 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
       setIsLoading(true);
       try {
         const topicData = await getTopicById(params.topicId);
+        if (!topicData) {
+          console.error(`[TopicPageClient] getTopicById returned undefined for ID: ${params.topicId}`);
+          toast({
+            title: "Veri Yükleme Hatası (İstemci)",
+            description: `Konu verisi (ID: ${params.topicId}) bulunamadı. Lütfen placeholder-data.ts dosyasını kontrol edin.`,
+            variant: "destructive",
+            duration: 10000, // Show longer for debugging
+          });
+        }
         setTopic(topicData);
+
         if (topicData) {
           const postsData = await getPostsByTopicId(topicData.id);
           setPosts(postsData);
+        } else {
+          setPosts([]); // Ensure posts are cleared if topic is not found
         }
+        
         const fetchedCategories = await getFlattenedCategoriesForMoveDialog();
         setAllCategories(fetchedCategories);
 
@@ -82,9 +95,8 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
 
   const handleReplySubmitted = async () => {
     setQuotedTextForReply('');
-    // Re-fetch posts to show the new reply
     if (topic) {
-      setIsLoading(true); // Optional: show loading state for posts
+      setIsLoading(true); 
       const postsData = await getPostsByTopicId(topic.id);
       setPosts(postsData);
       setIsLoading(false);
@@ -144,7 +156,7 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
   };
 
 
-  if (isLoading && !topic) { // Show full page skeleton only if topic data is not yet loaded
+  if (isLoading && !topic) { 
     return (
       <div className="space-y-6">
         <div className="p-4 sm:p-6 bg-card rounded-lg shadow-md">
@@ -236,14 +248,13 @@ export default function TopicPageClient({ params }: TopicPageClientProps) {
             {topic.isHidden && <ShadBadge variant="secondary" className="border-gray-500 text-gray-500"><EyeOff className="h-3 w-3 mr-1" /> Gizli</ShadBadge>}
         </div>
         
-        {/* Moved social share and moderation to a less prominent spot or integrate differently if needed */}
       </header>
 
       <PostList
         posts={posts}
         topicAuthorId={topic.author.id}
-        topicTitle={topic.title} // Pass topic title
-        topicTags={topic.tags}   // Pass topic tags
+        topicTitle={topic.title} 
+        topicTags={topic.tags}   
         onQuote={handleQuote}
       />
 

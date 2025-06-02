@@ -6,7 +6,7 @@ const Car = LucideCarIcon || Gamepad2;
 
 export const mockUsers: User[] = [
   {
-    id: 'userDebugger', 
+    id: 'userDebugger',
     username: 'DebuggerUser',
     avatarUrl: 'https://placehold.co/160x160.png?text=DB',
     dataAiHint: 'debugger avatar',
@@ -15,8 +15,8 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date().toISOString(),
-    totalPosts: 0, // Will be recalculated
-    totalTopics: 0, // Will be recalculated
+    totalPosts: 0,
+    totalTopics: 0,
   },
   {
     id: 'userReviewer',
@@ -30,8 +30,8 @@ export const mockUsers: User[] = [
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
-    totalPosts: 0, // Will be recalculated
-    totalTopics: 0, // Will be recalculated
+    totalPosts: 0,
+    totalTopics: 0,
   },
   {
     id: 'user1',
@@ -57,8 +57,8 @@ export const mockUsers: User[] = [
     role: 'admin',
     rank: 'Panteon Eliti',
     createdAt: new Date(2023, 0, 15).toISOString(),
-    totalPosts: 150,
-    totalTopics: 20,
+    totalPosts: 0, // Recalculated below
+    totalTopics: 0, // Recalculated below
   },
   {
     id: 'user2',
@@ -81,8 +81,8 @@ export const mockUsers: User[] = [
     role: 'moderator',
     rank: 'Yıldızların Fatihi',
     createdAt: new Date(2023, 1, 20).toISOString(),
-    totalPosts: 120,
-    totalTopics: 15,
+    totalPosts: 0,
+    totalTopics: 0,
   },
   {
     id: 'user3',
@@ -95,28 +95,28 @@ export const mockUsers: User[] = [
         { platform: 'Twitch', accountId: 'NoobMasterStreams', url: 'https://twitch.tv/noobmasterstreams'}
     ],
     points: 50,
-    badges: [ 
+    badges: [
         { id: 'badge-welcome', name: 'Hoş Geldin!', icon: 'Smile', description: 'Foruma katıldı.'},
         { id: 'badge-tam-donanimli', name: 'Tam Donanımlı', icon: 'UserCheck', description: 'Profilini %100 tamamladı.'}
     ],
     role: 'user',
     rank: 'Acemi Kaşif',
     createdAt: new Date(2024, 5, 1).toISOString(),
-    totalPosts: 5,
-    totalTopics: 1,
+    totalPosts: 0,
+    totalTopics: 0,
   },
-  { id: 'user4', username: 'CyberNinja', points: 2300, 
+  { id: 'user4', username: 'CyberNinja', points: 2300,
     badges: [
         {id: 'badge-active', name: 'Aktif Katılımcı', icon: 'MessageSquare', description: 'Düzenli olarak katkıda bulunuyor.'},
         {id: 'badge-konu-kasifi', name: 'Konu Kaşifi', icon: 'FilePlus2', description: 'İlk 5 konusunu başlattı.'}
-    ], 
-    role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', totalPosts: 60, totalTopics: 8 },
-  { id: 'user5', username: 'RetroGamer', points: 1800, 
+    ],
+    role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CN', dataAiHint: 'cyberpunk avatar', totalPosts: 0, totalTopics: 0 },
+  { id: 'user5', username: 'RetroGamer', points: 1800,
     badges: [
         { id: 'badge-tartismaci', name: 'Tartışmacı', icon: 'MessageCircle', description: '50+ yanıt gönderdi.'}
-    ], 
-    role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 40, totalTopics: 5 },
-  { id: 'user6', username: 'StrategyKing', points: 3500, 
+    ],
+    role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 0, totalTopics: 0 },
+  { id: 'user6', username: 'StrategyKing', points: 3500,
     linkedGameAccounts: [
         { platform: 'Steam', accountId: 'StratKing' },
         { platform: 'Discord', accountId: 'StratKing#5678' }
@@ -124,59 +124,18 @@ export const mockUsers: User[] = [
     badges: [
         {id: 'badge-strategist', name: 'Baş Stratejist', icon: 'Brain', description: 'Derin analizler paylaşıyor.'},
         {id: 'badge-populer-icerik', name: 'Popüler İçerik', icon: 'ThumbsUp', description: 'Bir gönderisi 20+ beğeni aldı.'}
-    ], 
-    role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king', totalPosts: 70, totalTopics: 10 },
-  { id: 'user7', username: 'RPGQueen', points: 4200, 
+    ],
+    role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2023, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SK', dataAiHint: 'chess king', totalPosts: 0, totalTopics: 0 },
+  { id: 'user7', username: 'RPGQueen', points: 4200,
     badges: [
         {id: 'badge-comert-oy-veren', name: 'Cömert Oy Veren', icon: 'Gift', description: '100+ beğeni verdi.'}
-    ], 
-    role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen', totalPosts: 80, totalTopics: 12 },
-  { id: 'user8', username: 'SpeedRunnerX', points: 2900, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2023, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SRX', dataAiHint: 'fast motion', totalPosts: 50, totalTopics: 7 },
-  { id: 'user9', username: 'IndieDevFan', points: 1500, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 7, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IDF', dataAiHint: 'indie game', totalPosts: 30, totalTopics: 4 },
-  { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming', totalPosts: 20, totalTopics: 3 },
-  { id: 'user11', username: 'VRVoyager', points: 1200, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 9, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=VV', dataAiHint: 'virtual reality', totalPosts: 25, totalTopics: 3 },
-  { id: 'user12', username: 'ESportsNut', points: 5000, badges: [], role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2023, 10, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EN', dataAiHint: 'esports trophy', totalPosts: 90, totalTopics: 13 },
-  { id: 'user13', username: 'CasualPlayer', points: 300, badges: [], role: 'user', rank: 'Yolcu', createdAt: new Date(2023, 11, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CP', dataAiHint: 'casual controller', totalPosts: 10, totalTopics: 2 },
-  { id: 'user14', username: 'HardwareGuru', points: 2700, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 0, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=HG', dataAiHint: 'computer hardware', totalPosts: 55, totalTopics: 6 },
-  { id: 'user15', username: 'StorySeeker', points: 1900, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 1, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SS', dataAiHint: 'open book', totalPosts: 35, totalTopics: 4 },
-  { id: 'user16', username: 'ModMaker', points: 3100, badges: [{id: 'badge-modder', name: 'Usta Modcu', icon: 'Wrench', description: 'Birçok popüler mod yayınladı.'}], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMK', dataAiHint: 'code gears', totalPosts: 65, totalTopics: 9 },
-  { id: 'user17', username: 'ArtisticAdventurer', points: 2200, badges: [{id: 'badge-artist', name: 'Sanatçı Ruh', icon: 'Palette', description: 'Harika fan artlar paylaşıyor.'}], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 3, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=AA', dataAiHint: 'paint palette', totalPosts: 45, totalTopics: 5 },
-  { id: 'user18', username: 'SoundSculptor', points: 1600, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 4, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SDS', dataAiHint: 'sound waves', totalPosts: 32, totalTopics: 4 },
-  { id: 'user19', username: 'LoreKeeper', points: 4500, badges: [], role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'ancient scroll', totalPosts: 85, totalTopics: 11 },
-  { id: 'user20', username: 'QuestCompleter', points: 2000, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=QC', dataAiHint: 'treasure map', totalPosts: 38, totalTopics: 5 },
-  { id: 'user21', username: 'PlayerOne21', points: 150, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=P21', dataAiHint: 'generic gaming', totalPosts: 7, totalTopics: 1 },
-  { id: 'user22', username: 'GamerGirl22', points: 450, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GG22', dataAiHint: 'female avatar', totalPosts: 12, totalTopics: 2 },
-  { id: 'user23', username: 'ProPlayer23', points: 1500, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PP23', dataAiHint: 'pro controller', totalPosts: 28, totalTopics: 3 },
-  { id: 'user24', username: 'TheStrategist25', points: 2200, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TS25', dataAiHint: 'strategy board', totalPosts: 42, totalTopics: 6 },
-  { id: 'user25', username: 'CasualGamer24', points: 80, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 4).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CG24', dataAiHint: 'casual gamer', totalPosts: 3, totalTopics: 0 },
-  { id: 'user26', username: 'User_Alpha', points: 600, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 6).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UA', dataAiHint: 'alpha symbol', totalPosts: 18, totalTopics: 2 },
-  { id: 'user27', username: 'BetaTester', points: 950, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 7).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=BT', dataAiHint: 'beta symbol', totalPosts: 22, totalTopics: 3 },
-  { id: 'user28', username: 'GammaRay', points: 1300, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 8).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=GR', dataAiHint: 'gamma symbol', totalPosts: 26, totalTopics: 4 },
-  { id: 'user29', username: 'DeltaForce', points: 1700, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 9).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=DF', dataAiHint: 'delta symbol', totalPosts: 33, totalTopics: 5 },
-  { id: 'user30', username: 'EpsilonTarget', points: 200, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 10).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ET', dataAiHint: 'epsilon symbol', totalPosts: 9, totalTopics: 1 },
-  { id: 'user31', username: 'ZetaSquad', points: 3100, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 11).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ZS', dataAiHint: 'zeta symbol', totalPosts: 63, totalTopics: 8 },
-  { id: 'user32', username: 'EtaHunter', points: 750, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 12).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EH', dataAiHint: 'eta symbol', totalPosts: 17, totalTopics: 2 },
-  { id: 'user33', username: 'ThetaGuardian', points: 1100, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 13).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TG', dataAiHint: 'theta symbol', totalPosts: 23, totalTopics: 3 },
-  { id: 'user34', username: 'IotaSeeker', points: 400, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 6, 14).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=IS', dataAiHint: 'iota symbol', totalPosts: 11, totalTopics: 1 },
-  { id: 'user35', username: 'KappaLegend', points: 5500, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=KL', dataAiHint: 'kappa symbol', totalPosts: 95, totalTopics: 14 },
-  { id: 'user36', username: 'LambdaKnight', points: 2500, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 16).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=LK', dataAiHint: 'lambda symbol', totalPosts: 48, totalTopics: 7 },
-  { id: 'user37', username: 'MuMaster', points: 1900, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 17).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMu', dataAiHint: 'mu symbol', totalPosts: 37, totalTopics: 5 },
-  { id: 'user38', username: 'NuNinja', points: 880, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 18).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=NN', dataAiHint: 'nu symbol', totalPosts: 19, totalTopics: 2 },
-  { id: 'user39', username: 'XiXpert', points: 3300, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 19).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=XX', dataAiHint: 'xi symbol', totalPosts: 68, totalTopics: 9 },
-  { id: 'user40', username: 'OmicronOracle', points: 4800, role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2024, 6, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OO', dataAiHint: 'omicron symbol', totalPosts: 88, totalTopics: 12 },
-  { id: 'user41', username: 'PiPilot', points: 1400, role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 6, 21).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPi', dataAiHint: 'pi symbol', totalPosts: 29, totalTopics: 4 },
-  { id: 'user42', username: 'RhoRunner', points: 700, role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2024, 6, 22).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RR', dataAiHint: 'rho symbol', totalPosts: 16, totalTopics: 2 },
-  { id: 'user43', username: 'SigmaScribe', points: 2900, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 23).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SSi', dataAiHint: 'sigma symbol', totalPosts: 58, totalTopics: 7 },
-  { id: 'user44', username: 'TauTitan', points: 6000, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 24).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TT', dataAiHint: 'tau symbol', totalPosts: 100, totalTopics: 15 },
-  { id: 'user45', username: 'UpsilonUser', points: 100, role: 'user', rank: 'Acemi Kaşif', createdAt: new Date(2024, 6, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=UU', dataAiHint: 'upsilon symbol', totalPosts: 6, totalTopics: 1 },
-  { id: 'user46', username: 'PhiPhantom', points: 3800, role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 6, 26).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PPH', dataAiHint: 'phi symbol', totalPosts: 75, totalTopics: 10 },
-  { id: 'user47', username: 'ChiChampion', points: 5200, role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 6, 27).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=CC', dataAiHint: 'chi symbol', totalPosts: 92, totalTopics: 13 },
-  { id: 'user48', username: 'PsiSorcerer', points: 2100, role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 6, 28).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=PS', dataAiHint: 'psi symbol', totalPosts: 41, totalTopics: 6 },
-  { id: 'user49', username: 'OmegaOverlord', points: 10000, role: 'moderator', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 6, 29).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=OOO', dataAiHint: 'omega symbol', totalPosts: 180, totalTopics: 25 },
-  { id: 'user50', username: 'TheFinalBoss', points: 7500, role: 'user', rank: 'Efsanevi Kahraman', createdAt: new Date(2024, 6, 30).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=TFB', dataAiHint: 'final boss', totalPosts: 110, totalTopics: 18 },
-  { id: 'user51', username: 'AnotherAdmin', points: 9000, role: 'admin', rank: 'Diyar Lordu/Leydisi', createdAt: new Date(2024, 7, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=ADM', dataAiHint: 'admin shield', totalPosts: 170, totalTopics: 22 },
-  { id: 'user52', username: 'HelpfulMod', points: 6500, role: 'moderator', rank: 'Krallık Muhafızı', createdAt: new Date(2024, 7, 2).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MOD', dataAiHint: 'moderator gavel', totalPosts: 130, totalTopics: 17 },
-  { id: 'user53', username: 'JustAUser53', points: 250, role: 'user', rank: 'Yolcu', createdAt: new Date(2024, 7, 3).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=U53', dataAiHint: 'simple avatar', totalPosts: 8, totalTopics: 1 },
+    ],
+    role: 'user', rank: 'Arena Şampiyonu', createdAt: new Date(2023, 5, 20).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RQ', dataAiHint: 'fantasy queen', totalPosts: 0, totalTopics: 0 },
+  { id: 'user10', username: 'MobileMaster', points: 900, badges: [], role: 'user', rank: 'Çırak Savaşçı', createdAt: new Date(2023, 8, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MM', dataAiHint: 'mobile gaming', totalPosts: 0, totalTopics: 0 },
+  { id: 'user12', username: 'ESportsNut', points: 5000, badges: [], role: 'user', rank: 'Krallık Muhafızı', createdAt: new Date(2023, 10, 15).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=EN', dataAiHint: 'esports trophy', totalPosts: 0, totalTopics: 0 },
+  { id: 'user14', username: 'HardwareGuru', points: 2700, badges: [], role: 'user', rank: 'Deneyimli Maceracı', createdAt: new Date(2024, 0, 25).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=HG', dataAiHint: 'computer hardware', totalPosts: 0, totalTopics: 0 },
+  { id: 'user15', username: 'StorySeeker', points: 1900, badges: [], role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2024, 1, 1).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=SS', dataAiHint: 'open book', totalPosts: 0, totalTopics: 0 },
+  { id: 'user16', username: 'ModMaker', points: 3100, badges: [{id: 'badge-modder', name: 'Usta Modcu', icon: 'Wrench', description: 'Birçok popüler mod yayınladı.'}], role: 'user', rank: 'Bilge Rehber', createdAt: new Date(2024, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=MMK', dataAiHint: 'code gears', totalPosts: 0, totalTopics: 0 },
 ];
 
 const userDebugger = mockUsers.find(u => u.id === 'userDebugger')!;
@@ -201,8 +160,8 @@ export const mockCategories: Category[] = [
     name: 'Test Kategorisi Ana',
     description: 'Bu ana test kategorisi ve alt kategorileri test amaçlıdır.',
     slug: 'test-kategorisi-ana',
-    topicCount: 0, 
-    postCount: 0,  
+    topicCount: 0,
+    postCount: 0,
     icon: TestTube2,
     subCategories: [
         { id: 'cat-test-sub1', name: 'Test Alt Kategori 1', slug: 'test-alt-kategori-1', description: 'Alt kategori 1 için test alanı.', topicCount: 0, postCount: 0, icon: FlaskConical },
@@ -214,8 +173,8 @@ export const mockCategories: Category[] = [
     name: 'Test Kategorisi Bağımsız',
     description: 'Bu bağımsız bir test kategorisidir.',
     slug: 'test-kategorisi-bagimsiz',
-    topicCount: 0, 
-    postCount: 0,  
+    topicCount: 0,
+    postCount: 0,
     icon: TestTube2,
   },
   {
@@ -223,8 +182,8 @@ export const mockCategories: Category[] = [
     name: 'Genel Tartışma',
     description: 'Oyunlarla ilgili her şey hakkında konuşun, haberleri paylaşın!',
     slug: 'genel-tartisma',
-    topicCount: 0, 
-    postCount: 0,  
+    topicCount: 0,
+    postCount: 0,
     icon: MessageSquare,
   },
   {
@@ -253,8 +212,8 @@ export const mockCategories: Category[] = [
       { id: 'tur-dovus', name: 'Dövüş Oyunları', slug: 'dovus-oyunlari', description: 'Birebir mücadele ve kombolar.', topicCount: 0, postCount: 0, icon: Handshake },
       { id: 'tur-spor', name: 'Spor Oyunları', slug: 'spor-oyunlari', description: 'Sanal sahalarda rekabet ve zaferler.', topicCount: 0, postCount: 0, icon: Goal },
       { id: 'tur-simulasyon', name: 'Simülasyon Oyunları', slug: 'simulasyon-oyunlari', description: 'Gerçek dünya aktivitelerini deneyimleyin.', topicCount: 0, postCount: 0, icon: Settings2 },
-      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 0, postCount: 0, icon: History }, 
-      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 0, postCount: 0, icon: Ghost }, 
+      { id: 'tur-hayatta-kalma', name: 'Hayatta Kalma', slug: 'hayatta-kalma', description: 'Kaynakları yönetin, tehlikelerle yüzleşin.', topicCount: 0, postCount: 0, icon: History },
+      { id: 'tur-korku', name: 'Korku Oyunları', slug: 'korku-oyunlari', description: 'Gerilim ve korku dolu anlar.', topicCount: 0, postCount: 0, icon: Ghost },
     ]
   },
   {
@@ -271,8 +230,8 @@ export const mockCategories: Category[] = [
       { id: 'oyun-star-voyager', name: 'Star Voyager Online', slug: 'star-voyager-online', description: 'Galaksiyi keşfedin, ticaret yapın, savaşın.', topicCount: 0, postCount: 0, icon: Rocket },
       { id: 'oyun-valorant', name: 'Valorant Arena', slug: 'valorant-arena', description: 'Ajanlar, haritalar ve stratejiler.', topicCount: 0, postCount: 0, icon: ShieldCheck },
       { id: 'oyun-lol', name: 'LoL Stratejileri', slug: 'lol-stratejileri', description: 'Şampiyonlar, koridorlar ve metagame.', topicCount: 0, postCount: 0, icon: Brain },
-      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 0, postCount: 0, icon: Columns }, 
-      { id: 'oyun-gta', name: 'Grand Theft Auto Serisi', slug: 'gta-serisi', description: 'Görevler, modlar ve şehir hayatı.', topicCount: 0, postCount: 0, icon: Car }, 
+      { id: 'oyun-minecraft', name: 'Minecraft Dünyaları', slug: 'minecraft-dunyalari', description: 'Yaratıcılığınızı serbest bırakın, maceralara atılın.', topicCount: 0, postCount: 0, icon: Columns },
+      { id: 'oyun-gta', name: 'Grand Theft Auto Serisi', slug: 'gta-serisi', description: 'Görevler, modlar ve şehir hayatı.', topicCount: 0, postCount: 0, icon: Car },
     ]
   },
    {
@@ -286,7 +245,7 @@ export const mockCategories: Category[] = [
     subCategories: [
       { id: 'platform-pc', name: 'PC Oyuncuları', slug: 'pc-oyunculari', description: 'Masaüstü ve dizüstü bilgisayar oyuncuları için.', topicCount: 0, postCount: 0, icon: Laptop },
       { id: 'platform-konsol', name: 'Konsol Oyuncuları', slug: 'konsol-oyunculari', description: 'PlayStation, Xbox, Nintendo ve diğer konsollar.', topicCount: 0, postCount: 0, icon: Gamepad2 },
-      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyuncular', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 0, postCount: 0, icon: Smartphone },
+      { id: 'platform-mobil', name: 'Mobil Oyuncular', slug: 'mobil-oyunculari', description: 'Akıllı telefon ve tabletlerde oyun keyfi.', topicCount: 0, postCount: 0, icon: Smartphone },
       { id: 'platform-vr', name: 'VR (Sanal Gerçeklik)', slug: 'vr-oyunlari', description: 'Sanal gerçeklik dünyasına adım atın.', topicCount: 0, postCount: 0, icon: Sparkles },
     ]
   },
@@ -306,7 +265,7 @@ export const mockCategories: Category[] = [
     slug: 'rehberler-cozumler',
     topicCount: 0,
     postCount: 0,
-    icon: GuideIcon, 
+    icon: GuideIcon,
   },
   {
     id: 'cat-klanlar',
@@ -315,7 +274,7 @@ export const mockCategories: Category[] = [
     slug: 'klanlar-takimlar',
     topicCount: 0,
     postCount: 0,
-    icon: KlanIcon, 
+    icon: KlanIcon,
   },
   {
     id: 'cat-espor',
@@ -345,7 +304,7 @@ export const mockCategories: Category[] = [
     icon: Code2,
     subCategories: [
         { id: 'gelistirme-unity', name: 'Unity Geliştiricileri', slug: 'unity-gelistiricileri', description: 'Unity motoru ile oyun geliştirme.', topicCount: 0, postCount: 0, icon: GitFork },
-        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 0, postCount: 0, icon: ServerCog }, 
+        { id: 'gelistirme-unreal', name: 'Unreal Engine Köşesi', slug: 'unreal-engine', description: 'Unreal Engine ile projeler ve tartışmalar.', topicCount: 0, postCount: 0, icon: ServerCog },
         { id: 'gelistirme-sanat', name: 'Oyun Sanatı & Tasarımı', slug: 'oyun-sanati-tasarimi', description: '2D/3D modelleme, pixel art, UI/UX tasarımı.', topicCount: 0, postCount: 0, icon: PenTool },
     ]
   },
@@ -400,22 +359,33 @@ export const mockCategories: Category[] = [
     slug: 'oneriler-geri-bildirimler',
     topicCount: 0,
     postCount: 0,
-    icon: FeedbackIcon, 
+    icon: FeedbackIcon,
   },
 ];
 
 const now = Date.now();
 
 export const mockTopics: Topic[] = [
-  // --- TEST KONULARI ---
+  {
+    id: 'topic-debug-test',
+    title: 'Hata Ayıklama Test Konusu - Lütfen Bu Konuya Girin',
+    categoryId: 'cat-genel',
+    author: userDebugger,
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
+    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
+    postCount: 0, // Recalculated
+    viewCount: 5,
+    tags: ['test', 'debug', 'görünürlük'],
+    isFeatured: true,
+  },
   {
     id: 'topic-test-main-1',
     title: 'Ana Test Kategorisi Deneme Konusu 1',
     categoryId: 'cat-test-main',
     author: userDebugger,
-    createdAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
-    lastReplyAt: new Date(now - 2 * 60 * 1000).toISOString(), // 2 mins ago
-    postCount: 0,
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
+    postCount: 0, // Recalculated
     viewCount: 15,
     tags: ['test', 'ana-kategori', 'deneme'],
     isFeatured: true,
@@ -425,67 +395,20 @@ export const mockTopics: Topic[] = [
     title: 'Test Alt Kategori 1 İçin Konu',
     categoryId: 'cat-test-sub1',
     author: reviewerUser,
-    createdAt: new Date(now - 15 * 60 * 1000).toISOString(), // 15 mins ago
-    lastReplyAt: new Date(now - 5 * 60 * 1000).toISOString(), // 5 mins ago
-    postCount: 0,
+    createdAt: new Date(now - 3 * 60 * 60 * 1000).toISOString(), // 3 hours ago
+    lastReplyAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+    postCount: 0, // Recalculated
     viewCount: 8,
     tags: ['test', 'alt-kategori', 'sub1'],
-  },
-  {
-    id: 'topic-test-sub2-1',
-    title: 'Test Alt Kategori 2 - Soru & Cevap',
-    categoryId: 'cat-test-sub2',
-    author: userDebugger,
-    createdAt: new Date(now - 20 * 60 * 1000).toISOString(), // 20 mins ago
-    lastReplyAt: new Date(now - 8 * 60 * 1000).toISOString(), // 8 mins ago
-    postCount: 0,
-    viewCount: 12,
-    tags: ['test', 'soru', 'sub2'],
-  },
-  {
-    id: 'topic-test-independent-1',
-    title: 'Bağımsız Test Kategorisi Konusu',
-    categoryId: 'cat-test-independent',
-    author: reviewerUser,
-    createdAt: new Date(now - 25 * 60 * 1000).toISOString(), // 25 mins ago
-    lastReplyAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
-    postCount: 0,
-    viewCount: 5,
-    tags: ['test', 'bağımsız'],
-  },
-  // --- MEVCUT KONULAR ---
-  {
-    id: 'topic-debug-test',
-    title: 'Hata Ayıklama Test Konusu - Lütfen Bu Konuya Girin',
-    categoryId: 'cat-genel',
-    author: userDebugger,
-    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    lastReplyAt: new Date(now - 30 * 60 * 1000).toISOString(), // 30 mins ago
-    postCount: 0,
-    viewCount: 5,
-    tags: ['test', 'debug', 'görünürlük'],
-    isFeatured: true,
-  },
-  {
-    id: 'topicReview',
-    title: 'İnceleme için Yeni Konu: Zaman Akışı Görünümü',
-    categoryId: 'cat-genel',
-    author: reviewerUser,
-    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
-    viewCount: 10,
-    tags: ['inceleme', 'timeline', 'test'],
-    isFeatured: true,
   },
   {
     id: 'topic1',
     title: 'Nexus Hub\'a Hoş Geldiniz!',
     categoryId: 'cat-genel',
     author: gamerGodUser,
-    createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
-    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5 days ago
+    lastReplyAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
+    postCount: 0, // Recalculated
     viewCount: 1150,
     tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
     isPinned: true,
@@ -498,7 +421,7 @@ export const mockTopics: Topic[] = [
     author: pixelPrincessUser,
     createdAt: new Date(now - 200 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0,
+    postCount: 0, // Recalculated
     viewCount: 2500,
     tags: ['tartışma', 'öne çıkanlar', '2024'],
     isFeatured: true,
@@ -507,66 +430,22 @@ export const mockTopics: Topic[] = [
     id: 'topic3',
     title: 'CyberRush 2088 - Yama 2.5 İncelemesi ve Tartışması',
     categoryId: 'oyun-cyberrush',
-    author: cyberNinjaUser, 
+    author: cyberNinjaUser,
     createdAt: new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(), 
-    postCount: 0, 
+    lastReplyAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    postCount: 0, // Recalculated
     viewCount: 1220,
     tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
   {
-    id: 'topic-aksiyon-1',
-    title: 'En İyi Aksiyon & Macera Oyunları Hangileri?',
-    categoryId: 'tur-aksiyon-macera',
-    author: gamerGodUser,
-    createdAt: new Date(now - 15 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 150, tags: ['aksiyon', 'macera', 'favoriler'],
-  },
-  {
-    id: 'topic-fps-1',
-    title: 'FPS Oyunlarında Nişan Alma İpuçları',
-    categoryId: 'tur-fps',
-    author: pixelPrincessUser,
-    createdAt: new Date(now - 12 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 220, tags: ['fps', 'rehber', 'nişan alma'],
-  },
-  {
-    id: 'topic-fps-crosshair', 
+    id: 'topic-fps-crosshair',
     title: 'En İyi Crosshair Ayarları Nelerdir? (Valorant, CS2)',
     categoryId: 'tur-fps',
     author: cyberNinjaUser,
     createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 180, tags: ['crosshair', 'valorant', 'cs2', 'ayarlar'],
-  },
-  {
-    id: 'topic-rpg-1',
-    title: 'Unutulmaz RPG Karakterleri ve Hikayeleri',
-    categoryId: 'tur-rpg',
-    author: rpgQueenUser,
-    createdAt: new Date(now - 18 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 17 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 300, tags: ['rpg', 'karakterler', 'hikaye'], isFeatured: true
-  },
-  {
-    id: 'topic-strateji-1',
-    title: 'Strateji Oyunlarında Uzun Vadeli Planlama',
-    categoryId: 'tur-strateji',
-    author: strategyKingUser,
-    createdAt: new Date(now - 20 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 19 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 180, tags: ['strateji', 'taktik', 'planlama'],
-  },
-  {
-    id: 'topic-pc-1',
-    title: 'PC Oyuncuları İçin En İyi Donanım Yükseltmeleri',
-    categoryId: 'platform-pc',
-    author: hardwareGuruUser,
-    createdAt: new Date(now - 25 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 450, tags: ['pc', 'donanım', 'yükseltme', 'performans'], isFeatured: true
+    postCount: 0, // Recalculated
+    viewCount: 180, tags: ['crosshair', 'valorant', 'cs2', 'ayarlar'],
   },
   {
     id: 'topic-pc-monitor',
@@ -575,61 +454,8 @@ export const mockTopics: Topic[] = [
     author: hardwareGuruUser,
     createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 250, tags: ['monitör', 'oyuncu', 'tavsiye', 'fiyat-performans'],
-  },
-  {
-    id: 'topic-konsol-1',
-    title: 'Yeni Nesil Konsollarda Geriye Uyumluluk Deneyimleri',
-    categoryId: 'platform-konsol',
-    author: eSportsNutUser,
-    createdAt: new Date(now - 22 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 21 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 280, tags: ['konsol', 'ps5', 'xbox', 'geriye uyumluluk'],
-  },
-  {
-    id: 'topic-mobil-1',
-    title: 'Bağımlılık Yapan Mobil Oyunlar (Reklamsız!)',
-    categoryId: 'platform-mobil',
-    author: mobileMasterUser,
-    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 320, tags: ['mobil oyun', 'tavsiye', 'reklamsız'],
-  },
-  {
-    id: 'topic-retro-1',
-    title: 'Çocukluğumuzun Efsane Atari Oyunları',
-    categoryId: 'cat-retro',
-    author: retroGamerUser,
-    createdAt: new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 29 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 190, tags: ['retro', 'atari', 'nostalji'],
-  },
-  {
-    id: 'topic-gelistirme-1',
-    title: 'Oyun Geliştirmeye Yeni Başlayanlar İçin Kaynaklar',
-    categoryId: 'cat-oyun-gelistirme',
-    author: modMakerUser,
-    createdAt: new Date(now - 35 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 33 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 500, tags: ['oyun geliştirme', 'başlangıç', 'kaynaklar', 'unity', 'unreal'], isFeatured: true
-  },
-  {
-    id: 'topic-espor-1',
-    title: 'Türkiye E-Spor Sahnesindeki Gelişmeler',
-    categoryId: 'cat-espor',
-    author: eSportsNutUser,
-    createdAt: new Date(now - 40 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 38 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 400, tags: ['espor', 'türkiye', 'turnuvalar', 'takımlar'],
-  },
-  {
-    id: 'topic-haber-1',
-    title: 'Yeni Çıkacak Büyük Bir Oyunun Sızıntıları!',
-    categoryId: 'cat-oyun-haberleri',
-    author: gamerGodUser,
-    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 600, tags: ['oyun haberleri', 'sızıntı', 'yeni oyun'], isFeatured: true
+    postCount: 0, // Recalculated
+    viewCount: 250, tags: ['monitör', 'oyuncu', 'tavsiye', 'fiyat-performans'],
   },
   {
     id: 'topic-rehber-1',
@@ -638,36 +464,46 @@ export const mockTopics: Topic[] = [
     author: pixelPrincessUser,
     createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
     lastReplyAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 750, tags: ['rehber', 'boss', 'strateji', 'zor oyun'],
-  },
-  {
-    id: 'topic-valorant-yeni-harita',
-    title: 'Valorant Yeni Harita: Abyss İncelemesi',
-    categoryId: 'oyun-valorant',
-    author: gamerGodUser,
-    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 350, tags: ['valorant', 'yeni harita', 'abyss', 'inceleme'],
-  },
-  {
-    id: 'topic-lol-meta-analizi',
-    title: 'LoL: Orta Koridor Meta Analizi ve Şampiyon Önerileri',
-    categoryId: 'oyun-lol',
-    author: strategyKingUser,
-    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    lastReplyAt: new Date(now - 13 * 24 * 60 * 60 * 1000).toISOString(),
-    postCount: 0, viewCount: 420, tags: ['league of legends', 'meta', 'orta koridor', 'şampiyonlar'],
+    postCount: 0, // Recalculated
+    viewCount: 750, tags: ['rehber', 'boss', 'strateji', 'zor oyun'],
   },
 ];
 
 export const mockPosts: Post[] = [
-  // --- TEST GÖNDERİLERİ ---
+  // For topic-debug-test
+  {
+    id: 'post-debug-test-1',
+    topicId: 'topic-debug-test',
+    author: userDebugger,
+    content: 'Bu, hata ayıklama için oluşturulmuş basit bir test konusunun **ilk gönderisidir**. Umarım bu sefer konu detayları doğru yüklenir! \n\nMarkdown testi: \n- Liste öğesi 1\n- Liste öğesi 2\n\n```javascript\nconsole.log("Debug Test!");\n```',
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
+    likes: 2,
+  },
+  {
+    id: 'post-debug-test-2',
+    topicId: 'topic-debug-test',
+    author: reviewerUser,
+    content: 'Test konusuna bir cevap yazıyorum. Bakalım zaman akışında nasıl görünecek. Bu cevabın tarihi daha yeni olmalı.',
+    createdAt: new Date(now - 45 * 60 * 1000).toISOString(), // 45 mins ago
+    likes: 1,
+  },
+  {
+    id: 'post-debug-test-3',
+    topicId: 'topic-debug-test',
+    author: gamerGodUser,
+    content: '> **DebuggerUser yazdı:**\n> Bu, hata ayıklama için oluşturulmuş basit bir test konusunun **ilk gönderisidir**.\n\nAlıntılama da çalışıyor mu diye kontrol ediyorum! Bu da en son cevap olmalı.',
+    createdAt: new Date(now - 10 * 60 * 1000).toISOString(), // 10 mins ago
+    likes: 3,
+    quotedPostId: 'post-debug-test-1'
+  },
+
+  // For topic-test-main-1
   {
     id: 'post-test-main-1-1',
     topicId: 'topic-test-main-1',
     author: userDebugger,
-    content: 'Bu ana test kategorisindeki ilk deneme konusunun ana gönderisidir. Bakalım her şey düzgün çalışıyor mu?',
-    createdAt: new Date(now - 10 * 60 * 1000).toISOString(),
+    content: 'Bu ana test kategorisindeki ilk deneme konusunun ana gönderisidir. Bakalım her şey düzgün çalışıyor mu? Markdown: **kalın**, *italik*. \n\nBiraz daha içerik ekleyelim ki uzun görünsün.',
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
     likes: 3,
   },
   {
@@ -675,123 +511,43 @@ export const mockPosts: Post[] = [
     topicId: 'topic-test-main-1',
     author: reviewerUser,
     content: 'Evet, ana kategori konusu ve bu yorum görünüyor. Güzel!',
-    createdAt: new Date(now - 8 * 60 * 1000).toISOString(),
+    createdAt: new Date(now - 1 * 60 * 60 * 1000 - 5 * 60 * 1000).toISOString(), // 1h 5m ago
     likes: 1,
   },
   {
     id: 'post-test-main-1-3',
     topicId: 'topic-test-main-1',
     author: gamerGodUser,
-    content: '> **ReviewerPerson yazdı:**\n> Evet, ana kategori konusu ve bu yorum görünüyor. Güzel!\n\nAlıntılama da çalışıyor gibi.',
-    createdAt: new Date(now - 2 * 60 * 1000).toISOString(),
+    content: '> **ReviewerPerson yazdı:**\n> Evet, ana kategori konusu ve bu yorum görünüyor. Güzel!\n\nAlıntılama da çalışıyor gibi. Bu konu için son cevap bu olsun.',
+    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(), // 1h ago
     likes: 2,
     quotedPostId: 'post-test-main-1-2'
   },
+
+  // For topic-test-sub1-1
   {
     id: 'post-test-sub1-1-1',
     topicId: 'topic-test-sub1-1',
     author: reviewerUser,
-    content: 'Bu, Test Alt Kategori 1 içindeki bir konunun ilk gönderisi. Alt kategori testleri için buradayız.',
-    createdAt: new Date(now - 15 * 60 * 1000).toISOString(),
+    content: 'Bu, Test Alt Kategori 1 içindeki bir konunun ilk gönderisi. Alt kategori testleri için buradayız. Bu gönderi biraz daha uzun olabilir, bakalım nasıl görünecek.',
+    createdAt: new Date(now - 3 * 60 * 60 * 1000).toISOString(),
     likes: 2,
   },
   {
     id: 'post-test-sub1-1-2',
     topicId: 'topic-test-sub1-1',
     author: userDebugger,
-    content: 'Alt kategori 1 de çalışıyor görünüyor. Çok iyi.',
-    createdAt: new Date(now - 5 * 60 * 1000).toISOString(),
+    content: 'Alt kategori 1 de çalışıyor görünüyor. Çok iyi. Bu da ikinci cevap.',
+    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
     likes: 0,
   },
-  {
-    id: 'post-test-sub2-1-1',
-    topicId: 'topic-test-sub2-1',
-    author: userDebugger,
-    content: 'Test Alt Kategori 2 için açılmış bir soru konusu. Sorularınız var mı?',
-    createdAt: new Date(now - 20 * 60 * 1000).toISOString(),
-    likes: 1,
-  },
-  {
-    id: 'post-test-sub2-1-2',
-    topicId: 'topic-test-sub2-1',
-    author: pixelPrincessUser,
-    content: 'Bu alt kategorideki zaman akışı görünümü nasıl acaba?',
-    createdAt: new Date(now - 8 * 60 * 1000).toISOString(),
-    likes: 4,
-  },
-  {
-    id: 'post-test-independent-1-1',
-    topicId: 'topic-test-independent-1',
-    author: reviewerUser,
-    content: 'Bağımsız test kategorisi için bir gönderi. Bu kategori hiçbir ana kategoriye bağlı değil.',
-    createdAt: new Date(now - 25 * 60 * 1000).toISOString(),
-    likes: 1,
-  },
-  {
-    id: 'post-test-independent-1-2',
-    topicId: 'topic-test-independent-1',
-    author: gamerGodUser,
-    content: 'Bağımsız kategoriler de sorunsuz çalışmalı.',
-    createdAt: new Date(now - 10 * 60 * 1000).toISOString(),
-    likes: 1,
-  },
-  // --- MEVCUT GÖNDERİLER ---
-  {
-    id: 'post-debug-test-1',
-    topicId: 'topic-debug-test',
-    author: userDebugger,
-    content: 'Bu, hata ayıklama için oluşturulmuş basit bir test konusunun ilk gönderisidir. Umarım bu sefer konu detayları doğru yüklenir!',
-    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
-    likes: 2,
-  },
-  {
-    id: 'post-debug-test-2',
-    topicId: 'topic-debug-test',
-    author: gamerGodUser,
-    content: 'Test konusuna bir cevap yazıyorum. Bakalım zaman akışında nasıl görünecek.',
-    createdAt: new Date(now - 45 * 60 * 1000).toISOString(),
-    likes: 1,
-  },
-  {
-    id: 'post-debug-test-3',
-    topicId: 'topic-debug-test',
-    author: pixelPrincessUser,
-    content: '> **DebuggerUser yazdı:**\n> Bu, hata ayıklama için oluşturulmuş basit bir test konusunun ilk gönderisidir.\n\nAlıntılama da çalışıyor mu diye kontrol ediyorum!',
-    createdAt: new Date(now - 30 * 60 * 1000).toISOString(),
-    likes: 3,
-    quotedPostId: 'post-debug-test-1'
-  },
-  {
-    id: 'postReview1',
-    topicId: 'topicReview',
-    author: reviewerUser,
-    content: 'Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir. Markdown desteği **kalın**, *italik* ve `kod` içermelidir.\n\n```typescript\nconsole.log("Hello, Timeline!");\n```\n\nBir de liste:\n- Öğe 1\n- Öğe 2\n  - Alt Öğe 2.1\n\n> Bu da bir alıntıdır.',
-    createdAt: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
-    likes: 5,
-  },
-  {
-    id: 'postReview2',
-    topicId: 'topicReview',
-    author: gamerGodUser,
-    content: '> **ReviewerPerson yazdı:**\n> Bu, zaman akışı görünümünü test etmek için oluşturulmuş ana gönderidir.\n\nHarika görünüyor! Alıntılama özelliği de çalışıyor gibi. Avatar ve zaman damgası da yerinde.',
-    createdAt: new Date(now - 1 * 60 * 60 * 1000).toISOString(),
-    likes: 2,
-    quotedPostId: 'postReview1',
-  },
-  {
-    id: 'postReview3',
-    topicId: 'topicReview',
-    author: pixelPrincessUser,
-    content: 'Yeni zaman akışı görünümü çok daha modern ve kullanışlı olmuş. Beğendim!',
-    createdAt: new Date(now - 50 * 60 * 1000).toISOString(),
-    likes: 7,
-  },
+  // For topic1
   {
     id: 'post1',
     topicId: 'topic1',
     author: gamerGodUser,
     content: 'Herkese Nexus Hub\'a hoş geldiniz! Burada olduğunuz için heyecanlıyız. Kendinizi tanıtmaktan ve forumları keşfetmekten çekinmeyin. Lütfen forum kurallarına göz atmayı unutmayın!',
-    createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
+    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 115,
   },
   {
@@ -799,18 +555,19 @@ export const mockPosts: Post[] = [
     topicId: 'topic1',
     author: pixelPrincessUser,
     content: 'Bu topluluğun bir parçası olmaktan heyecan duyuyorum! Harika görünüyor. Kuralları okudum, her şey çok net.',
-    createdAt: new Date(2023, 0, 15, 11, 30, 0).toISOString(),
+    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 88,
     quotedPostId: 'post1'
   },
   {
-    id: 'post2_1', 
+    id: 'post2_1',
     topicId: 'topic1',
     author: noobMasterUser,
-    content: 'Merhaba herkese! Yeni üyeyim, umarım güzel vakit geçiririz.',
-    createdAt: new Date(2023, 0, 16, 9, 0, 0).toISOString(),
+    content: 'Merhaba herkese! Yeni üyeyim, umarım güzel vakit geçiririz. Bu da üçüncü yorum.',
+    createdAt: new Date(now - 1 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 10,
   },
+  // For topic2
   {
     id: 'post3',
     topicId: 'topic2',
@@ -827,6 +584,15 @@ export const mockPosts: Post[] = [
     createdAt: new Date(now - 199 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 118,
   },
+   {
+    id: 'post_topic2_reply3',
+    topicId: 'topic2',
+    author: gamerGodUser,
+    content: 'BG3 gerçekten de unutulmazdı. Özellikle Astarion\'un hikayesi çok etkileyiciydi.',
+    createdAt: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    likes: 95,
+  },
+  // For topic3
   {
     id: 'post_cyberrush_1',
     topicId: 'topic3',
@@ -852,42 +618,9 @@ export const mockPosts: Post[] = [
     likes: 18,
     quotedPostId: 'post_cyberrush_2'
   },
+  // For topic-fps-crosshair
   {
-    id: 'post-aksiyon-1-1',
-    topicId: 'topic-aksiyon-1',
-    author: gamerGodUser,
-    content: 'Aksiyon ve Macera kategorisindeki bu ilk konuya hoş geldiniz! En sevdiğiniz aksiyon macera oyunları nelerdir ve neden?',
-    createdAt: new Date(now - 15 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 25,
-  },
-  {
-    id: 'post-aksiyon-1-2',
-    topicId: 'topic-aksiyon-1',
-    author: pixelPrincessUser,
-    content: 'Benim için kesinlikle "The Last of Us Part II". Hikaye anlatımı ve karakter derinliği beni çok etkiledi.',
-    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 18,
-  },
-  {
-    id: 'post-fps-1-1',
-    topicId: 'topic-fps-1',
-    author: pixelPrincessUser,
-    content: 'FPS oyunlarında daha iyi nişan almak için ne gibi antrenmanlar yapıyorsunuz? Aim Lab kullanan var mı?',
-    createdAt: new Date(now - 12 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 30,
-  },
-  {
-    id: 'post-fps-1-2',
-    topicId: 'topic-fps-1',
-    author: gamerGodUser,
-    content: '> **PixelPrincess yazdı:**\n> FPS oyunlarında daha iyi nişan almak için ne gibi antrenmanlar yapıyorsunuz? Aim Lab kullanan var mı?\n\nAim Lab kesinlikle faydalı! Ayrıca oyun içi pratik modlarını ve düşük hassasiyette oynamayı da öneririm.',
-    createdAt: new Date(now - 11 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 22,
-    isSolution: true,
-    quotedPostId: 'post-fps-1-1',
-  },
-  {
-    id: 'post-fps-crosshair-1', 
+    id: 'post-fps-crosshair-1',
     topicId: 'topic-fps-crosshair',
     author: cyberNinjaUser,
     content: 'Selam millet! Valorant ve CS2 gibi oyunlarda kullandığınız en iyi crosshair ayarlarını paylaşabilir misiniz? Benimki nokta şeklinde ama farklı şeyler denemek istiyorum.',
@@ -911,56 +644,9 @@ export const mockPosts: Post[] = [
     likes: 5,
     quotedPostId: 'post-fps-crosshair-2'
   },
+  // For topic-pc-monitor
   {
-    id: 'post-rpg-1-1',
-    topicId: 'topic-rpg-1',
-    author: rpgQueenUser,
-    content: 'Hangi RPG karakteri sizi en çok etkiledi ve neden? Benim için Witcher serisinden Geralt of Rivia unutulmaz.',
-    createdAt: new Date(now - 18 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 45,
-  },
-  {
-    id: 'post-rpg-1-2',
-    topicId: 'topic-rpg-1',
-    author: storySeekerUser,
-    content: 'Mass Effect serisindeki Komutan Shepard! Özellikle Paragon seçimleriyle oynadığımda çok bağ kurmuştum.',
-    createdAt: new Date(now - 17 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 33,
-  },
-  {
-    id: 'post-strateji-1-1',
-    topicId: 'topic-strateji-1',
-    author: strategyKingUser,
-    content: 'Strateji oyunlarında zafer için en önemli faktör nedir? Ekonomi mi, askeri güç mü, yoksa diplomasi mi?',
-    createdAt: new Date(now - 20 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 28,
-  },
-  {
-    id: 'post-strateji-1-2',
-    topicId: 'topic-strateji-1',
-    author: gamerGodUser,
-    content: 'Bence duruma göre değişir ama güçlü bir ekonomi genellikle diğer her şeyin temelini oluşturur.',
-    createdAt: new Date(now - 19 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 19,
-  },
-  {
-    id: 'post-pc-1-1',
-    topicId: 'topic-pc-1',
-    author: hardwareGuruUser,
-    content: 'Oyun bilgisayarınız için bir sonraki donanım yükseltmeniz ne olacak? Ben yeni bir ekran kartı düşünüyorum.',
-    createdAt: new Date(now - 25 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 50,
-  },
-  {
-    id: 'post-pc-1-2',
-    topicId: 'topic-pc-1',
-    author: cyberNinjaUser,
-    content: 'Kesinlikle daha hızlı bir NVMe SSD! Yükleme süreleri canımı sıkmaya başladı.',
-    createdAt: new Date(now - 24 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 35,
-  },
-  {
-    id: 'post-pc-monitor-1', 
+    id: 'post-pc-monitor-1',
     topicId: 'topic-pc-monitor',
     author: hardwareGuruUser,
     content: 'Selamlar, 1080p veya 1440p çözünürlükte, yüksek yenileme hızına sahip (144Hz+) ve uygun fiyatlı oyuncu monitörü arıyorum. Önerileriniz nelerdir?',
@@ -983,99 +669,12 @@ export const mockPosts: Post[] = [
     createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 7,
   },
-  {
-    id: 'post-konsol-1-1',
-    topicId: 'topic-konsol-1',
-    author: eSportsNutUser,
-    content: 'PS5 ve Xbox Series X\'te geriye uyumluluk özelliği sayesinde hangi eski oyunları tekrar oynuyorsunuz?',
-    createdAt: new Date(now - 22 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 20,
-  },
-  {
-    id: 'post-konsol-1-2',
-    topicId: 'topic-konsol-1',
-    author: gamerGodUser,
-    content: 'Red Dead Redemption 1\'i Xbox Series X\'te oynamak harika bir deneyim.',
-    createdAt: new Date(now - 21 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 15,
-  },
-  {
-    id: 'post-mobil-1-1',
-    topicId: 'topic-mobil-1',
-    author: mobileMasterUser,
-    content: 'Reklamsız, gerçekten keyif veren mobil oyun önerilerinizi bekliyorum. Tür fark etmez!',
-    createdAt: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 40,
-  },
-   {
-    id: 'post-mobil-1-2',
-    topicId: 'topic-mobil-1',
-    author: pixelPrincessUser,
-    content: 'Stardew Valley mobil versiyonu harika. Bir de "Monument Valley" serisini kesinlikle öneririm.',
-    createdAt: new Date(now - 9 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 25,
-  },
-  {
-    id: 'post-retro-1-1',
-    topicId: 'topic-retro-1',
-    author: retroGamerUser,
-    content: 'Atari salonlarında en çok hangi oyuna jeton harcardınız? Benim favorim Street Fighter II idi!',
-    createdAt: new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 25,
-  },
-  {
-    id: 'post-retro-1-2',
-    topicId: 'topic-retro-1',
-    author: gamerGodUser,
-    content: 'Pac-Man ve Space Invaders! Klasikler asla eskimez.',
-    createdAt: new Date(now - 29 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 18,
-  },
-  {
-    id: 'post-gelistirme-1-1',
-    topicId: 'topic-gelistirme-1',
-    author: modMakerUser,
-    content: 'Oyun geliştirmeye yeni başlıyorum. Unity mi Unreal Engine mi daha iyi bir başlangıç olur? Basit bir 2D platform oyunu yapmak istiyorum.',
-    createdAt: new Date(now - 35 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 55,
-  },
-  {
-    id: 'post-gelistirme-1-2',
-    topicId: 'topic-gelistirme-1',
-    author: pixelPrincessUser,
-    content: '2D platformer için Unity genellikle daha kullanıcı dostu bir başlangıç noktası olabilir. Çok fazla kaynak ve topluluk desteği var.',
-    createdAt: new Date(now - 33 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 30,
-  },
-  {
-    id: 'post-espor-1-1',
-    topicId: 'topic-espor-1',
-    author: eSportsNutUser,
-    content: 'Türkiye\'deki e-spor takımlarından hangilerini destekliyorsunuz ve neden?',
-    createdAt: new Date(now - 40 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 30,
-  },
-  {
-    id: 'post-haber-1-1',
-    topicId: 'topic-haber-1',
-    author: gamerGodUser,
-    content: 'İddialara göre Rockstar Games, GTA 6 için yeni bir fragman yayınlamaya hazırlanıyor! Detaylar ve söylentiler burada.',
-    createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 70,
-  },
-  {
-    id: 'post-haber-1-2',
-    topicId: 'topic-haber-1',
-    author: noobMasterUser,
-    content: 'Umarım bu sefer gerçekten doğrudur! Yıllardır bekliyoruz.',
-    createdAt: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 45,
-  },
+  // For topic-rehber-1
   {
     id: 'post-rehber-1-1',
     topicId: 'topic-rehber-1',
     author: pixelPrincessUser,
-    content: 'Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde! Gerçekten sabır isteyen bir savaş ama doğru strateji ile mümkün.',
+    content: 'Elden Ring\'deki Malenia boss\'unu kesmekte zorlananlar için taktiklerim ve build önerilerim bu rehberde! Gerçekten sabır isteyen bir savaş ama doğru strateji ile mümkün.\n\n**Strateji 1:** Sıçrayış saldırılarından kaçının.\n**Build Önerisi:** Kanama buildleri işe yarıyor.',
     createdAt: new Date(now - 50 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 90,
   },
@@ -1092,43 +691,12 @@ export const mockPosts: Post[] = [
     id: 'post-rehber-1-3',
     topicId: 'topic-rehber-1',
     author: gamerGodUser,
-    content: 'Harika bir rehber olmuş, tebrikler! Ben de birkaç ekleme yapmak isterim...',
+    content: 'Harika bir rehber olmuş, tebrikler! Ben de birkaç ekleme yapmak isterim...\n\n**Ek Taktik:** Mimic Tear ruhunu kullanmak işleri kolaylaştırabilir.',
     createdAt: new Date(now - 48 * 24 * 60 * 60 * 1000).toISOString(),
     likes: 25,
   },
-  {
-    id: 'post-valorant-yeni-harita-1',
-    topicId: 'topic-valorant-yeni-harita',
-    author: gamerGodUser,
-    content: 'Valorant\'ın yeni haritası Abyss hakkındaki ilk izlenimlerim: Karmaşık ama eğlenceli! Sizin düşünceleriniz neler?',
-    createdAt: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 40,
-  },
-  {
-    id: 'post-valorant-yeni-harita-2',
-    topicId: 'topic-valorant-yeni-harita',
-    author: pixelPrincessUser,
-    content: 'Abyss\'te özellikle orta alan kontrolü çok kritik gibi geldi bana.',
-    createdAt: new Date(now - 6 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 28,
-  },
-  {
-    id: 'post-lol-meta-analizi-1',
-    topicId: 'topic-lol-meta-analizi',
-    author: strategyKingUser,
-    content: 'Son yamadan sonra orta koridorda hangi şampiyonlar öne çıkıyor? Detaylı bir meta analizi ve şampiyon önerileri.',
-    createdAt: new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 35,
-  },
-   {
-    id: 'post-lol-meta-analizi-2',
-    topicId: 'topic-lol-meta-analizi',
-    author: gamerGodUser,
-    content: 'Ahri ve Syndra hala çok güçlü orta koridorda.',
-    createdAt: new Date(now - 13 * 24 * 60 * 60 * 1000).toISOString(),
-    likes: 20,
-  },
 ];
+
 
 export const mockContests: Contest[] = [
   {
@@ -1136,20 +704,20 @@ export const mockContests: Contest[] = [
     title: 'En İyi Oyun İncelemesi Yarışması',
     description: 'En sevdiğiniz oyun hakkında derinlemesine bir inceleme yazın ve harika ödüller kazanın!',
     startDate: new Date(2024, 6, 1).toISOString(),
-    endDate: new Date(2024, 7, 31).toISOString(), 
+    endDate: new Date(2024, 7, 31).toISOString(),
     prize: '1000 Puan + "Usta Eleştirmen" Rozeti',
     status: 'active',
-    icon: AwardIcon, 
+    icon: AwardIcon,
   },
   {
     id: 'contest2',
     title: 'Pixel Art Tasarım Yarışması: "Retro Gelecek"',
     description: 'Retro ve fütüristik temaları birleştiren bir pixel art oluşturun. Yaratıcılığınızı sergileyin!',
-    startDate: new Date(2024, 7, 15).toISOString(), 
+    startDate: new Date(2024, 7, 15).toISOString(),
     endDate: new Date(2024, 8, 15).toISOString(),
     prize: 'Özel "Pixel Büyücüsü" Rozeti + Forumda Öne Çıkarma',
     status: 'upcoming',
-    icon: PaletteIcon, 
+    icon: PaletteIcon,
   },
   {
     id: 'contest3',
@@ -1159,7 +727,7 @@ export const mockContests: Contest[] = [
     endDate: new Date(2024, 4, 30).toISOString(),
     prize: '500 Puan + "Zaman Bükücü" Rozeti',
     status: 'past',
-    icon: ZapIcon, 
+    icon: ZapIcon,
   }
 ];
 
@@ -1248,8 +816,8 @@ export const getCategories = async (): Promise<Category[]> => {
     if (category.subCategories && category.subCategories.length > 0) {
       const processedSubCategories = category.subCategories.map(sub => {
         const processedSub = calculateCounts(sub);
-        directTopicCount += processedSub.topicCount; 
-        directPostCount += processedSub.postCount;   
+        directTopicCount += processedSub.topicCount;
+        directPostCount += processedSub.postCount;
         return processedSub;
       });
       return { ...category, topicCount: directTopicCount, postCount: directPostCount, subCategories: processedSubCategories };
@@ -1262,7 +830,7 @@ export const getCategories = async (): Promise<Category[]> => {
 
 
 export const getCategoryBySlug = async (slug: string): Promise<Category | undefined> => {
-  const categoriesWithCounts = await getCategories(); 
+  const categoriesWithCounts = await getCategories();
   const findInCategory = (categories: Category[]): Category | undefined => {
     for (const cat of categories) {
       if (cat.slug === slug) return cat;
@@ -1297,10 +865,8 @@ export const getFeaturedTopics = async (): Promise<Topic[]> => {
 
 export const getTopicById = async (topicId: string): Promise<Topic | undefined> => {
   const topic = mockTopics.find(t => t.id === topicId);
-  if (topic) {
-    const relevantPosts = mockPosts.filter(post => post.topicId === topic.id);
-    topic.postCount = relevantPosts.length; 
-  }
+  // Topic properties like postCount are now recalculated globally at the end of this file,
+  // so they should be up-to-date when the topic is found.
   return new Promise(resolve => setTimeout(() => resolve(topic), 50));
 };
 
@@ -1325,7 +891,7 @@ export const searchTopics = async (
   const lowerQuery = query.toLowerCase().trim();
 
   let results = mockTopics.filter(topic => {
-    let matchesQuery = true; 
+    let matchesQuery = true;
 
     if (lowerQuery) {
       const titleMatch = topic.title.toLowerCase().includes(lowerQuery);
@@ -1337,10 +903,10 @@ export const searchTopics = async (
       matchesQuery = titleMatch || tagQueryMatch || authorQueryMatch || contentQueryMatch;
     }
 
-    if (categoryFilter && categoryFilter !== '_ALL_') { 
+    if (categoryFilter && categoryFilter !== '_ALL_') {
       matchesQuery = matchesQuery && topic.categoryId === categoryFilter;
     }
-    if (tagFilter && tagFilter !== '_ALL_') { 
+    if (tagFilter && tagFilter !== '_ALL_') {
       matchesQuery = matchesQuery && !!topic.tags?.includes(tagFilter);
     }
     if (authorUsername && authorUsername.trim()) {
@@ -1363,16 +929,16 @@ export const searchTopics = async (
       results.sort((a, b) => b.title.localeCompare(a.title));
       break;
     case 'cevap_sayisi_cok':
-      results.sort((a,b) => b.postCount - a.postCount);
+      results.sort((a,b) => (b.postCount || 0) - (a.postCount || 0));
       break;
     case 'cevap_sayisi_az':
-       results.sort((a,b) => a.postCount - b.postCount);
+       results.sort((a,b) => (a.postCount || 0) - (b.postCount || 0));
       break;
     case 'alaka_duzeyi':
     default:
       if (lowerQuery) {
         results.sort((a, b) => {
-            const puanA = 
+            const puanA =
                 (a.title.toLowerCase().includes(lowerQuery) ? 100 : 0) +
                 (a.tags && a.tags.some(tag => tag.toLowerCase().includes(lowerQuery)) ? 50 : 0) +
                 (mockPosts.filter(p => p.topicId === a.id && p.content.toLowerCase().includes(lowerQuery)).length > 0 ? 25 : 0) +
@@ -1384,9 +950,9 @@ export const searchTopics = async (
                 (b.author.username.toLowerCase().includes(lowerQuery) ? 10 : 0);
 
             if (puanA !== puanB) {
-                return puanB - puanA; 
+                return puanB - puanA;
             }
-            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime(); 
+            return new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime();
         });
       } else {
         results.sort((a, b) => new Date(b.lastReplyAt).getTime() - new Date(a.lastReplyAt).getTime());
@@ -1419,12 +985,12 @@ export const flattenCategoriesForSelect = (categories: Category[], depth = 0): {
 };
 
 export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: string; name: string; depth: number }[]> => {
-  const allCategories = await getCategories(); 
+  const allCategories = await getCategories();
   return flattenCategoriesForSelect(allCategories);
 };
 
 
-// Recalculate post counts for all users
+// Recalculate user post and topic counts
 mockUsers.forEach(user => {
   user.totalPosts = mockPosts.filter(p => p.author.id === user.id).length;
   user.totalTopics = mockTopics.filter(t => t.author.id === user.id).length;
@@ -1434,26 +1000,29 @@ mockUsers.forEach(user => {
 mockTopics.forEach(topic => {
   const relevantPosts = mockPosts
     .filter(post => post.topicId === topic.id)
-    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); 
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
-  topic.postCount = relevantPosts.length; 
+  topic.postCount = relevantPosts.length;
 
   if (relevantPosts.length > 0) {
     const firstPost = relevantPosts[0];
     topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
-    topic.likeCount = firstPost.likes || 0; 
+    topic.likeCount = firstPost.likes || 0;
 
-    const lastReply = relevantPosts[relevantPosts.length - 1]; 
+    const lastReply = relevantPosts[relevantPosts.length - 1];
     topic.lastReplyAt = lastReply.createdAt;
     topic.lastReplyAuthorUsername = lastReply.author.username;
     topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
-    topic.lastReplyAuthorId = lastReply.author.id; 
+    topic.lastReplyAuthorId = lastReply.author.id;
     topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
   } else {
-    topic.lastReplyAt = topic.createdAt; 
-    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); 
-    topic.likeCount = 0; 
+    // For topics with no posts
+    topic.lastReplyAt = topic.createdAt; // Default to topic creation time
+    topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : ''); // Use title as snippet
+    topic.likeCount = 0;
+    topic.lastReplyAuthorUsername = undefined; // Explicitly undefined
+    topic.lastReplyAuthorAvatarUrl = undefined;
+    topic.lastReplyAuthorId = undefined;
+    topic.lastReplySnippet = undefined;
   }
 });
-    
-    
