@@ -68,7 +68,9 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
 
   const formattedDate = format(new Date(post.createdAt), "dd MMM yyyy, HH:mm", { locale: tr });
   
-  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[5.5rem] sm:ml-[6.5rem]";
+  const contentMarginClass = isOriginalPost
+    ? "ml-16" // 4rem
+    : "ml-28"; // 7rem, (OP'den 3rem daha içeride)
 
 
   const handleMouseDownOnLike = () => {
@@ -118,7 +120,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
               <Link href={`/profile/${author.id}`}>
                 <Avatar className="h-full w-full border-2 border-border hover:border-accent transition-colors">
                   <AvatarImage src={author.avatarUrl || `https://placehold.co/44x44.png`} alt={author.username} data-ai-hint={author.dataAiHint || "avatar user"}/>
-                  <AvatarFallback className="text-sm">{author.username.substring(0, 2).toUpperCase()}</AvatarFallback>
+                  <AvatarFallback className="text-lg">{author.username.substring(0, 2).toUpperCase()}</AvatarFallback>
                 </Avatar>
               </Link>
             </HoverCardTrigger>
@@ -249,3 +251,5 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
 };
 
 export default PostItem;
+
+    
