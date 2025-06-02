@@ -9,12 +9,10 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
-import PointsDisplay from '@/components/gamification/PointsDisplay';
-import BadgeDisplay from '@/components/gamification/BadgeDisplay';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { marked } from 'marked';
 import React from 'react';
-import { Badge as ShadBadge } from '@/components/ui/badge'; // Renamed to avoid conflict with Badge type
+import { Badge as ShadBadge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';
 
@@ -22,8 +20,8 @@ interface PostItemProps {
   post: Post;
   isOriginalPost?: boolean;
   topicAuthorId: string;
-  topicTitle?: string; // Pass topic title for the original post
-  topicTags?: string[]; // Pass topic tags for the original post
+  topicTitle?: string;
+  topicTags?: string[];
   onQuote: (text: string) => void;
   isLastPost: boolean;
 }
@@ -65,10 +63,12 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
   const formattedDate = format(new Date(post.createdAt), "dd,MMM yyyy - HH:mm", { locale: tr });
 
   return (
-    <div className="flex space-x-3 sm:space-x-4 relative">
-      {/* Timeline vertical line part - handled by PostList for connections */}
+    <div className="relative pl-10 py-4"> {/* Root: pl-10 for avatar (2.5rem), py-4 for vertical spacing */}
       {/* Timeline Node (Avatar/Icon) */}
-      <div className="flex-shrink-0 z-10">
+      {/* Positioned absolutely. left-0 places its left edge at the start of the pl-10 area. */}
+      {/* The timeline line in PostList is at left-5 (1.25rem) from PostList edge. */}
+      {/* This avatar, at left-0 relative to pl-10 parent, will have its center at 1.25rem from PostItem edge, aligning with the line. */}
+      <div className="absolute left-0 top-4 h-10 w-10 rounded-full flex items-center justify-center bg-background z-10">
         {isOriginalPost ? (
           <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center ring-2 ring-primary/50">
             <FolderKanban className="h-5 w-5 text-primary" />
@@ -84,7 +84,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
       </div>
 
       {/* Content Part */}
-      <div className="flex-1 min-w-0 pb-6"> {/* pb-6 for spacing, adjust as needed */}
+      <div className="min-w-0">
         <div className="flex justify-between items-baseline">
           <p className="text-sm">
             {isOriginalPost ? (
@@ -108,7 +108,7 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
         )}
         {!isOriginalPost && author.rank && (
             <p className="text-xs text-accent mt-0.5 font-medium flex items-center">
-                <Pin className="h-3 w-3 mr-1" /> {/* Placeholder, can be rank specific */}
+                <Pin className="h-3 w-3 mr-1" />
                 {author.rank}
             </p>
         )}
@@ -132,12 +132,11 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
           </div>
         )}
 
-        {/* Action Buttons - simplified for now */}
         <div className="mt-3 flex items-center space-x-2">
           <Button variant="ghost" size="sm" onClick={handleLike} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
             <ThumbsUp className="h-3.5 w-3.5 mr-1" /> Beğen ({post.likes})
           </Button>
-          {!post.isSolution && ( // Only show quote if not a solution already (or some other logic)
+          {!post.isSolution && (
             <Button variant="ghost" size="sm" onClick={handleQuoteClick} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
               <MessageSquareQuote className="h-3.5 w-3.5 mr-1" /> Alıntıla
             </Button>
@@ -152,13 +151,14 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTitle, top
               <Edit className="h-3.5 w-3.5 mr-1" /> Düzenle
             </Button>
           )}
-          {currentUser && (currentUser.id !== post.author.id || isOriginalPost) && ( // User can report others' posts, or the OP if they are not the author
+          {currentUser && (currentUser.id !== post.author.id || isOriginalPost) && (
             <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive px-2 py-1 h-auto text-xs">
               <AlertTriangle className="h-3.5 w-3.5 mr-1" /> Bildir
             </Button>
           )}
         </div>
-         {!isLastPost && <Separator className="mt-6 -ml-14 sm:-ml-16" />} {/* Adjust negative margin based on avatar + spacing */}
+        {/* Separator is now inside the content flow, appears after actions and before the end of PostItem if not the last post */}
+        {!isLastPost && <Separator className="mt-6" />}
       </div>
     </div>
   );
