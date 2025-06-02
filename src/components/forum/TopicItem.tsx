@@ -3,106 +3,102 @@ import Link from 'next/link';
 import type { Topic } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquare, Eye, ThumbsUp, Tag as TagIcon, Pin, Lock, Star } from 'lucide-react'; // Renamed Tag to TagIcon
+import { MessageSquare, ThumbsUp, Tag as TagIcon, Pin, Lock, Star } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from '@/lib/utils';
 
 interface TopicItemProps {
   topic: Topic;
 }
 
 const TopicItem = ({ topic }: TopicItemProps) => {
-  const IconComponent = topic.isPinned ? Pin : topic.isLocked ? Lock : MessageSquare;
   const iconColor = topic.isPinned ? 'text-accent' : topic.isLocked ? 'text-destructive' : 'text-primary';
 
-  return (
-    <TooltipProvider delayDuration={300}>
-      <Tooltip>
-        <Card className={`hover:shadow-md transition-shadow duration-200 ease-in-out bg-card overflow-hidden ${topic.isFeatured ? 'border-2 border-accent/70 shadow-accent/10' : ''}`}>
-          <TooltipTrigger asChild>
-            <CardContent className="p-4 flex flex-col sm:flex-row items-start justify-between gap-4 cursor-default">
-              <div className="flex items-center gap-3 flex-1 min-w-0">
-                <IconComponent className={`h-7 w-7 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <Link href={`/topic/${topic.id}`} className="block min-w-0"> {/* Added min-w-0 */}
-                      <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
-                        {topic.title}
-                      </h3>
-                    </Link>
-                    {topic.isFeatured && (
-                      <Badge variant="outline" className="border-accent text-accent text-xs px-1.5 py-0.5 flex-shrink-0"> {/* Added flex-shrink-0 */}
-                        <Star className="h-3 w-3 mr-1" /> Öne Çıkan
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
-                    <span>Başlatan:</span>
-                    <Link href={`/profile/${topic.author.id}`} className="flex items-center gap-1 hover:text-accent">
-                      <Avatar className="h-6 w-6">
-                        <AvatarImage src={topic.author.avatarUrl || 'https://placehold.co/24x24.png'} alt={topic.author.username} data-ai-hint="avatar gaming"/>
-                        <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
-                      </Avatar>
-                      <span className="font-medium text-foreground">{topic.author.username}</span>
-                    </Link>
-                    <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true, locale: tr })}</span>
-                  </div>
-                  {topic.tags && topic.tags.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {topic.tags.map(tag => (
-                        <Link href={`/search?tag=${encodeURIComponent(tag)}`} key={tag} legacyBehavior>
-                          <a className="inline-block">
-                            <Badge 
-                              variant="secondary" 
-                              className="text-xs px-1.5 py-0.5 bg-muted hover:bg-accent/20 hover:text-accent transition-colors cursor-pointer"
-                              role="button"
-                              tabIndex={0}
-                              aria-label={`"${tag}" etiketiyle arama yap`}
-                            >
-                              <TagIcon className="h-3 w-3 mr-1"/> {tag}
-                            </Badge>
-                          </a>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+  // Determine which icon to show based on topic status
+  let StatusIcon = null;
+  if (topic.isPinned) StatusIcon = Pin;
+  else if (topic.isLocked) StatusIcon = Lock;
 
-              <div className="
-                w-full text-sm text-muted-foreground
-                mt-4 pt-4 border-t border-border 
-                sm:mt-0 sm:pt-0 sm:border-t-0 
-                sm:w-[200px] sm:flex-shrink-0 
-                sm:pl-4 sm:border-l sm:border-border 
-                flex flex-col space-y-1.5 items-start
-              ">
-                 <div className="flex items-center gap-1.5" title="Cevaplar">
-                  <MessageSquare className="h-4 w-4" />
-                  <span>{topic.postCount} Cevap</span>
-                </div>
-                <div className="flex items-center gap-1.5" title="Görüntülenme">
-                  <Eye className="h-4 w-4" />
-                  <span>{topic.viewCount} Görüntülenme</span>
-                </div>
-                <div className="text-xs whitespace-nowrap">
-                  <span className="font-medium">Son cevap:</span> {topic.lastReplyAt ? formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr }) : '-'}
-                </div>
-              </div>
-            </CardContent>
-          </TooltipTrigger>
-          {topic.lastReplySnippet && topic.lastReplyAuthorUsername && topic.postCount > 0 && ( // Changed topic.postCount > 1 to > 0 for snippet
-            <TooltipContent side="bottom" align="start" className="bg-popover text-popover-foreground w-80 md:w-96 p-3">
-              <p className="text-xs text-muted-foreground mb-1">Son Cevap:</p>
-              <p className="text-sm font-semibold text-primary mb-1">{topic.lastReplyAuthorUsername}:</p>
-              <p className="text-sm whitespace-normal line-clamp-3">{topic.lastReplySnippet}</p>
-            </TooltipContent>
+  return (
+    <Card className={cn(
+      "bg-card shadow-sm hover:shadow-md transition-shadow duration-200 ease-in-out",
+      topic.isFeatured && "border-2 border-accent/50 shadow-accent/10"
+    )}>
+      <CardContent className="p-4 flex gap-4">
+        <Link href={`/profile/${topic.author.id}`} className="flex-shrink-0">
+          <Avatar className="h-10 w-10 sm:h-12 sm:w-12 border-2 border-transparent hover:border-primary transition-colors">
+            <AvatarImage src={topic.author.avatarUrl || `https://placehold.co/48x48.png`} alt={topic.author.username} data-ai-hint="avatar gaming"/>
+            <AvatarFallback>{topic.author.username.substring(0,1).toUpperCase()}</AvatarFallback>
+          </Avatar>
+        </Link>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1">
+            <Link href={`/topic/${topic.id}`} className="block min-w-0 group">
+              <h3 className="font-headline text-lg text-foreground group-hover:text-primary transition-colors truncate" title={topic.title}>
+                {StatusIcon && <StatusIcon className={cn("inline h-4 w-4 mr-1.5 align-middle -mt-0.5", iconColor)} />}
+                {topic.title}
+              </h3>
+            </Link>
+            {topic.isFeatured && (
+              <Badge variant="outline" className="border-accent text-accent text-xs px-1.5 py-0.5 mt-1 sm:mt-0 sm:ml-2 self-start sm:self-center flex-shrink-0">
+                <Star className="h-3 w-3 mr-1" /> Öne Çıkan
+              </Badge>
+            )}
+          </div>
+
+          <div className="text-xs text-muted-foreground mb-2">
+            <Link href={`/profile/${topic.author.id}`} className="hover:text-accent font-medium text-foreground/90">
+              {topic.author.username}
+            </Link>
+            <span className="mx-1">·</span>
+            <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true, locale: tr })}</span>
+          </div>
+
+          {topic.firstPostSnippet && (
+            <Link href={`/topic/${topic.id}`} className="block">
+              <p className="text-sm text-foreground/80 line-clamp-2 mb-2 break-words">
+                {topic.firstPostSnippet}
+              </p>
+            </Link>
           )}
-        </Card>
-      </Tooltip>
-    </TooltipProvider>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+            {topic.likeCount !== undefined && (
+              <div className="flex items-center text-muted-foreground" title="Beğeniler">
+                <ThumbsUp className="h-4 w-4 mr-1 text-blue-500" />
+                <span>{topic.likeCount}</span>
+              </div>
+            )}
+            <div className="flex items-center text-muted-foreground" title="Yorumlar">
+              <MessageSquare className="h-4 w-4 mr-1 text-green-500" />
+              <span>{topic.postCount}</span>
+            </div>
+            {topic.tags && topic.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1 items-center">
+                {topic.tags.slice(0, 3).map(tag => ( // Show max 3 tags initially
+                  <Link href={`/search?tag=${encodeURIComponent(tag)}`} key={tag} legacyBehavior>
+                    <a className="inline-block">
+                      <Badge 
+                        variant="secondary" 
+                        className="text-xs px-1.5 py-0.5 bg-muted hover:bg-accent/20 hover:text-accent transition-colors cursor-pointer"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`"${tag}" etiketiyle arama yap`}
+                      >
+                        <TagIcon className="h-3 w-3 mr-1"/> {tag}
+                      </Badge>
+                    </a>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
 

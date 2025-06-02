@@ -1375,32 +1375,29 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
   return flattenCategoriesForSelect(allCategories);
 };
 
-// Populate last reply snippets for topics
+// Populate last reply snippets, first post snippets, and like counts for topics
 mockTopics.forEach(topic => {
   const relevantPosts = mockPosts
     .filter(post => post.topicId === topic.id)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()); // Sort by oldest first for firstPostSnippet
 
-  if (relevantPosts.length > 0) { // Ensure there is at least one post for lastReplyAt
-    topic.lastReplyAt = relevantPosts[0].createdAt;
-    if (relevantPosts.length > 0) { // Check again if there are posts for snippet logic
-        const lastReply = relevantPosts[0];
-        // Snippet only if there are multiple posts or if the single post is not by the topic author (implies a reply)
-        if (relevantPosts.length > 1 || (relevantPosts.length === 1 && lastReply.author.id !== topic.author.id)) {
-            topic.lastReplyAuthorUsername = lastReply.author.username;
-            topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
-        } else if (relevantPosts.length === 1 && lastReply.author.id === topic.author.id) {
-            // If only one post and it's by the topic author, no snippet or last reply author
-            topic.lastReplyAuthorUsername = undefined;
-            topic.lastReplySnippet = undefined;
-        }
-    }
-  } else { // If no posts, set lastReplyAt to createdAt
-    topic.lastReplyAt = topic.createdAt;
-    topic.lastReplyAuthorUsername = undefined;
-    topic.lastReplySnippet = undefined;
+  if (relevantPosts.length > 0) {
+    const firstPost = relevantPosts[0];
+    topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
+    topic.likeCount = firstPost.likes; // Use likes of the first post as topic's likeCount
+
+    const lastReply = relevantPosts[relevantPosts.length - 1]; // Last post is the actual last reply
+    topic.lastReplyAt = lastReply.createdAt;
+    topic.lastReplyAuthorUsername = lastReply.author.username;
+    topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+  } else {
+    topic.lastReplyAt = topic.createdAt; // If no posts, last reply is topic creation
+    topic.firstPostSnippet = topic.title; // Fallback snippet
+    topic.likeCount = 0; // Default like count
   }
-  topic.postCount = relevantPosts.length;
+  topic.postCount = relevantPosts.length; // This is actually reply count, if first post is topic content
+                                        // If first post is also in mockPosts, then topic.postCount might be more like "total messages"
+                                        // For "comments" in social media, postCount is fine.
 });
     
 
@@ -1410,13 +1407,31 @@ const updateCategoryCounts = (categories: Category[]): void => {
     if (category.subCategories && category.subCategories.length > 0) {
       updateCategoryCounts(category.subCategories);
       category.topicCount = category.subCategories.reduce((sum, subCat) => sum + subCat.topicCount, 0);
+      // For parent categories, sum up topic counts of children
+      // The post counts will be derived from their topics below.
       category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
+
     } else {
       const topicsInCat = mockTopics.filter(t => t.categoryId === category.id);
       category.topicCount = topicsInCat.length;
-      category.postCount = topicsInCat.reduce((sum, topic) => sum + topic.postCount, 0);
+      // Sum of postCount (replies) + number of topics (initial posts)
+      category.postCount = topicsInCat.reduce((sum, topic) => sum + (topic.postCount || 0), 0) + topicsInCat.length;
     }
   });
 };
 updateCategoryCounts(mockCategories);
+// Recalculate overall post counts for categories that have subcategories
+// After individual subcategory counts are set
+const recalculateParentPostCounts = (categories: Category[]): void => {
+  categories.forEach(category => {
+    if (category.subCategories && category.subCategories.length > 0) {
+      recalculateParentPostCounts(category.subCategories); // Recurse first
+      category.postCount = category.subCategories.reduce((sum, subCat) => sum + subCat.postCount, 0);
+    }
+    // If it's a leaf category, its postCount should be correctly set by initial topic.postCount summation
+    // This ensures parent counts are sums of children counts after children are processed.
+  });
+};
+recalculateParentPostCounts(mockCategories);
+
 

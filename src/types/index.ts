@@ -50,6 +50,8 @@ export interface Topic {
   lastReplyAuthorUsername?: string; // Added for tooltip
   lastReplySnippet?: string; // Added for tooltip
   isHidden?: boolean; // Added for moderation
+  firstPostSnippet?: string; // Snippet of the first post
+  likeCount?: number; // Likes for the topic/first post
 }
 
 export interface Post {
@@ -94,3 +96,4 @@ export interface RankSet {
   icon?: React.ElementType;
   ranks: RankInfo[];
 }
+
