@@ -2,13 +2,13 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard } from 'lucide-react';
+import { ShoppingCart, FileText, ShieldCheck as ShieldCheckIcon, Users, ChevronDown, LogIn, UserPlus, User as UserIcon, LogOut, Settings, Menu, Search as SearchIconLucide, Sparkles, Shield, Trophy, UserCog, LayoutDashboard, Palette } from 'lucide-react'; // Added Palette
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, mockLogout } from '@/hooks/useCurrentUser';
 import type { NavItem } from '@/types';
 import Logo from '@/components/shared/Logo';
-import { useRouter, usePathname } from 'next/navigation'; // Added usePathname
+import { useRouter, usePathname } from 'next/navigation';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,14 +25,14 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ThemeSwitcher from './ThemeSwitcher'; // Added ThemeSwitcher import
 
 
 const Header = () => {
   const currentUser = useCurrentUser();
   const router = useRouter();
-  const pathname = usePathname(); // Get current path
+  const pathname = usePathname(); 
 
-  // Hide header if in admin section
   if (pathname.startsWith('/admin')) {
     return null;
   }
@@ -52,13 +52,11 @@ const Header = () => {
 
   const otherNavItems: NavItem[] = [
     { href: '/rules', label: 'Kurallar', icon: Shield },
-    { href: '/users', label: 'Liderlik Tablosu', icon: Trophy }, // Changed from Üyeler to Liderlik Tablosu
+    { href: '/users', label: 'Liderlik Tablosu', icon: Trophy }, 
     { href: '/contests', label: 'Yarışmalar', icon: Trophy },
     { href: '/ranks', label: 'Rütbeler', icon: ShieldCheckIcon }, 
   ];
 
-  // Admin navigation items are now handled by AdminSidebar and AdminLayout
-  // They are kept here for the mobile menu if the user is admin and not in /admin path
   const adminSpecificNavItemsForMobileHeader: NavItem[] = [
      { href: '/admin/dashboard', label: 'Admin Paneli', icon: LayoutDashboard, adminRequired: true },
   ];
@@ -113,7 +111,7 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center space-x-2 lg:space-x-3">
-          <div className="relative">
+          <div className="relative hidden sm:block"> {/* Hide search on very small screens initially */}
             <SearchIconLucide className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
@@ -126,6 +124,8 @@ const Header = () => {
               }}
             />
           </div>
+          
+          <ThemeSwitcher /> {/* Added ThemeSwitcher */}
 
           {currentUser ? (
             <DropdownMenu>
@@ -199,13 +199,27 @@ const Header = () => {
                   <span className="sr-only">Menüyü Aç</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-card border-l-border p-4">
-                <nav className="flex flex-col space-y-3 mt-6">
+              <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-card border-l-border p-4 flex flex-col">
+                {/* Mobile Search */}
+                <div className="relative mb-4 mt-4 sm:hidden">
+                  <SearchIconLucide className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Ara..."
+                    className="pl-8 pr-2 w-full h-9 bg-input text-sm"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && e.currentTarget.value.trim() !== '') {
+                        router.push(`/search?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
+                      }
+                    }}
+                  />
+                </div>
+                <nav className="flex flex-col space-y-2 flex-grow">
                    {renderNavItems(true)}
                    {currentUser && currentUser.role === 'admin' && (
                      <>
-                        <DropdownMenuSeparator className="my-2 bg-border"/>
-                        {adminSpecificNavItemsForMobileHeader.map(item => ( // Use mobile-specific admin links
+                        <DropdownMenuSeparator className="my-1 bg-border"/>
+                        {adminSpecificNavItemsForMobileHeader.map(item => ( 
                            <SheetClose key={item.label} asChild>
                              <Button variant="ghost" asChild className="justify-start w-full">
                                <Link href={item.href} className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors">
@@ -217,9 +231,9 @@ const Header = () => {
                         ))}
                      </>
                    )}
-                  <DropdownMenuSeparator className="my-2 bg-border"/>
-                   {!currentUser && (
+                  {!currentUser && (
                     <>
+                      <DropdownMenuSeparator className="my-1 bg-border"/>
                        <SheetClose asChild>
                          <Button variant="default" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground justify-start w-full">
                           <Link href="/login" className="flex items-center space-x-2 text-base">
@@ -247,3 +261,5 @@ const Header = () => {
 };
 
 export default Header;
+
+    
