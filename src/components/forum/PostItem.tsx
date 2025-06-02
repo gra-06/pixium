@@ -30,9 +30,20 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, onQuote }: Post
   const currentUser = useCurrentUser();
 
   const handleReport = () => {
+    const reportDetails = {
+      postId: post.id,
+      reportedContentCreatorUsername: post.author.username,
+      reportedContentCreatorId: post.author.id,
+      reporterUsername: currentUser ? currentUser.username : 'Anonymous',
+      reporterUserId: currentUser ? currentUser.id : 'N/A',
+      reportTimestamp: new Date().toISOString(),
+    };
+
+    console.log("İçerik Raporlama Detayları (Prototip):", reportDetails);
+
     toast({
-      title: "İçerik Bildirildi (Mock)",
-      description: `${author.username} kullanıcısının gönderisi incelenmek üzere bildirildi.`,
+      title: "İçerik Bildirildi (Prototip)",
+      description: `${author.username} kullanıcısının gönderisi incelenmek üzere bildirildi. Detaylar konsola yazdırıldı.`,
       variant: "default",
     });
   };
