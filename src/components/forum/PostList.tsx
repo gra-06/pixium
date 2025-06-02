@@ -17,18 +17,19 @@ const PostList = ({ posts, topicAuthorId, topicTitle, topicTags, onQuote }: Post
 
   return (
     <div className="relative">
-      {/* Main timeline vertical line */}
-      {/* The line is positioned considering PostItem's pl-12/pl-14 for avatar. Center of a 10-11 wide avatar is 5-5.5. */}
-      <div className="absolute left-5 sm:left-[1.375rem] top-4 bottom-0 w-0.5 bg-border/60 -translate-x-1/2"></div>
+      {/* Main timeline vertical line - aligned to where avatar/icon nodes will be centered */}
+      {/* left-6 is 1.5rem. Avatars are 2.5rem wide, so their center is 1.25rem from their edge. */}
+      {/* Line starts from the top of the first avatar and extends to the bottom of the list */}
+      <div className="absolute left-6 top-4 bottom-0 w-0.5 bg-border/60 -translate-x-1/2"></div>
       
-      <div className="space-y-4 sm:space-y-6"> {/* Added space between PostItem cards */}
+      <div className="space-y-4 sm:space-y-6">
         {posts.map((post, index) => (
           <PostItem
             key={post.id}
             post={post}
             isOriginalPost={index === 0}
             topicAuthorId={topicAuthorId}
-            topicTitle={index === 0 ? topicTitle : undefined} // Topic title is for context, not direct display in OP card
+            topicTitle={index === 0 ? topicTitle : undefined}
             topicTags={index === 0 ? topicTags : undefined}
             onQuote={onQuote}
           />

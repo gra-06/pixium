@@ -19,10 +19,9 @@ interface PostItemProps {
   post: Post;
   isOriginalPost?: boolean;
   topicAuthorId: string;
-  topicTitle?: string; // Kept for context, but won't be displayed directly in OP content
+  topicTitle?: string;
   topicTags?: string[];
   onQuote: (text: string) => void;
-  // isLastPost prop is no longer needed as Separator is removed
 }
 
 const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQuote }: PostItemProps) => {
@@ -60,10 +59,16 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
   const canMarkAsSolution = currentUser && !isOriginalPost && !post.isSolution && (currentUser.id === topicAuthorId || currentUser.role === 'admin' || currentUser.role === 'moderator');
 
   const formattedDate = format(new Date(post.createdAt), "dd MMM yyyy, HH:mm", { locale: tr });
+  
+  // Avatar/Icon node is 10-11 units wide (2.5rem - 2.75rem). Centered at 1.5rem (left-6).
+  // So right edge of avatar is at 1.5rem + ~1.3rem = ~2.8rem.
+  // Content card should start after this. ml-12 (3rem) for OP, ml-20 (5rem) for replies.
+  const contentMarginClass = isOriginalPost ? "ml-12 sm:ml-14" : "ml-[4.5rem] sm:ml-[5.5rem]"; // ~1.5rem indentation for replies
 
   return (
-    <div className="relative pl-12 sm:pl-14"> {/* Increased padding for avatar */}
-      <div className="absolute left-0 top-4 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-background z-10">
+    <div className="relative"> {/* PostItem Root */}
+      {/* Avatar/Icon Node - Centered on the timeline line */}
+      <div className="absolute top-4 left-6 transform -translate-x-1/2 z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-background">
         {isOriginalPost ? (
           <div className="h-full w-full rounded-full bg-primary/10 flex items-center justify-center ring-1 ring-primary/30">
             <FolderKanban className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
@@ -72,13 +77,17 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
           <Link href={`/profile/${author.id}`}>
             <Avatar className="h-full w-full border-2 border-border hover:border-accent transition-colors">
               <AvatarImage src={author.avatarUrl || `https://placehold.co/44x44.png`} alt={author.username} data-ai-hint={author.dataAiHint || "avatar user"} />
-              <AvatarFallback>{author.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="text-sm">{author.username.substring(0, 2).toUpperCase()}</AvatarFallback>
             </Avatar>
           </Link>
         )}
       </div>
 
-      <div className="bg-card rounded-lg shadow-sm border border-border/50 overflow-hidden">
+      {/* Content Card */}
+      <div className={cn(
+          "bg-card rounded-lg shadow-sm border border-border/50 overflow-hidden",
+          contentMarginClass
+      )}>
         <div className="p-3 sm:p-4">
           <div className="flex justify-between items-start mb-2">
             <div>
@@ -133,12 +142,12 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId, topicTags, onQu
                   <CheckCircle className="h-3.5 w-3.5 mr-1" /> Çözüm
                 </Button>
               )}
-              {canManagePost && !isOriginalPost && ( // OP düzenleme farklı bir yerden yönetilmeli (konu düzenleme gibi)
+              {canManagePost && !isOriginalPost && ( 
                 <Button variant="ghost" size="sm" onClick={() => toast({ title: "Düzenle (Mock)"})} className="text-muted-foreground hover:text-primary px-2 py-1 h-auto text-xs">
                   <Edit className="h-3.5 w-3.5 mr-1" /> Düzenle
                 </Button>
               )}
-              {currentUser && (currentUser.id !== post.author.id || isOriginalPost) && ( // Kullanıcı kendi OP'sini bildiremez (ama başkası bildirebilir)
+              {currentUser && (currentUser.id !== post.author.id || isOriginalPost) && (
                 <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive px-2 py-1 h-auto text-xs ml-auto">
                   <AlertTriangle className="h-3.5 w-3.5 mr-1" /> Bildir
                 </Button>
