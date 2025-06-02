@@ -44,6 +44,8 @@ export interface Topic {
   isLocked?: boolean;
   isPinned?: boolean;
   isFeatured?: boolean; // Added for featured content
+  lastReplyAuthorUsername?: string; // Added for tooltip
+  lastReplySnippet?: string; // Added for tooltip
 }
 
 export interface Post {

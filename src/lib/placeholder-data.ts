@@ -255,7 +255,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[0],
     createdAt: new Date(2023, 0, 15, 10, 0, 0).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 10, 5, 0).toISOString(), // Updated
-    postCount: 58, // Updated
+    postCount: 5, // Updated
     viewCount: 1150,
     tags: ['hoşgeldiniz', 'duyuru', 'kurallar'],
     isPinned: true,
@@ -268,7 +268,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[1],
     createdAt: new Date(2024, 0, 1, 14, 0, 0).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 11, 20, 0).toISOString(), // Updated
-    postCount: 128, // Updated
+    postCount: 3, // Updated
     viewCount: 2500,
     tags: ['tartışma', 'öne çıkanlar', '2024'],
     isFeatured: true,
@@ -280,7 +280,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[3], // CyberNinja
     createdAt: new Date(2024, 4, 10, 11,0,0).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 9, 10, 0).toISOString(), // Updated
-    postCount: 88, // Updated
+    postCount: 3, // Updated
     viewCount: 1220,
     tags: ['cyberrush', 'yama', 'güncelleme', 'tartışma'],
   },
@@ -291,7 +291,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[6], // RPGQueen
     createdAt: new Date(2024, 3, 5, 18,0,0).toISOString(),
     lastReplyAt: new Date(2024, 6, 16, 19, 30, 0).toISOString(), // Updated
-    postCount: 102, // Updated
+    postCount: 3, // Updated
     viewCount: 1310,
     tags: ['mystic-realms', 'rehber', 'sınıflar', 'build'],
     isFeatured: true,
@@ -303,7 +303,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[13], // HardwareGuru
     createdAt: new Date(2024, 5, 1, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 6, 15, 15, 0, 0).toISOString(), // Updated
-    postCount: 75, // Updated
+    postCount: 3, // Updated
     viewCount: 990,
     tags: ['pc-toplama', 'donanım', 'bütçe', 'rehber'],
   },
@@ -314,7 +314,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[5], // StrategyKing
     createdAt: new Date(2024, 5, 3, 10,0,0).toISOString(),
     lastReplyAt: new Date(2024, 6, 16, 12, 0, 0).toISOString(), // Updated
-    postCount: 121, // Updated
+    postCount: 2, // Updated
     viewCount: 1150,
     tags: ['strateji', 'tartışma', 'favoriler', 'analiz'],
   },
@@ -326,7 +326,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[11], // ESportsNut
     createdAt: new Date(2024, 2, 15).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 14, 15, 0).toISOString(), // Updated
-    postCount: 253, // Updated
+    postCount: 3, // Updated
     viewCount: 3500,
     tags: ['konsol', 'ps5', 'xbox', 'karşılaştırma'],
     isFeatured: true,
@@ -338,7 +338,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[9], // MobileMaster
     createdAt: new Date(2024, 3, 20).toISOString(),
     lastReplyAt: new Date(2024, 6, 9).toISOString(),
-    postCount: 95,
+    postCount: 1,
     viewCount: 850,
     tags: ['mobil oyun', 'tavsiye', 'ios', 'android'],
   },
@@ -349,7 +349,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[4], // RetroGamer
     createdAt: new Date(2024, 4, 5).toISOString(),
     lastReplyAt: new Date(2024, 6, 16, 20, 0, 0).toISOString(), // Updated
-    postCount: 67, // Updated
+    postCount: 2, // Updated
     viewCount: 720,
     tags: ['retro', 'klasik oyunlar', 'nostalji'],
   },
@@ -360,7 +360,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[15], // ModMaker
     createdAt: new Date(2024, 1, 10).toISOString(),
     lastReplyAt: new Date(2024, 6, 15, 18, 0, 0).toISOString(), // Updated
-    postCount: 133, // Updated
+    postCount: 3, // Updated
     viewCount: 1500,
     tags: ['oyun geliştirme', 'unity', 'unreal', 'başlangıç'],
   },
@@ -371,7 +371,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[0], // GamerGod
     createdAt: new Date(2024, 5, 10).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 8, 0, 0).toISOString(), // Updated
-    postCount: 90, // Updated
+    postCount: 2, // Updated
     viewCount: 920,
     tags: ['fps', 'oyun mekanikleri', 'tartışma'],
   },
@@ -382,7 +382,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[10], // VRVoyager (let's assume interested in space)
     createdAt: new Date(2024, 6, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 13, 45, 0).toISOString(), // Updated
-    postCount: 47, // Updated
+    postCount: 2, // Updated
     viewCount: 600,
     tags: ['star voyager', 'mmo', 'uzay', 'genişleme'],
     isFeatured: true,
@@ -394,7 +394,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[13], // HardwareGuru
     createdAt: new Date(2024, 5, 20).toISOString(),
     lastReplyAt: new Date(2024, 6, 15).toISOString(),
-    postCount: 110,
+    postCount: 1,
     viewCount: 1300,
     tags: ['ekran kartı', 'donanım', 'tavsiye', 'pc'],
   },
@@ -405,7 +405,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[20], // PlayerOne21
     createdAt: new Date(2024, 4, 25).toISOString(),
     lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 77,
+    postCount: 1,
     viewCount: 800,
     tags: ['twitch', 'yayıncı', 'canlı yayın', 'favoriler'],
   },
@@ -416,7 +416,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[11], // ESportsNut
     createdAt: new Date(2024, 5, 5).toISOString(),
     lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 92,
+    postCount: 1,
     viewCount: 1050,
     tags: ['espor', 'turnuva', 'takvim', 'profesyonel oyun'],
   },
@@ -427,7 +427,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[6], // RPGQueen
     createdAt: new Date(2024, 6, 2).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 16, 5, 0).toISOString(), // Updated
-    postCount: 38, // Updated
+    postCount: 2, // Updated
     viewCount: 450,
     tags: ['rpg', 'karakter gelişimi', 'tartışma'],
   },
@@ -438,7 +438,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[17], // SoundSculptor
     createdAt: new Date(2024, 3, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 12).toISOString(),
-    postCount: 105,
+    postCount: 2,
     viewCount: 1100,
     tags: ['oyun müziği', 'soundtrack', 'nostalji', 'tartışma'],
     isFeatured: true,
@@ -450,7 +450,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[10], // VRVoyager
     createdAt: new Date(2024, 5, 12).toISOString(),
     lastReplyAt: new Date(2024, 6, 11).toISOString(),
-    postCount: 60,
+    postCount: 1,
     viewCount: 700,
     tags: ['vr', 'sanal gerçeklik', 'gelecek', 'teknoloji'],
   },
@@ -461,7 +461,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[22], // GamerGirl22
     createdAt: new Date(2024, 2, 22).toISOString(),
     lastReplyAt: new Date(2024, 6, 10).toISOString(),
-    postCount: 140,
+    postCount: 2,
     viewCount: 1800,
     tags: ['fifa', 'efootball', 'futbol', 'spor', 'karşılaştırma'],
   },
@@ -472,7 +472,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[34], // KappaLegend - a leader type
     createdAt: new Date(2024, 6, 5).toISOString(),
     lastReplyAt: new Date(2024, 6, 16).toISOString(),
-    postCount: 20,
+    postCount: 1,
     viewCount: 300,
     tags: ['klan', 'takım', 'üye alımı', 'aktif'],
   },
@@ -483,7 +483,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[5], // StrategyKing
     createdAt: new Date(2024, 4, 18).toISOString(),
     lastReplyAt: new Date(2024, 6, 9).toISOString(),
-    postCount: 55,
+    postCount: 1,
     viewCount: 650,
     tags: ['kingdoms conquest', 'strateji', 'rehber', 'fetih'],
   },
@@ -494,7 +494,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[24], // TheStrategist25 (can be interested in sims)
     createdAt: new Date(2024, 3, 28).toISOString(),
     lastReplyAt: new Date(2024, 6, 8).toISOString(),
-    postCount: 40,
+    postCount: 1,
     viewCount: 500,
     tags: ['simülasyon', 'gerçekçilik', 'tartışma'],
   },
@@ -505,7 +505,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[14], // StorySeeker
     createdAt: new Date(2024, 6, 10).toISOString(),
     lastReplyAt: new Date(2024, 6, 17, 17, 0, 0).toISOString(), // Updated
-    postCount: 18, // Updated
+    postCount: 3, // Updated
     viewCount: 250,
     tags: ['oyun incelemesi', 'aetherium', 'yeni oyun', 'rpg'],
     isFeatured: true,
@@ -517,7 +517,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[1], // PixelPrincess (as content creator)
     createdAt: new Date(2024, 5, 25).toISOString(),
     lastReplyAt: new Date(2024, 6, 14).toISOString(),
-    postCount: 30,
+    postCount: 1,
     viewCount: 400,
     tags: ['youtube', 'oyun haberleri', 'tanıtım', 'içerik üretici'],
   },
@@ -528,7 +528,7 @@ export const mockTopics: Topic[] = [
     author: mockUsers[49], // TheFinalBoss
     createdAt: new Date(2024, 2, 1).toISOString(),
     lastReplyAt: new Date(2024, 6, 13).toISOString(),
-    postCount: 180,
+    postCount: 1,
     viewCount: 2200,
     tags: ['boss savaşı', 'zor oyunlar', 'tartışma', 'deneyimler'],
   }
@@ -829,6 +829,126 @@ export const mockPosts: Post[] = [
     content: 'Helldivers 2\'de arkadaşlarımla zorlu bir görevi son saniyede tamamlamak kesinlikle bu yılki favori anılarımdan biriydi!',
     createdAt: new Date(2024, 6, 17, 11, 20, 0).toISOString(),
     likes: 55,
+  },
+  {
+    id: 'post37',
+    topicId: 'topic1',
+    author: mockUsers[3],
+    content: 'Harika bir topluluk! Katıldığım için mutluyum.',
+    createdAt: new Date(2024, 6, 18, 9,0,0).toISOString(),
+    likes: 5,
+  },
+  {
+    id: 'post38',
+    topicId: 'topic23',
+    author: mockUsers[7],
+    content: 'Aetherium gerçekten de yılın sürprizlerinden biri olabilir. İndirimleri takip ediyorum!',
+    createdAt: new Date(2024, 6, 18, 10,15,0).toISOString(),
+    likes: 7,
+  },
+  {
+    id: 'post39',
+    topicId: 'topic4',
+    author: mockUsers[12],
+    content: 'Mystic Realms\'de Necromancer build\'i deneyen var mı? PvP\'de nasıl performans gösteriyor merak ediyorum.',
+    createdAt: new Date(2024, 6, 18, 11,30,0).toISOString(),
+    likes: 11,
+  },
+  {
+    id: 'post40',
+    topicId: 'topic3',
+    author: mockUsers[20],
+    content: 'CyberRush\'ın yeni yamasıyla gelen performans iyileştirmeleri gerçekten fark ediliyor. Artık daha akıcı!',
+    createdAt: new Date(2024, 6, 18, 12,45,0).toISOString(),
+    likes: 9,
+  },
+  {
+    id: 'post41',
+    topicId: 'topic5',
+    author: mockUsers[26],
+    content: 'PC toplama konusunda RAM hızları ne kadar önemli? 3200 MHz ile 3600 MHz arasında büyük fark olur mu?',
+    createdAt: new Date(2024, 6, 18, 14,0,0).toISOString(),
+    likes: 6,
+  },
+  {
+    id: 'post42',
+    topicId: 'topic7',
+    author: mockUsers[30],
+    content: 'PS5\'in DualSense kontrolcüsü gerçekten oyun deneyimini farklı bir boyuta taşıyor bence.',
+    createdAt: new Date(2024, 6, 18, 15,15,0).toISOString(),
+    likes: 14,
+  },
+  {
+    id: 'post43',
+    topicId: 'topic10',
+    author: mockUsers[18],
+    content: 'Oyun geliştirmede ses tasarımı hakkında daha fazla kaynak ve tartışma görmek isterim.',
+    createdAt: new Date(2024, 6, 18, 16,30,0).toISOString(),
+    likes: 8,
+  },
+  {
+    id: 'post44',
+    topicId: 'topic12',
+    author: mockUsers[33],
+    content: 'Star Voyager Online\'da hangi fraksiyonu seçtiniz? Ben galaktik imparatorluğa katıldım!',
+    createdAt: new Date(2024, 6, 18, 17,45,0).toISOString(),
+    likes: 5,
+  },
+  {
+    id: 'post45',
+    topicId: 'topic16',
+    author: mockUsers[37],
+    content: 'RPG oyunlarında seçimlerin hikayeye etkisi benim için en önemli unsur.',
+    createdAt: new Date(2024, 6, 18, 19,0,0).toISOString(),
+    likes: 10,
+  },
+  {
+    id: 'post46',
+    topicId: 'topic11',
+    author: mockUsers[40],
+    content: 'Apex Legends\'daki ping sistemi hala diğer FPS oyunları için bir standart olmalı.',
+    createdAt: new Date(2024, 6, 18, 20,15,0).toISOString(),
+    likes: 12,
+  },
+  {
+    id: 'post47',
+    topicId: 'topic1',
+    author: mockUsers[43],
+    content: 'Selamlar, SigmaScribe ben. Forumda güzel tartışmalar dönüyor gibi, takipteyim!',
+    createdAt: new Date(2024, 6, 19, 9,30,0).toISOString(),
+    likes: 3,
+  },
+  {
+    id: 'post48',
+    topicId: 'topic2',
+    author: mockUsers[45],
+    content: 'Benim için bu yılki en iyi oyun anı, Stardew Valley\'de ilk dev mahsulümü almak oldu. Küçük ama tatmin edici!',
+    createdAt: new Date(2024, 6, 19, 10,45,0).toISOString(),
+    likes: 17,
+  },
+  {
+    id: 'post49',
+    topicId: 'topic23',
+    author: mockUsers[47],
+    content: 'Aetherium\'u kesinlikle deneyeceğim. Bağımsız yapımlara her zaman destek olmak lazım.',
+    createdAt: new Date(2024, 6, 19, 12,0,0).toISOString(),
+    likes: 6,
+  },
+  {
+    id: 'post50',
+    topicId: 'topic19',
+    author: mockUsers[50],
+    content: 'eFootball\'un mobil versiyonu şaşırtıcı derecede iyi. Konsoldaki kadar olmasa da keyif veriyor.',
+    createdAt: new Date(2024, 6, 19, 13,15,0).toISOString(),
+    likes: 8,
+  },
+  {
+    id: 'post51',
+    topicId: 'topic9',
+    author: mockUsers[52],
+    content: 'Retro oyunlardan Monkey Island serisinin yeri bende ayrıdır. O mizah, o bulmacalar...',
+    createdAt: new Date(2024, 6, 19, 14,30,0).toISOString(),
+    likes: 11,
   }
 ];
 
@@ -1074,4 +1194,30 @@ export const getFlattenedCategoriesForMoveDialog = async (): Promise<{ id: strin
   return flattenCategoriesForSelect(allCategories);
 };
 
+// Populate last reply snippets for topics
+mockTopics.forEach(topic => {
+  const relevantPosts = mockPosts
+    .filter(post => post.topicId === topic.id)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  if (relevantPosts.length > 1) { // Only consider if there's more than the OP
+    const lastReply = relevantPosts[0]; // The most recent post is the first after sorting
+    if (lastReply.author.id !== topic.author.id || relevantPosts.length > 1) { // Ensure it's a reply or there are other posts
+        topic.lastReplyAuthorUsername = lastReply.author.username;
+        topic.lastReplySnippet = lastReply.content.substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+    }
+  } else if (relevantPosts.length === 1 && relevantPosts[0].author.id !== topic.author.id ) {
+    // This case is tricky: if postCount is 1, but the author is different than topic author
+    // This implies the topic might have been created by an admin and the first 'reply' is the actual content.
+    // For simplicity now, we only populate if topic.postCount > 1 (meaning at least one actual reply beyond OP)
+    // The `postCount` in `mockTopics` should ideally reflect the number of replies for this logic to be cleaner.
+    // For now, if there's only one post, we won't show a "last reply" snippet from it.
+  }
+   // Update topic's postCount to be the actual number of posts found
+  topic.postCount = relevantPosts.length;
+  if (relevantPosts.length > 0) {
+    topic.lastReplyAt = relevantPosts[0].createdAt;
+  }
+
+});
     
