@@ -2,7 +2,7 @@
 import type { User } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CalendarDays, Gamepad2, ExternalLink, ShieldCheck } from 'lucide-react';
+import { CalendarDays, Gamepad2, ExternalLink, ShieldCheck, Twitch, MessageSquare as DiscordIcon } from 'lucide-react';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
@@ -15,6 +15,26 @@ interface UserProfileCardProps {
 
 const UserProfileCard = ({ user }: UserProfileCardProps) => {
   const roleText = user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Değerli Üye';
+
+  const getPlatformIcon = (platform: string) => {
+    switch (platform.toLowerCase()) {
+      case 'steam':
+        return <Gamepad2 className="h-4 w-4" />;
+      case 'psn':
+        return <Gamepad2 className="h-4 w-4" />; // Placeholder, consider a PS icon if available
+      case 'xbox':
+        return <Gamepad2 className="h-4 w-4" />; // Placeholder, consider an Xbox icon
+      case 'nintendo':
+        return <Gamepad2 className="h-4 w-4" />; // Placeholder
+      case 'twitch':
+        return <Twitch className="h-4 w-4" />;
+      case 'discord':
+        return <DiscordIcon className="h-4 w-4" />;
+      default:
+        return <Gamepad2 className="h-4 w-4" />;
+    }
+  };
+
   return (
     <Card className="overflow-hidden shadow-xl">
       <div className="bg-gradient-to-r from-primary via-purple-500 to-accent h-32 md:h-40 relative">
@@ -25,6 +45,7 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
             className="w-full h-full object-cover opacity-70"
             layout="fill"
             objectFit="cover"
+            priority={true}
           />
       </div>
       <CardHeader className="flex flex-col items-center text-center -mt-20 md:-mt-24 relative z-10">
@@ -63,18 +84,18 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
 
         {user.linkedGameAccounts && user.linkedGameAccounts.length > 0 && (
           <div>
-            <h3 className="font-headline text-lg text-foreground mb-2">Bağlı Oyun Hesapları</h3>
+            <h3 className="font-headline text-lg text-foreground mb-3">Bağlı Hesaplar</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {user.linkedGameAccounts.map(account => (
                 <a 
-                  key={account.platform} 
+                  key={account.platform + account.accountId} 
                   href={account.url || '#'}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-secondary-foreground rounded-md text-xs hover:bg-accent hover:text-accent-foreground transition-colors"
                   title={`${account.platform} profili: ${account.accountId}`}
                 >
-                  <Gamepad2 className="h-4 w-4" /> 
+                  {getPlatformIcon(account.platform)}
                   <span className="font-semibold">{account.platform}:</span> {account.accountId}
                   {account.url && <ExternalLink className="h-3 w-3 ml-1 opacity-70" />}
                 </a>

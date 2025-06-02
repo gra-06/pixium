@@ -22,7 +22,9 @@ export const mockUsers: User[] = [
     description: 'FPS profesyoneli, retro oyunları sever. Hafta sonları yayın yapıyor!',
     linkedGameAccounts: [
       { platform: 'Steam', accountId: 'gamergod123', url: 'https://steamcommunity.com/id/gamergod123' },
-      { platform: 'PSN', accountId: 'GamerGod_PS' }
+      { platform: 'PSN', accountId: 'GamerGod_PS' },
+      { platform: 'Twitch', accountId: 'GamerGodLive', url: 'https://twitch.tv/gamergodlive'},
+      { platform: 'Discord', accountId: 'GamerGod#0001', url: 'https://discord.gg/gamergod'}
     ],
     points: 12500,
     badges: [
@@ -45,7 +47,10 @@ export const mockUsers: User[] = [
     coverImageUrl: '/placeholder-images/pixelprincess-cover.jpg',
     dataAiHint: 'female avatar fantasy',
     description: 'Bağımsız oyun meraklısı ve RPG aşığı.',
-    linkedGameAccounts: [{ platform: 'Nintendo', accountId: 'PixelP' }],
+    linkedGameAccounts: [
+        { platform: 'Nintendo', accountId: 'PixelP' },
+        { platform: 'Discord', accountId: 'PixelPrincess#1234', url: 'https://discord.gg/pixelprincess'}
+    ],
     points: 8500,
     badges: [
         { id: 'badge3', name: 'Yardımsever El', icon: 'Handshake', description: '10 çözüm sağladı.' },
@@ -66,6 +71,9 @@ export const mockUsers: User[] = [
     coverImageUrl: 'https://placehold.co/1200x300.png?text=NoobMaster+Cover',
     dataAiHint: 'anonymous avatar',
     description: 'Sadece öğrenmek için buradayım!',
+    linkedGameAccounts: [
+        { platform: 'Twitch', accountId: 'NoobMasterStreams', url: 'https://twitch.tv/noobmasterstreams'}
+    ],
     points: 50,
     badges: [ 
         { id: 'badge-welcome', name: 'Hoş Geldin!', icon: 'Smile', description: 'Foruma katıldı.'},
@@ -90,6 +98,10 @@ export const mockUsers: User[] = [
     ], 
     role: 'user', rank: 'Lonca Yoldaşı', createdAt: new Date(2023, 2, 5).toISOString(), avatarUrl: 'https://placehold.co/160x160.png?text=RG', dataAiHint: 'retro pixel', totalPosts: 40, totalTopics: 5 },
   { id: 'user6', username: 'StrategyKing', points: 3500, 
+    linkedGameAccounts: [
+        { platform: 'Steam', accountId: 'StratKing' },
+        { platform: 'Discord', accountId: 'StratKing#5678' }
+    ],
     badges: [
         {id: 'badge-strategist', name: 'Baş Stratejist', icon: 'Brain', description: 'Derin analizler paylaşıyor.'},
         {id: 'badge-populer-icerik', name: 'Popüler İçerik', icon: 'ThumbsUp', description: 'Bir gönderisi 20+ beğeni aldı.'}
@@ -1407,3 +1419,4 @@ const updateCategoryCounts = (categories: Category[]): void => {
   });
 };
 updateCategoryCounts(mockCategories);
+
