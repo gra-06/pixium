@@ -14,6 +14,7 @@ export interface User {
   dataAiHint?: string;
   totalPosts?: number; // Added for user stats
   totalTopics?: number; // Added for user stats
+  isVip?: boolean; // Added for VIP status
 }
 
 export interface Badge {
