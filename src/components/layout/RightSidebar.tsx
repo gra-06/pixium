@@ -39,10 +39,10 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
               <p className="text-sm text-accent font-bold">1 850 000 P</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-2 leading-normal">
+          <p className="text-xs text-muted-foreground mt-3 leading-relaxed break-words">
             Cerberus - her şeyi yapmaya hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Stack C++, Go, Assembler, WEB(React, Electron..) ve daha fazlası.
           </p>
-          <div className="mt-3 space-y-1 text-xs">
+          <div className="mt-4 space-y-1.5 text-xs">
              <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
              <p><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
@@ -65,8 +65,8 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
                   <AvatarImage src={user.avatarUrl || `https://placehold.co/32x32.png`} alt={user.username} data-ai-hint="avatar gaming" />
                   <AvatarFallback>{user.username.substring(0, 1).toUpperCase()}</AvatarFallback>
                 </Avatar>
-                <div>
-                  <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent">{user.username}</Link>
+                <div className="min-w-0"> {/* Added min-w-0 to help with truncation */}
+                  <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent truncate block">{user.username}</Link> {/* Added truncate and block */}
                   <p className="text-xs text-muted-foreground capitalize">{user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}</p>
                 </div>
               </li>
