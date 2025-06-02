@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import type { Topic } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,13 +23,13 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           <IconComponent className={`h-7 w-7 ${iconColor} flex-shrink-0 mt-1 sm:mt-0`} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <Link href={`/topic/${topic.id}`} className="block">
+              <Link href={`/topic/${topic.id}`} className="block min-w-0"> {/* Added min-w-0 */}
                 <h3 className="font-headline text-lg text-foreground hover:text-primary transition-colors truncate" title={topic.title}>
                   {topic.title}
                 </h3>
               </Link>
               {topic.isFeatured && (
-                <Badge variant="outline" className="border-accent text-accent text-xs px-1.5 py-0.5">
+                <Badge variant="outline" className="border-accent text-accent text-xs px-1.5 py-0.5 flex-shrink-0"> {/* Added flex-shrink-0 */}
                   <Star className="h-3 w-3 mr-1" /> Öne Çıkan
                 </Badge>
               )}
