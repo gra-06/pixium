@@ -29,47 +29,76 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
   return (
     <aside className={cn("flex flex-col space-y-6", className)} {...props}>
       {/* Forum Hamisi - Admin Özel Kart Tasarımı */}
-      <div className="relative rounded-xl p-1 bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600 shadow-2xl animate-pulse">
-        <Card className="bg-slate-800 text-slate-100 border-0 rounded-lg overflow-hidden relative">
-           {/* Subtle animated background pattern */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-purple-900/50 via-indigo-800/40 to-pink-900/50 opacity-30 animate-background-pan bg-[length:200%_200%]" />
+      <div
+        className="group relative" // Added group for hover, relative for positioning children
+        style={{ perspective: '1500px' }} // Added Perspective for 3D effect
+      >
+        {/* Blurred gradient "glow" or "aura" effect behind the card */}
+        <div
+          className={cn(
+            "absolute -inset-1 rounded-xl bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600",
+            "opacity-60 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-500", // Animated blur and opacity
+            "animate-background-pan" // Keeps the gradient moving
+          )}
+        />
+        <Card
+          className={cn(
+            "relative bg-slate-900 text-slate-100 border-0 rounded-lg overflow-hidden", // Ensure Card is relative for z-indexing its children
+            "transition-all duration-300 ease-out transform-gpu", // For smooth 3D transform
+            "group-hover:rotate-x-[6deg] group-hover:rotate-y-[-6deg] group-hover:scale-[1.03]", // The 3D tilt + scale
+            "group-hover:shadow-2xl group-hover:shadow-yellow-500/40" // Shadow on hover
+          )}
+        >
+          {/* Subtle animated background pattern for "holographic" feel on the card face */}
+          <div
+            className={cn(
+              "absolute inset-0 bg-gradient-to-tr from-purple-900/40 via-indigo-800/30 to-pink-900/40", // Adjusted opacities in colors
+              "opacity-25 group-hover:opacity-40 transition-opacity duration-300", // Slightly increase opacity on hover
+              "animate-background-pan bg-[length:300%_300%] z-0" // Ensure it's behind content
+            )}
+          />
           
-          <CardHeader className="p-4 pb-2 relative z-10 border-b border-yellow-500/30">
+          <CardHeader className="p-4 pb-2 relative z-10 border-b border-yellow-500/30 bg-transparent"> {/* Ensure content is above holo effect */}
             <div className="flex justify-between items-center">
-              <CardTitle className="text-base font-headline text-yellow-300 tracking-wider">
+              <CardTitle className="text-lg font-headline text-yellow-300 tracking-wider drop-shadow-sm"> {/* Slightly larger, shadow */}
                 YÖNETİCİ HAMİSİ
               </CardTitle>
-              <div className="flex items-center space-x-1 text-yellow-300">
-                <Star className="h-4 w-4 fill-current" />
-                <span className="text-sm font-bold">1 850 000 P</span>
-                <ShieldCheck className="h-4 w-4 fill-yellow-400 text-slate-800" />
+              <div className="flex items-center space-x-1.5 text-yellow-200"> {/* Increased spacing */}
+                <Star className="h-5 w-5 fill-yellow-400 text-yellow-600" /> {/* Better fill/stroke */}
+                <span className="text-md font-bold drop-shadow-sm">1 850 000 P</span> {/* Slightly larger, shadow */}
+                <ShieldCheck className="h-5 w-5 fill-yellow-400 text-slate-800" />
               </div>
             </div>
-            <CardDescription className="text-xs text-amber-400/80">Sezon Sonu: 14.05</CardDescription>
+            <CardDescription className="text-xs text-amber-300/90">Sezon Sonu: 14.05</CardDescription> {/* Brighter text */}
           </CardHeader>
-          <CardContent className="p-4 pt-3 relative z-10">
+          <CardContent className="p-4 pt-3 relative z-10 bg-transparent"> {/* Ensure content is above holo effect */}
             <div className="flex items-start space-x-3">
-              <div className="p-0.5 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-md shadow-lg">
+              {/* Enhanced logo frame */}
+              <div className="p-1 bg-gradient-to-br from-yellow-600 via-amber-400 to-yellow-600 rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-300">
                 <Image 
-                  src="https://placehold.co/64x64/231A29/FFD700.png?text=CB&font=roboto" // Placeholder similar to NexusHub logo
+                  src="https://placehold.co/64x64/1E293B/FFD700.png?text=CB&font=roboto" // Darker bg for placeholder text
                   alt="Cerberus Logosu" 
                   width={60} 
                   height={60} 
-                  className="rounded-[5px] border-2 border-slate-700" 
-                  data-ai-hint="epic admin emblem gold" 
+                  className="rounded-md border-2 border-slate-700 group-hover:border-amber-400 transition-colors duration-300" 
+                  data-ai-hint="epic admin emblem gold metallic" 
                 />
               </div>
               <div className="flex-1">
-                <h4 className="font-headline text-2xl text-yellow-200 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Cerberus Prime</h4>
-                <p className="text-xs text-amber-300/90 -mt-0.5">Tam Yığın Geliştirme & Güvenlik Uzmanı</p>
+                <h4 className="font-headline text-3xl text-yellow-100 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] group-hover:text-yellow-50 transition-colors">Cerberus Prime</h4>
+                <p className="text-sm text-amber-200/90 -mt-0.5">Tam Yığın Geliştirme & Güvenlik Uzmanı</p>
               </div>
             </div>
-            <p className="text-xs text-slate-300/90 mt-3 leading-relaxed break-words bg-slate-700/50 p-2.5 rounded-md border border-slate-600/70 shadow-inner">
-              <strong className="text-amber-400">Yetkinlikler:</strong> C++, Go, Assembler, React, Electron. Kötü Amaçlı Yazılım Analizi, Web Güvenliği, Özel Yazılım Çözümleri. Her göreve hazır, sonuç odaklı.
-            </p>
-            <div className="mt-3 space-y-1 text-xs">
-              <p><span className="text-slate-400">İletişim (Proje):</span> <a href="#" className="text-amber-400 hover:text-yellow-300 hover:underline">zelenka.guru/threads/6928567/</a></p>
-              <p><span className="text-slate-400">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-yellow-300 hover:underline">@cerberuso</a></p>
+            {/* Enhanced "Yetkinlikler" section */}
+            <div className="mt-4 bg-slate-800/60 p-3 rounded-lg border border-slate-700/80 shadow-inner backdrop-blur-sm">
+              <h5 className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">Yetkinlikler</h5>
+              <p className="text-sm text-slate-200/95 leading-relaxed break-words">
+                <strong className="text-amber-300 font-medium">C++, Go, Assembler, React, Electron.</strong> Kötü Amaçlı Yazılım Analizi, Web Güvenliği, Özel Yazılım Çözümleri. Her göreve hazır, sonuç odaklı.
+              </p>
+            </div>
+            <div className="mt-4 space-y-1.5 text-sm"> {/* Slightly larger text for links */}
+              <p><span className="text-slate-400 font-medium">İletişim (Proje):</span> <a href="#" className="text-amber-300 hover:text-yellow-200 hover:underline transition-colors">zelenka.guru/threads/6928567/</a></p>
+              <p><span className="text-slate-400 font-medium">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-yellow-200 hover:underline transition-colors">@cerberuso</a></p>
             </div>
           </CardContent>
         </Card>
@@ -169,3 +198,4 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
     </aside>
   );
 }
+
