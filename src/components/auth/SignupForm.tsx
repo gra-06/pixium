@@ -12,12 +12,12 @@ import { useRouter } from 'next/navigation';
 import { UserPlus } from 'lucide-react';
 
 const signupSchema = z.object({
-  username: z.string().min(3, { message: "Username must be at least 3 characters." }).max(20),
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(8, { message: "Password must be at least 8 characters." }),
+  username: z.string().min(3, { message: "Kullanıcı adı en az 3 karakter olmalıdır." }).max(20),
+  email: z.string().email({ message: "Geçersiz e-posta adresi." }),
+  password: z.string().min(8, { message: "Şifre en az 8 karakter olmalıdır." }),
   confirmPassword: z.string(),
 }).refine(data => data.password === data.confirmPassword, {
-  message: "Passwords don't match.",
+  message: "Şifreler eşleşmiyor.",
   path: ["confirmPassword"], // path of error
 });
 
@@ -39,12 +39,12 @@ const SignupForm = () => {
 
   const onSubmit = async (values: SignupFormValues) => {
     // Simulate API call for signup
-    console.log('Signup submitted (mock):', values);
+    console.log('Kayıt gönderildi (mock):', values);
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     toast({
-      title: 'Signup Successful (Mock)',
-      description: 'Your account has been created. Please log in.',
+      title: 'Kayıt Başarılı (Mock)',
+      description: 'Hesabınız oluşturuldu. Lütfen giriş yapın.',
     });
     router.push('/login');
   };
@@ -57,9 +57,9 @@ const SignupForm = () => {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="username">Username</FormLabel>
+              <FormLabel htmlFor="username">Kullanıcı Adı</FormLabel>
               <FormControl>
-                <Input id="username" placeholder="Choose a cool username" {...field} />
+                <Input id="username" placeholder="Havalı bir kullanıcı adı seçin" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -70,9 +70,9 @@ const SignupForm = () => {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="email-signup">Email Address</FormLabel>
+              <FormLabel htmlFor="email-signup">E-posta Adresi</FormLabel>
               <FormControl>
-                <Input id="email-signup" type="email" placeholder="you@example.com" {...field} />
+                <Input id="email-signup" type="email" placeholder="siz@ornek.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -83,9 +83,9 @@ const SignupForm = () => {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="password-signup">Password</FormLabel>
+              <FormLabel htmlFor="password-signup">Şifre</FormLabel>
               <FormControl>
-                <Input id="password-signup" type="password" placeholder="Create a strong password" {...field} />
+                <Input id="password-signup" type="password" placeholder="Güçlü bir şifre oluşturun" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -96,9 +96,9 @@ const SignupForm = () => {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="confirmPassword">Confirm Password</FormLabel>
+              <FormLabel htmlFor="confirmPassword">Şifreyi Onayla</FormLabel>
               <FormControl>
-                <Input id="confirmPassword" type="password" placeholder="Re-enter your password" {...field} />
+                <Input id="confirmPassword" type="password" placeholder="Şifrenizi tekrar girin" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -106,13 +106,13 @@ const SignupForm = () => {
         />
         <div>
           <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-            <UserPlus className="mr-2 h-4 w-4" /> Create Account
+            <UserPlus className="mr-2 h-4 w-4" /> Hesap Oluştur
           </Button>
         </div>
         <p className="text-center text-sm text-muted-foreground">
-          Already have an account?{' '}
+          Zaten bir hesabın var mı?{' '}
           <Button variant="link" asChild className="p-0 text-accent hover:underline">
-            <Link href="/login">Log in</Link>
+            <Link href="/login">Giriş yap</Link>
           </Button>
         </p>
       </form>

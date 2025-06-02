@@ -22,7 +22,7 @@ const CategoryItem = ({ category }: CategoryItemProps) => {
           </CardTitle>
           <Button variant="ghost" size="sm" asChild className="text-accent hover:bg-accent/10">
             <Link href={`/category/${category.slug}`}>
-              View <ChevronRight className="h-4 w-4 ml-1" />
+              Görüntüle <ChevronRight className="h-4 w-4 ml-1" />
             </Link>
           </Button>
         </div>
@@ -30,12 +30,12 @@ const CategoryItem = ({ category }: CategoryItemProps) => {
       </CardHeader>
       <CardContent className="flex-grow">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Topics: <span className="font-semibold text-foreground">{category.topicCount}</span></p>
-          <p>Posts: <span className="font-semibold text-foreground">{category.postCount}</span></p>
+          <p>Konular: <span className="font-semibold text-foreground">{category.topicCount}</span></p>
+          <p>Gönderiler: <span className="font-semibold text-foreground">{category.postCount}</span></p>
         </div>
         {category.subCategories && category.subCategories.length > 0 && (
           <div className="mt-4 pt-4 border-t border-border">
-            <h4 className="text-sm font-semibold text-foreground mb-2 font-headline">Sub-categories:</h4>
+            <h4 className="text-sm font-semibold text-foreground mb-2 font-headline">Alt kategoriler:</h4>
             <CategoryList categories={category.subCategories} isSubList={true} />
           </div>
         )}

@@ -5,8 +5,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Nexus Hub - Gaming Community',
-  description: 'A vibrant forum for gamers, by gamers.',
+  title: 'Nexus Hub - Oyuncu Topluluğu',
+  description: 'Oyuncular için, oyuncular tarafından yönetilen canlı bir forum.',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

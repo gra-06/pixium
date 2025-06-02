@@ -12,9 +12,9 @@ export default function PromptSuggestionsPage() {
           <div className="inline-flex items-center justify-center bg-accent/20 p-3 rounded-full mb-4 mx-auto">
             <Lightbulb className="h-10 w-10 text-accent" />
           </div>
-          <CardTitle className="font-headline text-4xl text-primary">AI Prompt Suggestions</CardTitle>
+          <CardTitle className="font-headline text-4xl text-primary">AI İstem Önerileri</CardTitle>
           <CardDescription className="text-muted-foreground mt-2 text-lg">
-            Generate engaging forum prompts based on trending topics and user interests to foster conversation.
+            Sohbeti teşvik etmek için trend konulara ve kullanıcı ilgi alanlarına göre ilgi çekici forum istemleri oluşturun.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 md:p-8">
@@ -26,6 +26,6 @@ export default function PromptSuggestionsPage() {
 }
 
 export const metadata = {
-  title: 'AI Prompt Suggestions - Nexus Hub Admin',
-  description: 'Tool for generating forum discussion prompts using AI.',
+  title: 'AI İstem Önerileri - Nexus Hub Admin',
+  description: 'Yapay zeka kullanarak forum tartışma istemleri oluşturma aracı.',
 };

@@ -42,14 +42,14 @@ export default async function SidebarCategoryList() {
   const categories: Category[] = await getCategories();
 
   if (!categories || categories.length === 0) {
-    return <p className="px-3 text-sm text-muted-foreground">No categories found.</p>;
+    return <p className="px-3 text-sm text-muted-foreground">Kategori bulunamadı.</p>;
   }
 
   // Grouping categories as per the image's sections (approximate)
   // This is a simplified grouping. For a more robust solution, categories might need a 'group' field.
-  const mainCategories = categories.filter(c => ['General Discussion', 'Technical Support', 'Guides & Walkthroughs'].includes(c.name));
-  const gameCategories = categories.filter(c => ['Game Specific Hubs', 'Retro Gaming', 'E-Sports Corner'].includes(c.name) || c.slug.startsWith('game-hubs')); // crude way to catch game hubs
-  const otherCategories = categories.filter(c => !mainCategories.includes(c) && !gameCategories.includes(c) && ['Clan & Team Recruitment'].includes(c.name)); // Example
+  const mainCategories = categories.filter(c => ['Genel Tartışma', 'Teknik Destek', 'Rehberler & Çözümler'].includes(c.name));
+  const gameCategories = categories.filter(c => ['Oyuna Özel Merkezler', 'Retro Oyunlar', 'E-Spor Köşesi'].includes(c.name) || c.slug.startsWith('oyun-merkezleri')); // crude way to catch game hubs
+  const otherCategories = categories.filter(c => !mainCategories.includes(c) && !gameCategories.includes(c) && ['Klan & Takım Alımı'].includes(c.name)); // Example
 
   const renderCategoryGroup = (title: string, cats: Category[]) => (
     <div className="mb-3">
@@ -64,9 +64,9 @@ export default async function SidebarCategoryList() {
 
   return (
     <nav className="flex-grow overflow-y-auto">
-      {renderCategoryGroup('Main Categories', mainCategories)}
-      {renderCategoryGroup('Game Categories', gameCategories)}
-      {renderCategoryGroup('Other Categories', otherCategories)}
+      {renderCategoryGroup('Ana Kategoriler', mainCategories)}
+      {renderCategoryGroup('Oyun Kategorileri', gameCategories)}
+      {renderCategoryGroup('Diğer Kategoriler', otherCategories)}
       {/* Add more groups if needed */}
     </nav>
   );

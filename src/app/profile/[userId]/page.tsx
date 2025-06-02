@@ -13,7 +13,7 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
   const user: User | undefined = await getUserById(params.userId);
 
   if (!user) {
-    return <p className="text-center text-destructive">User not found.</p>;
+    return <p className="text-center text-destructive">Kullanıcı bulunamadı.</p>;
   }
 
   // Mock: Fetch topics created by this user (using existing functions for simplicity)
@@ -29,14 +29,14 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
       <Card>
         <CardHeader>
           <CardTitle className="font-headline text-2xl text-primary flex items-center">
-            <MessageSquare className="mr-2 h-6 w-6" /> User Activity (Recent Topics)
+            <MessageSquare className="mr-2 h-6 w-6" /> Kullanıcı Etkinliği (Son Konular)
           </CardTitle>
         </CardHeader>
         <CardContent>
           {userTopics.length > 0 ? (
             <TopicList topics={userTopics.slice(0, 5)} /> // Show recent 5 topics
           ) : (
-            <p className="text-muted-foreground">This user hasn't created any topics yet.</p>
+            <p className="text-muted-foreground">Bu kullanıcı henüz hiç konu oluşturmamış.</p>
           )}
         </CardContent>
       </Card>
@@ -48,10 +48,10 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
 export async function generateMetadata({ params }: UserProfilePageProps) {
   const user = await getUserById(params.userId);
   if (!user) {
-    return { title: 'User Not Found' }
+    return { title: 'Kullanıcı Bulunamadı' }
   }
   return {
-    title: `${user.username}'s Profile - Nexus Hub`,
-    description: `View the profile and activity of ${user.username} on Nexus Hub.`,
+    title: `${user.username} Profili - Nexus Hub`,
+    description: `${user.username} kullanıcısının Nexus Hub'daki profilini ve etkinliğini görüntüleyin.`,
   };
 }

@@ -13,8 +13,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Sparkles, Loader2, ListChecks } from 'lucide-react';
 
 const suggestionSchema = z.object({
-  trendingTopics: z.string().min(5, { message: "Please enter some trending topics." }),
-  userInterests: z.string().min(5, { message: "Please enter some user interests." }),
+  trendingTopics: z.string().min(5, { message: "Lütfen bazı trend konular girin." }),
+  userInterests: z.string().min(5, { message: "Lütfen bazı kullanıcı ilgi alanları girin." }),
 });
 
 type SuggestionFormValues = z.infer<typeof suggestionSchema>;
@@ -43,14 +43,14 @@ const PromptSuggestionClient = () => {
       const result: SuggestPromptsOutput = await suggestPrompts(input);
       setSuggestedPrompts(result.prompts);
       toast({
-        title: 'Prompts Generated!',
-        description: 'AI has suggested some engaging prompts for your forum.',
+        title: 'İstemler Oluşturuldu!',
+        description: 'Yapay zeka forumunuz için bazı ilgi çekici istemler önerdi.',
       });
     } catch (error) {
-      console.error('Error generating prompts:', error);
+      console.error('İstem oluşturulurken hata:', error);
       toast({
-        title: 'Error Generating Prompts',
-        description: 'Something went wrong. Please try again.',
+        title: 'İstem Oluşturulurken Hata',
+        description: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
         variant: 'destructive',
       });
     } finally {
@@ -67,11 +67,11 @@ const PromptSuggestionClient = () => {
             name="trendingTopics"
             render={({ field }) => (
               <FormItem>
-                <FormLabel htmlFor="trendingTopics" className="font-headline text-lg">Trending Topics</FormLabel>
+                <FormLabel htmlFor="trendingTopics" className="font-headline text-lg">Trend Konular</FormLabel>
                 <FormControl>
                   <Textarea
                     id="trendingTopics"
-                    placeholder="e.g., new game releases, e-sports tournaments, popular streamers"
+                    placeholder="örneğin, yeni oyun sürümleri, e-spor turnuvaları, popüler yayıncılar"
                     className="min-h-[100px] bg-background"
                     {...field}
                   />
@@ -85,11 +85,11 @@ const PromptSuggestionClient = () => {
             name="userInterests"
             render={({ field }) => (
               <FormItem>
-                <FormLabel htmlFor="userInterests" className="font-headline text-lg">User Interests</FormLabel>
+                <FormLabel htmlFor="userInterests" className="font-headline text-lg">Kullanıcı İlgi Alanları</FormLabel>
                 <FormControl>
                   <Textarea
                     id="userInterests"
-                    placeholder="e.g., RPGs, strategy games, retro gaming, game development"
+                    placeholder="örneğin, RPG'ler, strateji oyunları, retro oyunlar, oyun geliştirme"
                     className="min-h-[100px] bg-background"
                     {...field}
                   />
@@ -104,7 +104,7 @@ const PromptSuggestionClient = () => {
             ) : (
               <Sparkles className="h-5 w-5 mr-2" />
             )}
-            {isLoading ? 'Generating...' : 'Generate Prompts'}
+            {isLoading ? 'Oluşturuluyor...' : 'İstem Oluştur'}
           </Button>
         </form>
       </Form>
@@ -114,9 +114,9 @@ const PromptSuggestionClient = () => {
           <CardHeader>
             <CardTitle className="font-headline text-2xl text-accent flex items-center">
               <ListChecks className="h-6 w-6 mr-2" />
-              Suggested Prompts
+              Önerilen İstemler
             </CardTitle>
-            <CardDescription>Here are some AI-generated prompts to spark discussions:</CardDescription>
+            <CardDescription>İşte tartışmaları başlatmak için yapay zeka tarafından oluşturulan bazı istemler:</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-3 list-disc list-inside text-foreground/90">

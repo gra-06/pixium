@@ -8,6 +8,7 @@ export interface User {
   badges: Badge[];
   role: 'user' | 'moderator' | 'admin';
   createdAt: string;
+  dataAiHint?: string; // Added for placeholder images
 }
 
 export interface Badge {

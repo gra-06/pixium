@@ -7,6 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { ThumbsUp, MessageSquareQuote, AlertTriangle, CheckCircle, Award, UserCircle } from 'lucide-react';
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
+import { tr } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
@@ -23,23 +24,23 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
 
   const handleReport = () => {
     toast({
-      title: "Content Reported (Mock)",
-      description: `Post by ${author.username} has been reported for review.`,
+      title: "İçerik Bildirildi (Mock)",
+      description: `${author.username} kullanıcısının gönderisi incelenmek üzere bildirildi.`,
       variant: "default",
     });
   };
 
   const handleLike = () => {
      toast({
-      title: "Post Liked (Mock)",
-      description: `You liked ${author.username}'s post.`,
+      title: "Gönderi Beğenildi (Mock)",
+      description: `${author.username} kullanıcısının gönderisini beğendiniz.`,
     });
   };
   
   const handleMarkAsSolution = () => {
      toast({
-      title: "Marked as Solution (Mock)",
-      description: `This post is now marked as the solution.`,
+      title: "Çözüm Olarak İşaretlendi (Mock)",
+      description: `Bu gönderi artık çözüm olarak işaretlendi.`,
     });
   };
 
@@ -59,8 +60,8 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
               <h4 className="font-headline text-lg text-foreground hover:text-primary transition-colors">{author.username}</h4>
             </Link>
             <p className="text-xs text-muted-foreground">
-              {author.role === 'admin' ? 'Administrator' : author.role === 'moderator' ? 'Moderator' : 'Member'}
-              {author.id === topicAuthorId && !isOriginalPost && <span className="ml-1 text-accent">(Topic Author)</span>}
+              {author.role === 'admin' ? 'Yönetici' : author.role === 'moderator' ? 'Moderatör' : 'Üye'}
+              {author.id === topicAuthorId && !isOriginalPost && <span className="ml-1 text-accent">(Konu Sahibi)</span>}
             </p>
             <div className="mt-1">
               <PointsDisplay points={author.points} />
@@ -70,12 +71,12 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
         </div>
         <div className="text-right">
            <p className="text-xs text-muted-foreground">
-            {isOriginalPost ? 'Posted ' : 'Replied '} 
-            {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
+            {isOriginalPost ? 'Gönderildi ' : 'Cevaplandı '} 
+            {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: tr })}
           </p>
           {post.updatedAt && (
             <p className="text-xs text-muted-foreground italic">
-              Edited {formatDistanceToNow(new Date(post.updatedAt), { addSuffix: true })}
+              Düzenlendi {formatDistanceToNow(new Date(post.updatedAt), { addSuffix: true, locale: tr })}
             </p>
           )}
         </div>
@@ -89,26 +90,26 @@ const PostItem = ({ post, isOriginalPost = false, topicAuthorId }: PostItemProps
       <CardFooter className="p-4 border-t flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={handleLike} className="text-muted-foreground hover:text-accent">
-            <ThumbsUp className="h-4 w-4 mr-1.5" /> Like ({post.likes})
+            <ThumbsUp className="h-4 w-4 mr-1.5" /> Beğen ({post.likes})
           </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-accent">
-            <MessageSquareQuote className="h-4 w-4 mr-1.5" /> Quote
+            <MessageSquareQuote className="h-4 w-4 mr-1.5" /> Alıntıla
           </Button>
         </div>
         <div className="flex items-center gap-2">
           {post.isSolution && (
             <span className="text-sm text-green-500 flex items-center font-semibold">
-              <CheckCircle className="h-4 w-4 mr-1" /> Solution
+              <CheckCircle className="h-4 w-4 mr-1" /> Çözüm
             </span>
           )}
           {/* Mock: Only topic author or admin can mark as solution */}
           {/* { (currentUser?.id === topicAuthorId || currentUser?.role === 'admin') && !post.isSolution && !isOriginalPost (
             <Button variant="outline" size="sm" onClick={handleMarkAsSolution} className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">
-              <CheckCircle className="h-4 w-4 mr-1.5" /> Mark as Solution
+              <CheckCircle className="h-4 w-4 mr-1.5" /> Çözüm Olarak İşaretle
             </Button>
           )} */}
           <Button variant="ghost" size="sm" onClick={handleReport} className="text-muted-foreground hover:text-destructive">
-            <AlertTriangle className="h-4 w-4 mr-1.5" /> Report
+            <AlertTriangle className="h-4 w-4 mr-1.5" /> Bildir
           </Button>
         </div>
       </CardFooter>

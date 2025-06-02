@@ -6,10 +6,10 @@ export default function SignupPage() {
       <div className="max-w-md w-full space-y-8 p-10 bg-card shadow-xl rounded-xl">
         <div>
           <h1 className="text-center text-4xl font-headline font-bold text-primary">
-            Join Nexus Hub
+            Nexus Hub'a Katıl
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
-            Create your account and become part of the community!
+            Hesabını oluştur ve topluluğun bir parçası ol!
           </p>
         </div>
         <SignupForm />
@@ -19,5 +19,5 @@ export default function SignupPage() {
 }
 
 export const metadata = {
-  title: 'Sign Up - Nexus Hub',
+  title: 'Kayıt Ol - Nexus Hub',
 };

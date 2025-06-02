@@ -13,7 +13,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category: Category | undefined = await getCategoryBySlug(params.categoryId);
   
   if (!category) {
-    return <p className="text-center text-destructive">Category not found.</p>;
+    return <p className="text-center text-destructive">Kategori bulunamadı.</p>;
   }
   
   const topics: Topic[] = await getTopicsByCategoryId(category.id);
@@ -27,7 +27,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
         <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
           <Link href={`/topic/create?categoryId=${category.id}`}>
-            <PlusCircle className="mr-2 h-5 w-5" /> Create New Topic
+            <PlusCircle className="mr-2 h-5 w-5" /> Yeni Konu Oluştur
           </Link>
         </Button>
       </div>
@@ -39,10 +39,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 export async function generateMetadata({ params }: CategoryPageProps) {
   const category = await getCategoryBySlug(params.categoryId);
   if (!category) {
-    return { title: 'Category Not Found' }
+    return { title: 'Kategori Bulunamadı' }
   }
   return {
     title: `${category.name} - Nexus Hub`,
-    description: `Browse topics in the ${category.name} category. ${category.description}`,
+    description: `${category.name} kategorisindeki konulara göz atın. ${category.description}`,
   };
 }

@@ -13,8 +13,8 @@ import { mockLogin } from '@/hooks/useCurrentUser';
 import { LogIn } from 'lucide-react';
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(1, { message: "Password is required." }), // In real app, more complex password rules
+  email: z.string().email({ message: "Geçersiz e-posta adresi." }),
+  password: z.string().min(1, { message: "Şifre gereklidir." }), // In real app, more complex password rules
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -47,22 +47,22 @@ const LoginForm = () => {
         const loggedInUser = await mockLogin(userToLogin);
         if (loggedInUser) {
             toast({
-                title: 'Login Successful (Mock)',
-                description: `Welcome back, ${loggedInUser.username}!`,
+                title: 'Giriş Başarılı (Mock)',
+                description: `Tekrar hoş geldin, ${loggedInUser.username}!`,
             });
             router.push('/');
             router.refresh(); // Important to update currentUser state globally
         } else {
              toast({
-                title: 'Login Failed (Mock)',
-                description: 'Invalid credentials. Please try again.',
+                title: 'Giriş Başarısız (Mock)',
+                description: 'Geçersiz kimlik bilgileri. Lütfen tekrar deneyin.',
                 variant: 'destructive',
             });
         }
     } else {
         toast({
-            title: 'Login Failed (Mock)',
-            description: 'Invalid credentials. Please try again.',
+            title: 'Giriş Başarısız (Mock)',
+            description: 'Geçersiz kimlik bilgileri. Lütfen tekrar deneyin.',
             variant: 'destructive',
         });
     }
@@ -76,9 +76,9 @@ const LoginForm = () => {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="email">Email Address</FormLabel>
+              <FormLabel htmlFor="email">E-posta Adresi</FormLabel>
               <FormControl>
-                <Input id="email" type="email" placeholder="you@example.com" {...field} />
+                <Input id="email" type="email" placeholder="siz@ornek.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -89,7 +89,7 @@ const LoginForm = () => {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="password">Password</FormLabel>
+              <FormLabel htmlFor="password">Şifre</FormLabel>
               <FormControl>
                 <Input id="password" type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -99,13 +99,13 @@ const LoginForm = () => {
         />
         <div>
           <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-            <LogIn className="mr-2 h-4 w-4" /> Log In
+            <LogIn className="mr-2 h-4 w-4" /> Giriş Yap
           </Button>
         </div>
         <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{' '}
+          Hesabın yok mu?{' '}
           <Button variant="link" asChild className="p-0 text-accent hover:underline">
-            <Link href="/signup">Sign up</Link>
+            <Link href="/signup">Kayıt ol</Link>
           </Button>
         </p>
       </form>

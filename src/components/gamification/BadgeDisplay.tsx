@@ -1,5 +1,5 @@
 import type { Badge as BadgeType } from '@/types';
-import { Award, Star, ShieldCheck } from 'lucide-react'; // Example icons
+import { Award, Star, ShieldCheck, Handshake } from 'lucide-react'; // Example icons
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Badge as ShadBadge } from '@/components/ui/badge';
 
@@ -13,7 +13,7 @@ const iconMap: { [key: string]: React.ElementType } = {
   Award: Award,
   Star: Star,
   ShieldCheck: ShieldCheck,
-  Handshake: ShieldCheck, // Placeholder mapping
+  Handshake: Handshake, 
   default: Award,
 };
 

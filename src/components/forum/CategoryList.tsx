@@ -9,7 +9,7 @@ interface CategoryListProps {
 
 const CategoryList = ({ categories, isSubList = false, title }: CategoryListProps) => {
   if (!categories || categories.length === 0) {
-    return <p className="text-muted-foreground">No categories available.</p>;
+    return <p className="text-muted-foreground">Kategori bulunamadı.</p>;
   }
 
   // Original grid for dedicated category pages

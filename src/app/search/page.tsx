@@ -46,19 +46,19 @@ export default function SearchPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <header className="mb-8">
-        <h1 className="text-4xl font-headline text-primary text-center">Search Results</h1>
+        <h1 className="text-4xl font-headline text-primary text-center">Arama Sonuçları</h1>
         <form onSubmit={handleSearchSubmit} className="mt-6 flex gap-2 items-center p-4 bg-card rounded-lg shadow-md">
           <Input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for topics, tags..."
+            placeholder="Konu, etiket ara..."
             className="flex-grow text-base h-11"
-            aria-label="Search query"
+            aria-label="Arama sorgusu"
           />
           <Button type="submit" disabled={isLoading} className="h-11 bg-accent hover:bg-accent/90 text-accent-foreground">
             {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <SearchIcon className="h-5 w-5" />}
-            <span className="ml-2 hidden sm:inline">Search</span>
+            <span className="ml-2 hidden sm:inline">Ara</span>
           </Button>
         </form>
       </header>
@@ -66,25 +66,25 @@ export default function SearchPage() {
       {isLoading && (
         <div className="flex justify-center items-center p-10">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="ml-4 text-lg text-muted-foreground">Searching...</p>
+          <p className="ml-4 text-lg text-muted-foreground">Aranıyor...</p>
         </div>
       )}
 
       {!isLoading && hasSearched && (
         <>
-          {query && <p className="mb-4 text-muted-foreground">Showing results for: <strong className="text-foreground">{query}</strong></p>}
+          {query && <p className="mb-4 text-muted-foreground">Şunun için sonuçlar gösteriliyor: <strong className="text-foreground">{query}</strong></p>}
           {results.length > 0 ? (
             <TopicList topics={results} />
           ) : (
             <p className="text-center text-muted-foreground p-6 bg-card rounded-lg shadow">
-              No topics found matching your search criteria. Try a different query.
+              Arama kriterlerinize uygun konu bulunamadı. Farklı bir sorgu deneyin.
             </p>
           )}
         </>
       )}
       {!isLoading && !hasSearched && (
          <p className="text-center text-muted-foreground p-6 bg-card rounded-lg shadow">
-              Enter a search term above to find topics.
+              Konu bulmak için yukarıya bir arama terimi girin.
         </p>
       )}
     </div>
@@ -94,6 +94,5 @@ export default function SearchPage() {
 // Metadata can't be dynamic in client components easily without server-side help or a workaround.
 // For now, static or no specific metadata for search results page.
 // export const metadata = {
-//   title: 'Search - Nexus Hub',
+//   title: 'Ara - Nexus Hub',
 // };
-

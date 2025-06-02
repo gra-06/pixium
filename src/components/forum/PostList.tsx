@@ -8,7 +8,7 @@ interface PostListProps {
 
 const PostList = ({ posts, topicAuthorId }: PostListProps) => {
   if (!posts || posts.length === 0) {
-    return <p className="text-muted-foreground p-4 text-center bg-card rounded-lg shadow">No posts in this topic yet.</p>;
+    return <p className="text-muted-foreground p-4 text-center bg-card rounded-lg shadow">Bu konuda henüz gönderi yok.</p>;
   }
 
   return (

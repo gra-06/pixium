@@ -17,9 +17,9 @@ export default async function UsersPage() {
   return (
     <div className="max-w-5xl mx-auto">
       <header className="mb-10 text-center">
-        <h1 className="text-5xl font-headline text-primary">Community Members</h1>
+        <h1 className="text-5xl font-headline text-primary">Topluluk Üyeleri</h1>
         <p className="text-muted-foreground mt-3 text-lg">
-          Meet the awesome gamers of Nexus Hub!
+          Nexus Hub'ın harika oyuncularıyla tanışın!
         </p>
       </header>
 
@@ -42,12 +42,12 @@ export default async function UsersPage() {
               <Link href={`/profile/${user.id}`}>
                 <h3 className="font-headline text-xl text-foreground hover:text-primary transition-colors">{user.username}</h3>
               </Link>
-              <p className="text-xs text-muted-foreground mt-0.5 capitalize">{user.role}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 capitalize">{user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}</p>
               <div className="mt-2">
                 <PointsDisplay points={user.points} />
               </div>
               <p className="text-sm text-muted-foreground mt-3 line-clamp-2 h-[2.5em]">
-                {user.description || 'No description provided.'}
+                {user.description || 'Açıklama sağlanmamış.'}
               </p>
             </CardContent>
           </Card>
@@ -58,6 +58,6 @@ export default async function UsersPage() {
 }
 
 export const metadata = {
-  title: 'Members - Nexus Hub',
-  description: 'Browse the list of community members on Nexus Hub.',
+  title: 'Üyeler - Nexus Hub',
+  description: 'Nexus Hub topluluk üyelerinin listesine göz atın.',
 };

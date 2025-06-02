@@ -13,11 +13,11 @@ import { cn } from '@/lib/utils';
 interface RightSidebarProps extends ComponentProps<'aside'> {}
 
 const otherLinks = [
-  { href: "/about", label: "About Us", icon: Info },
-  { href: "/contact", label: "Contact Us", icon: Send },
-  { href: "/advertise", label: "Advertising", icon: Megaphone },
-  { href: "/branding", label: "Branding", icon: Palette },
-  { href: "/company", label: "About the Company", icon: Building },
+  { href: "/about", label: "Hakkımızda", icon: Info },
+  { href: "/contact", label: "Bize Ulaşın", icon: Send },
+  { href: "/advertise", label: "Reklam", icon: Megaphone },
+  { href: "/branding", label: "Markalaşma", icon: Palette },
+  { href: "/company", label: "Şirket Hakkında", icon: Building },
 ];
 
 export default function RightSidebar({ className, ...props }: RightSidebarProps) {
@@ -28,7 +28,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
       {/* Patron of the Forum */}
       <Card className="bg-card shadow-md">
         <CardHeader className="pb-3">
-          <CardTitle className="text-lg font-headline text-primary">Patron of the Forum</CardTitle>
+          <CardTitle className="text-lg font-headline text-primary">Forum Hamisi</CardTitle>
           <CardDescription className="text-xs">14.04 - 14.05</CardDescription>
         </CardHeader>
         <CardContent>
@@ -40,10 +40,10 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
             </div>
           </div>
           <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-            Cerberus - a team ready to do anything. Development (Malware/Web/Software/Landings). Stack C++, Go, Assembler, WEB(React, Electron..) and more.
+            Cerberus - her şeyi yapmaya hazır bir ekip. Geliştirme (Kötü Amaçlı Yazılım/Web/Yazılım/Landing Sayfaları). Stack C++, Go, Assembler, WEB(React, Electron..) ve daha fazlası.
           </p>
           <div className="mt-2 space-y-1 text-xs">
-             <p><span className="text-muted-foreground">Theme:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
+             <p><span className="text-muted-foreground">Konu:</span> <a href="#" className="text-accent hover:underline">https://zelenka.guru/threads/6928567/</a></p>
              <p><span className="text-muted-foreground">Telegram:</span> <a href="https://t.me/cerberuso" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">https://t.me/cerberuso</a></p>
           </div>
         </CardContent>
@@ -54,7 +54,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
         <CardHeader className="pb-3">
           <CardTitle className="text-lg font-headline text-primary flex items-center">
             <Users className="h-5 w-5 mr-2"/>
-            2470 Users Online
+            2470 Kullanıcı Çevrimiçi
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -67,14 +67,14 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
                 </Avatar>
                 <div>
                   <Link href={`/profile/${user.id}`} className="text-sm font-medium text-foreground hover:text-accent">{user.username}</Link>
-                  <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                  <p className="text-xs text-muted-foreground capitalize">{user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Üye'}</p>
                 </div>
               </li>
             ))}
           </ul>
           <Button variant="outline" asChild className="w-full mt-4 text-sm">
             <Link href="/users">
-              View All Users <ChevronRight className="h-4 w-4 ml-1" />
+              Tüm Kullanıcıları Görüntüle <ChevronRight className="h-4 w-4 ml-1" />
             </Link>
           </Button>
         </CardContent>
@@ -83,7 +83,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
       {/* Other Links */}
       <Card className="bg-card shadow-md">
         <CardHeader className="pb-3">
-          <CardTitle className="text-lg font-headline text-primary">Other</CardTitle>
+          <CardTitle className="text-lg font-headline text-primary">Diğer</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="space-y-1">

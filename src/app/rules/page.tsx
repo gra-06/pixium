@@ -5,42 +5,42 @@ export default function RulesPage() {
   const rules = [
     { 
       icon: ShieldAlert, 
-      title: "Respect and Courtesy", 
-      content: "Treat all members with respect. No personal attacks, harassment, hate speech, or discriminatory remarks will be tolerated. Foster a positive and welcoming environment for everyone." 
+      title: "Saygı ve Nezaket", 
+      content: "Tüm üyelere saygılı davranın. Kişisel saldırılar, taciz, nefret söylemi veya ayrımcı ifadeler tolere edilmeyecektir. Herkes için pozitif ve hoş bir ortam sağlayın." 
     },
     { 
       icon: MessageCircle, 
-      title: "Stay On Topic", 
-      content: "Keep discussions relevant to the forum category and topic. Off-topic posts may be moved or removed. Create new topics for new discussions." 
+      title: "Konu Dışına Çıkmayın", 
+      content: "Tartışmaları forum kategorisi ve konusuyla ilgili tutun. Konu dışı gönderiler taşınabilir veya kaldırılabilir. Yeni tartışmalar için yeni konular oluşturun." 
     },
     { 
       icon: AlertOctagon, 
-      title: "Prohibited Content", 
-      content: "Do not post illegal, harmful, sexually explicit, or pirated content. This includes links to such content. Spam, advertising, and self-promotion are generally not allowed unless in designated areas." 
+      title: "Yasaklı İçerik", 
+      content: "Yasadışı, zararlı, cinsel içerikli veya korsan içerik yayınlamayın. Bu tür içeriklere bağlantılar da dahildir. Belirlenmiş alanlar dışında spam, reklam ve kendi kendine tanıtım genellikle yasaktır." 
     },
     { 
       icon: CheckSquare, 
-      title: "Spoiler Policy", 
-      content: "Use spoiler tags for any content that might spoil games, movies, or shows for others. Clearly indicate what the spoiler is about." 
+      title: "Spoiler Politikası", 
+      content: "Başkaları için oyunları, filmleri veya dizileri bozabilecek herhangi bir içerik için spoiler etiketleri kullanın. Spoiler'ın ne hakkında olduğunu açıkça belirtin." 
     },
     { 
       icon: Users, 
-      title: "Account Responsibility", 
-      content: "You are responsible for all activity on your account. Do not share your account details. Creating multiple accounts is not permitted." 
+      title: "Hesap Sorumluluğu", 
+      content: "Hesabınızdaki tüm etkinliklerden siz sorumlusunuz. Hesap bilgilerinizi paylaşmayın. Birden fazla hesap oluşturmaya izin verilmez." 
     },
      { 
       icon: BookOpen, 
-      title: "Moderation and Enforcement", 
-      content: "Moderators are here to help maintain a healthy community. Follow their instructions. Decisions made by moderators are to be respected. If you have an issue with a moderation action, contact an admin privately. Violations of these rules may result in warnings, content removal, temporary suspension, or permanent ban." 
+      title: "Moderasyon ve Uygulama", 
+      content: "Moderatörler sağlıklı bir topluluk sürdürmeye yardımcı olmak için buradalar. Talimatlarını izleyin. Moderatörler tarafından alınan kararlara saygı gösterilmelidir. Bir moderasyon eylemiyle ilgili bir sorununuz varsa, bir yöneticiyle özel olarak iletişime geçin. Bu kuralların ihlali uyarılar, içerik kaldırma, geçici askıya alma veya kalıcı yasaklama ile sonuçlanabilir." 
     },
   ];
 
   return (
     <div className="max-w-4xl mx-auto">
       <header className="mb-10 text-center">
-        <h1 className="text-5xl font-headline text-primary">Forum Rules & Guidelines</h1>
+        <h1 className="text-5xl font-headline text-primary">Forum Kuralları & Yönergeleri</h1>
         <p className="text-muted-foreground mt-3 text-lg">
-          Please read these carefully to ensure a positive experience for all members of Nexus Hub.
+          Nexus Hub'daki tüm üyeler için olumlu bir deneyim sağlamak amacıyla lütfen bunları dikkatlice okuyun.
         </p>
       </header>
 
@@ -58,13 +58,13 @@ export default function RulesPage() {
         ))}
       </div>
       <p className="mt-10 text-center text-muted-foreground">
-        These rules are subject to change. Major updates will be announced. By participating in Nexus Hub, you agree to abide by these rules.
+        Bu kurallar değişebilir. Önemli güncellemeler duyurulacaktır. Nexus Hub'a katılarak bu kurallara uymayı kabul etmiş olursunuz.
       </p>
     </div>
   );
 }
 
 export const metadata = {
-  title: 'Forum Rules - Nexus Hub',
-  description: 'Community guidelines and rules for Nexus Hub forums.',
+  title: 'Forum Kuralları - Nexus Hub',
+  description: 'Nexus Hub forumları için topluluk yönergeleri ve kuralları.',
 };

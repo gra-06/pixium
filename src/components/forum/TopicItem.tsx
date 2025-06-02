@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { MessageSquare, Eye, ThumbsUp, Tag, Pin, Lock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { tr } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 
 interface TopicItemProps {
@@ -26,7 +27,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
               </h3>
             </Link>
             <div className="text-xs text-muted-foreground mt-1 flex items-center flex-wrap gap-x-2 gap-y-1">
-              <span>Started by:</span>
+              <span>Başlatan:</span>
               <Link href={`/profile/${topic.author.id}`} className="flex items-center gap-1 hover:text-accent">
                 <Avatar className="h-5 w-5">
                   <AvatarImage src={topic.author.avatarUrl || 'https://placehold.co/20x20.png'} alt={topic.author.username} data-ai-hint="avatar gaming"/>
@@ -34,7 +35,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                 </Avatar>
                 <span className="font-medium text-foreground">{topic.author.username}</span>
               </Link>
-              <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true })}</span>
+              <span>{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true, locale: tr })}</span>
             </div>
             {topic.tags && topic.tags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1">
@@ -49,16 +50,16 @@ const TopicItem = ({ topic }: TopicItemProps) => {
         </div>
 
         <div className="flex flex-row sm:flex-col items-end sm:items-center gap-3 sm:gap-1 text-sm text-muted-foreground flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-border sm:pl-4 w-full sm:w-auto">
-           <div className="flex items-center gap-1" title="Replies">
+           <div className="flex items-center gap-1" title="Cevaplar">
             <MessageSquare className="h-4 w-4" />
             <span>{topic.postCount}</span>
           </div>
-          <div className="flex items-center gap-1" title="Views">
+          <div className="flex items-center gap-1" title="Görüntülenme">
             <Eye className="h-4 w-4" />
             <span>{topic.viewCount}</span>
           </div>
           <div className="text-xs whitespace-nowrap">
-            Last reply: {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true })}
+            Son cevap: {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
           </div>
         </div>
       </CardContent>

@@ -6,10 +6,10 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8 p-10 bg-card shadow-xl rounded-xl">
         <div>
           <h1 className="text-center text-4xl font-headline font-bold text-primary">
-            Login to Nexus Hub
+            Nexus Hub'a Giriş Yap
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
-            Welcome back, gamer! Access your account.
+            Tekrar hoş geldin oyuncu! Hesabına eriş.
           </p>
         </div>
         <LoginForm />
@@ -19,5 +19,5 @@ export default function LoginPage() {
 }
 
 export const metadata = {
-  title: 'Login - Nexus Hub',
+  title: 'Giriş Yap - Nexus Hub',
 };

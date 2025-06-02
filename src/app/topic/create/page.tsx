@@ -25,8 +25,8 @@ export default async function CreateTopicPage({
   return (
     <div className="max-w-3xl mx-auto">
       <header className="mb-8 text-center">
-        <h1 className="text-4xl font-headline text-primary">Create a New Topic</h1>
-        <p className="text-muted-foreground mt-2">Share your thoughts, ask questions, or start a discussion.</p>
+        <h1 className="text-4xl font-headline text-primary">Yeni Konu Oluştur</h1>
+        <p className="text-muted-foreground mt-2">Düşüncelerinizi paylaşın, soru sorun veya bir tartışma başlatın.</p>
       </header>
       <CreateTopicForm categories={flattenedCategories} initialCategoryId={initialCategoryId} />
     </div>
@@ -34,6 +34,6 @@ export default async function CreateTopicPage({
 }
 
 export const metadata = {
-  title: 'Create New Topic - Nexus Hub',
-  description: 'Start a new discussion in the Nexus Hub forums.',
+  title: 'Yeni Konu Oluştur - Nexus Hub',
+  description: 'Nexus Hub forumlarında yeni bir tartışma başlatın.',
 };

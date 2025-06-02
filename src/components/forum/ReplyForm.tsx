@@ -12,7 +12,7 @@ import { Send } from 'lucide-react';
 import { useCurrentUser } from '@/hooks/useCurrentUser'; // For checking if user is logged in
 
 const replySchema = z.object({
-  content: z.string().min(10, { message: "Reply must be at least 10 characters long." }).max(5000),
+  content: z.string().min(10, { message: "Cevap en az 10 karakter uzunluğunda olmalıdır." }).max(5000),
 });
 
 type ReplyFormValues = z.infer<typeof replySchema>;
@@ -36,8 +36,8 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
   const onSubmit = async (values: ReplyFormValues) => {
     if (!currentUser) {
       toast({
-        title: 'Authentication Required',
-        description: 'You must be logged in to post a reply.',
+        title: 'Giriş Gerekli',
+        description: 'Cevap yazmak için giriş yapmalısınız.',
         variant: 'destructive',
       });
       return;
@@ -45,11 +45,11 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
     setIsSubmitting(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('Reply submitted:', { topicId, userId: currentUser.id, ...values });
+    console.log('Cevap gönderildi:', { topicId, userId: currentUser.id, ...values });
     
     toast({
-      title: 'Reply Posted (Mock)',
-      description: 'Your reply has been successfully posted.',
+      title: 'Cevap Gönderildi (Mock)',
+      description: 'Cevabınız başarıyla gönderildi.',
     });
     form.reset();
     setIsSubmitting(false);
@@ -59,7 +59,7 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
   if (!currentUser) {
     return (
       <div className="p-6 bg-card rounded-lg shadow text-center">
-        <p className="text-muted-foreground">Please <a href="/login" className="text-primary hover:underline">log in</a> or <a href="/signup" className="text-primary hover:underline">sign up</a> to post a reply.</p>
+        <p className="text-muted-foreground">Lütfen cevap yazmak için <a href="/login" className="text-primary hover:underline">giriş yapın</a> veya <a href="/signup" className="text-primary hover:underline">kayıt olun</a>.</p>
       </div>
     );
   }
@@ -72,11 +72,11 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
           name="content"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="reply-content" className="sr-only">Your Reply</FormLabel>
+              <FormLabel htmlFor="reply-content" className="sr-only">Cevabınız</FormLabel>
               <FormControl>
                 <Textarea
                   id="reply-content"
-                  placeholder="Write your reply here... Be respectful and constructive."
+                  placeholder="Cevabınızı buraya yazın... Saygılı ve yapıcı olun."
                   className="min-h-[150px] bg-background text-base"
                   {...field}
                 />
@@ -88,7 +88,7 @@ const ReplyForm = ({ topicId }: ReplyFormProps) => {
         <div className="flex justify-end">
           <Button type="submit" disabled={isSubmitting} className="bg-accent hover:bg-accent/90 text-accent-foreground">
             <Send className="h-4 w-4 mr-2" />
-            {isSubmitting ? 'Submitting...' : 'Post Reply'}
+            {isSubmitting ? 'Gönderiliyor...' : 'Cevap Yaz'}
           </Button>
         </div>
       </form>

@@ -26,16 +26,16 @@ export default async function HomePage() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 space-y-6">
         <div className="flex justify-between items-center p-4 bg-card rounded-lg shadow-md">
-          <h2 className="text-xl font-semibold text-foreground">Recent Activity</h2>
+          <h2 className="text-xl font-semibold text-foreground">Son Etkinlikler</h2>
           {/* Placeholder for sorting options if needed */}
           <Button variant="outline" size="sm" className="text-sm">
-            By Last Reply <ChevronDown className="h-4 w-4 ml-1.5" />
+            Son Cevaba Göre <ChevronDown className="h-4 w-4 ml-1.5" />
           </Button>
         </div>
         <TopicList topics={feedTopics} />
         <div className="mt-6 text-center">
            <Button variant="outline" asChild>
-            <Link href="/categories">Browse All Categories</Link>
+            <Link href="/categories">Tüm Kategorilere Göz At</Link>
           </Button>
         </div>
       </main>

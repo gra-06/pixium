@@ -13,7 +13,7 @@ const PointsDisplay = ({ points, large = false }: PointsDisplayProps) => {
       className={`inline-flex items-center gap-1 border-accent text-accent ${large ? 'px-3 py-1.5 text-base' : 'px-2 py-1 text-xs'}`}
     >
       <Star className={large ? "h-5 w-5" : "h-4 w-4"} />
-      <span>{points} Points</span>
+      <span>{points} Puan</span>
     </Badge>
   );
 };

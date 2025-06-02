@@ -7,7 +7,7 @@ interface TopicListProps {
 
 const TopicList = ({ topics }: TopicListProps) => {
   if (!topics || topics.length === 0) {
-    return <p className="text-muted-foreground p-4 text-center bg-card rounded-lg shadow">No topics found in this category yet. Be the first to create one!</p>;
+    return <p className="text-muted-foreground p-4 text-center bg-card rounded-lg shadow">Bu kategoride henüz konu bulunamadı. İlk konuyu siz oluşturun!</p>;
   }
 
   return (

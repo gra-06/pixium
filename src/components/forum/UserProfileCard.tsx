@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CalendarDays, Gamepad2, ExternalLink } from 'lucide-react';
 import { format } from 'date-fns';
+import { tr } from 'date-fns/locale';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import BadgeDisplay from '@/components/gamification/BadgeDisplay';
 
@@ -17,7 +18,7 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
          {/* Placeholder for a cover image */}
          <img 
             src="https://placehold.co/1200x300.png" 
-            alt="Profile cover" 
+            alt="Profil kapağı" 
             data-ai-hint="abstract gaming"
             className="w-full h-full object-cover opacity-50"
           />
@@ -29,7 +30,7 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
         </Avatar>
         <CardTitle className="font-headline text-4xl mt-4 text-primary">{user.username}</CardTitle>
         <CardDescription className="text-muted-foreground text-sm">
-          {user.role === 'admin' ? 'Administrator' : user.role === 'moderator' ? 'Moderator' : 'Valued Member'}
+          {user.role === 'admin' ? 'Yönetici' : user.role === 'moderator' ? 'Moderatör' : 'Değerli Üye'}
         </CardDescription>
         <div className="mt-2">
           <PointsDisplay points={user.points} large />
@@ -40,19 +41,19 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
         
         <div className="text-sm text-muted-foreground flex items-center justify-center">
           <CalendarDays className="h-4 w-4 mr-2" />
-          Joined: {format(new Date(user.createdAt), "MMMM d, yyyy")}
+          Katılım: {format(new Date(user.createdAt), "d MMMM yyyy", { locale: tr })}
         </div>
 
         {user.badges && user.badges.length > 0 && (
           <div>
-            <h3 className="font-headline text-lg text-foreground mb-2">Achievements</h3>
+            <h3 className="font-headline text-lg text-foreground mb-2">Başarımlar</h3>
             <BadgeDisplay badges={user.badges} large />
           </div>
         )}
 
         {user.linkedGameAccounts && user.linkedGameAccounts.length > 0 && (
           <div>
-            <h3 className="font-headline text-lg text-foreground mb-2">Linked Accounts</h3>
+            <h3 className="font-headline text-lg text-foreground mb-2">Bağlı Hesaplar</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {user.linkedGameAccounts.map(account => (
                 <a 
