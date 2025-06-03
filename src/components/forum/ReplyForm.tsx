@@ -110,15 +110,15 @@ const ReplyForm = ({ topicId, initialQuotedText, onReplySubmitted }: ReplyFormPr
         </div>
         <div className="flex justify-between items-center pl-13"> {/* pl-13 = avatar width (10) + space (3) */}
            <div className="flex items-center space-x-1.5">
-            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Dosya Ekle"})}>
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Dosya Ekle", description: "Bu özellik yakında aktif olacaktır."})}>
               <Paperclip className="h-4 w-4" />
               <span className="sr-only">Dosya ekle</span>
             </Button>
-            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Emoji Ekle"})}>
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Emoji Ekle", description: "Bu özellik yakında aktif olacaktır."})}>
               <Smile className="h-4 w-4" />
               <span className="sr-only">Emoji ekle</span>
             </Button>
-            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Resim Ekle"})}>
+            <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Resim Ekle", description: "Bu özellik yakında aktif olacaktır."})}>
               <Camera className="h-4 w-4" />
               <span className="sr-only">Resim ekle</span>
             </Button>

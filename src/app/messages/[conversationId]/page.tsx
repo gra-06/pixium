@@ -5,14 +5,14 @@ import { useEffect, useState, useRef } from 'react';
 import type { Metadata } from 'next';
 import { useParams, useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getMessagesForConversation, getConversationById, markConversationAsRead, getUserById, mockUsers, mockDirectMessages } from '@/lib/placeholder-data';
+import { getMessagesForConversation, getConversationById, markConversationAsRead, getUserById, mockUsers, mockDirectMessages, mockConversations } from '@/lib/placeholder-data';
 import type { DirectMessage, Conversation, User as UserType } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ArrowLeft, Send, Loader2, Info, AlertCircle, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Send, Loader2, Info, AlertCircle, MessageCircle, Paperclip, Smile, Camera } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -267,41 +267,66 @@ export default function ConversationPage() {
 
         <CardFooter className="p-3 sm:p-4 border-t mt-auto">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(handleReplySubmit)} className="w-full flex items-start gap-2">
-              <Avatar className="h-10 w-10 flex-shrink-0 mt-1.5 hidden sm:flex">
-                <AvatarImage src={currentUser.avatarUrl || `https://placehold.co/40x40.png`} alt={currentUser.username} data-ai-hint={currentUser.dataAiHint || "user avatar"} />
-                <AvatarFallback>{currentUser.username.substring(0, 1).toUpperCase()}</AvatarFallback>
-              </Avatar>
-              <FormField
-                control={form.control}
-                name="content"
-                render={({ field }) => (
-                  <FormItem className="flex-1">
-                    <FormLabel htmlFor="reply-content" className="sr-only">Cevabınız</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        id="reply-content"
-                        placeholder="Bir mesaj yazın..."
-                        className="flex-1 min-h-[40px] max-h-[120px] resize-none text-sm py-2.5"
-                        rows={1}
-                        {...field}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !e.shiftKey) {
-                            e.preventDefault();
-                            form.handleSubmit(handleReplySubmit)();
-                          }
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage className="text-xs pt-1" />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" size="icon" disabled={isSending || !form.formState.isValid} className="h-10 w-10 mt-1.5">
-                {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                <span className="sr-only">Gönder</span>
-              </Button>
-            </form>
+            <div className="w-full space-y-2">
+              <div className="flex items-start gap-2">
+                <Avatar className="h-10 w-10 flex-shrink-0 mt-1.5 hidden sm:flex">
+                  <AvatarImage src={currentUser.avatarUrl || `https://placehold.co/40x40.png`} alt={currentUser.username} data-ai-hint={currentUser.dataAiHint || "user avatar"} />
+                  <AvatarFallback>{currentUser.username.substring(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <FormField
+                  control={form.control}
+                  name="content"
+                  render={({ field }) => (
+                    <FormItem className="flex-1">
+                      <FormLabel htmlFor="reply-content-dm" className="sr-only">Cevabınız</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          id="reply-content-dm"
+                          placeholder="Bir mesaj yazın..."
+                          className="flex-1 min-h-[40px] max-h-[120px] resize-none text-sm py-2.5 bg-background"
+                          rows={1}
+                          {...field}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              form.handleSubmit(handleReplySubmit)();
+                            }
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs pt-1" />
+                    </FormItem>
+                  )}
+                />
+                 {/* Send button is moved below to group with other actions */}
+              </div>
+              <div className="flex justify-between items-center sm:pl-12"> {/* Adjusted padding for alignment with textarea */}
+                <div className="flex items-center space-x-1">
+                  <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Dosya Ekle (DM)", description: "Bu özellik yakında aktif olacaktır."})}>
+                    <Paperclip className="h-4 w-4" />
+                    <span className="sr-only">Dosya ekle</span>
+                  </Button>
+                  <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Emoji Ekle (DM)", description: "Bu özellik yakında aktif olacaktır."})}>
+                    <Smile className="h-4 w-4" />
+                    <span className="sr-only">Emoji ekle</span>
+                  </Button>
+                  <Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8" onClick={() => toast({title: "Mock: Resim Ekle (DM)", description: "Bu özellik yakında aktif olacaktır."})}>
+                    <Camera className="h-4 w-4" />
+                    <span className="sr-only">Resim ekle</span>
+                  </Button>
+                </div>
+                <Button 
+                  type="button" // Changed to button to prevent form submission, will be handled by main form onSubmit
+                  onClick={form.handleSubmit(handleReplySubmit)} // Call form submission handler
+                  size="sm" // Made slightly smaller to match topic reply form
+                  disabled={isSending || !form.formState.isValid} 
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-3 py-1.5 h-auto" // Adjusted padding and height
+                >
+                  {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                  <span className="ml-1.5">Gönder</span>
+                </Button>
+              </div>
+            </div>
           </Form>
         </CardFooter>
       </Card>
