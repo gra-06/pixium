@@ -4,28 +4,58 @@
 import { useEffect, useState } from 'react';
 import type { Metadata } from 'next';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { getConversationsForUser } from '@/lib/placeholder-data';
-import type { Conversation, User } from '@/types';
+import { getConversationsForUser, mockUsers, mockDirectMessages, mockConversations, createConversationId } from '@/lib/placeholder-data'; // Added mockDirectMessages, mockConversations, createConversationId
+import type { Conversation, User, DirectMessage } from '@/types';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Mail, Inbox, UserPlus, MessageSquarePlus, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, Inbox, UserPlus, MessageSquarePlus, Loader2, AlertCircle, Send } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { useToast } from '@/hooks/use-toast';
 
-// export const metadata: Metadata = { // Cannot use generateMetadata in Client Components
-//   title: 'Mesajlar - PixiumGame',
-//   description: 'PixiumGame üzerindeki özel mesajlaşmalarınız.',
-// };
+
+const newMessageSchema = z.object({
+  recipientUsername: z.string().min(1, { message: "Alıcı kullanıcı adı boş olamaz." }),
+  content: z.string().min(1, { message: "Mesaj içeriği boş olamaz." }).max(2000, { message: "Mesaj en fazla 2000 karakter olabilir."}),
+});
+type NewMessageFormValues = z.infer<typeof newMessageSchema>;
+
 
 export default function MessagesPage() {
   const currentUser = useCurrentUser();
   const router = useRouter();
+  const { toast } = useToast();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isNewMessageDialogOpen, setIsNewMessageDialogOpen] = useState(false);
+
+  const newMessageForm = useForm<NewMessageFormValues>({
+    resolver: zodResolver(newMessageSchema),
+    defaultValues: {
+      recipientUsername: '',
+      content: '',
+    },
+  });
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -33,21 +63,110 @@ export default function MessagesPage() {
     }
   }, []);
 
+  const fetchUserConversations = async (userId: string) => {
+    setIsLoading(true);
+    const userConversations = await getConversationsForUser(userId);
+    setConversations(userConversations);
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    if (currentUser === undefined) return; // Wait for currentUser to be determined
+    if (currentUser === undefined) return; 
 
     if (!currentUser) {
       router.push('/login?redirect=/messages');
     } else {
-      const fetchConversations = async () => {
-        setIsLoading(true);
-        const userConversations = await getConversationsForUser(currentUser.id);
-        setConversations(userConversations);
-        setIsLoading(false);
-      };
-      fetchConversations();
+      fetchUserConversations(currentUser.id);
     }
   }, [currentUser, router]);
+
+  // Listen for custom event to refresh conversations after a new message is sent from a conversation detail page
+  useEffect(() => {
+    const handleConversationUpdate = (event: Event) => {
+      if (currentUser) {
+        // Check if the updated conversation involves the current user
+        const detail = (event as CustomEvent).detail;
+        if (detail && detail.conversationId) {
+            const conv = mockConversations.find(c => c.id === detail.conversationId);
+            if (conv && conv.participantIds.includes(currentUser.id)) {
+                 fetchUserConversations(currentUser.id);
+            }
+        } else {
+            // If no specific ID, just refresh all for simplicity in mock
+            fetchUserConversations(currentUser.id);
+        }
+      }
+    };
+    window.addEventListener('conversationUpdated', handleConversationUpdate);
+    return () => {
+      window.removeEventListener('conversationUpdated', handleConversationUpdate);
+    };
+  }, [currentUser]);
+
+
+  const handleCreateNewMessage = async (values: NewMessageFormValues) => {
+    if (!currentUser) {
+      toast({ title: "Hata", description: "Mesaj göndermek için giriş yapmalısınız.", variant: "destructive" });
+      return;
+    }
+
+    const recipient = mockUsers.find(u => u.username.toLowerCase() === values.recipientUsername.toLowerCase());
+
+    if (!recipient) {
+      newMessageForm.setError("recipientUsername", { type: "manual", message: "Bu kullanıcı adına sahip bir kullanıcı bulunamadı." });
+      return;
+    }
+
+    if (recipient.id === currentUser.id) {
+      newMessageForm.setError("recipientUsername", { type: "manual", message: "Kendinize mesaj gönderemezsiniz." });
+      return;
+    }
+
+    const conversationId = createConversationId(currentUser.id, recipient.id);
+    
+    const newMessage: DirectMessage = {
+      id: `dm_new_${Date.now()}`,
+      conversationId: conversationId,
+      senderId: currentUser.id,
+      receiverId: recipient.id,
+      content: values.content.trim(),
+      timestamp: new Date().toISOString(),
+      isRead: false,
+    };
+    mockDirectMessages.push(newMessage);
+
+    let existingConversation = mockConversations.find(c => c.id === conversationId);
+    if (existingConversation) {
+      existingConversation.lastMessage = {
+        content: newMessage.content,
+        timestamp: newMessage.timestamp,
+        senderId: newMessage.senderId,
+      };
+    } else {
+      const participantsData = [
+        { id: currentUser.id, username: currentUser.username, avatarUrl: currentUser.avatarUrl, dataAiHint: currentUser.dataAiHint },
+        { id: recipient.id, username: recipient.username, avatarUrl: recipient.avatarUrl, dataAiHint: recipient.dataAiHint },
+      ].sort((a, b) => a.id.localeCompare(b.id));
+
+      mockConversations.push({
+        id: conversationId,
+        participantIds: participantsData.map(p => p.id),
+        participants: participantsData,
+        lastMessage: {
+          content: newMessage.content,
+          timestamp: newMessage.timestamp,
+          senderId: newMessage.senderId,
+        },
+      });
+    }
+    
+    toast({ title: "Mesaj Gönderildi", description: `${recipient.username} adlı kullanıcıya mesajınız gönderildi.` });
+    setIsNewMessageDialogOpen(false);
+    newMessageForm.reset();
+    // fetchUserConversations(currentUser.id); // Refresh conversation list
+    router.push(`/messages/${conversationId}`); // Navigate to the new/updated conversation
+  };
+
 
   if (currentUser === undefined || isLoading) {
     return (
@@ -59,7 +178,6 @@ export default function MessagesPage() {
   }
 
   if (!currentUser) {
-    // This case should ideally be handled by the redirect, but as a fallback:
     return (
       <div className="container mx-auto px-4 py-12">
         <Card className="max-w-md mx-auto shadow-xl">
@@ -95,9 +213,65 @@ export default function MessagesPage() {
                 <CardDescription className="text-muted-foreground mt-0.5">Tüm özel konuşmalarınız.</CardDescription>
               </div>
             </div>
-            <Button variant="outline" size="sm" onClick={() => alert('Yeni mesaj oluşturma özelliği yakında!')}>
-              <MessageSquarePlus className="h-4 w-4 mr-2" /> Yeni Mesaj
-            </Button>
+            <Dialog open={isNewMessageDialogOpen} onOpenChange={setIsNewMessageDialogOpen}>
+              <DialogTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <MessageSquarePlus className="h-4 w-4 mr-2" /> Yeni Mesaj
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[480px]">
+                <DialogHeader>
+                  <DialogTitle className="font-headline text-2xl text-primary">Yeni Özel Mesaj</DialogTitle>
+                  <DialogDescription>
+                    Bir kullanıcıya özel mesaj gönderin.
+                  </DialogDescription>
+                </DialogHeader>
+                <Form {...newMessageForm}>
+                  <form onSubmit={newMessageForm.handleSubmit(handleCreateNewMessage)} className="space-y-4 py-2">
+                    <FormField
+                      control={newMessageForm.control}
+                      name="recipientUsername"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel htmlFor="recipientUsername">Alıcı Kullanıcı Adı</FormLabel>
+                          <FormControl>
+                            <Input id="recipientUsername" placeholder="Kullanıcı adı girin..." {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={newMessageForm.control}
+                      name="content"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel htmlFor="messageContent">Mesajınız</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              id="messageContent"
+                              placeholder="Mesajınızı buraya yazın..."
+                              className="min-h-[100px]"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <DialogFooter className="pt-2">
+                       <DialogClose asChild>
+                         <Button type="button" variant="outline">İptal</Button>
+                       </DialogClose>
+                      <Button type="submit" disabled={newMessageForm.formState.isSubmitting}>
+                        {newMessageForm.formState.isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2"/> : <Send className="h-4 w-4 mr-2"/>}
+                        Gönder
+                      </Button>
+                    </DialogFooter>
+                  </form>
+                </Form>
+              </DialogContent>
+            </Dialog>
           </div>
         </CardHeader>
         <CardContent className="p-0">
@@ -106,17 +280,14 @@ export default function MessagesPage() {
               <Inbox className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" />
               <p className="text-lg text-muted-foreground">Henüz hiç konuşmanız yok.</p>
               <p className="text-sm text-muted-foreground mt-2">
-                Bir kullanıcı profiline giderek mesaj göndermeye başlayabilirsiniz.
+                "Yeni Mesaj" butonunu kullanarak bir konuşma başlatın veya bir kullanıcı profiline giderek mesaj gönderin.
               </p>
-              <Button variant="link" className="mt-4 text-primary" asChild>
-                <Link href="/users">Kullanıcılara Göz At</Link>
-              </Button>
             </div>
           ) : (
             <ul className="divide-y divide-border">
               {conversations.map((conv) => {
                 const otherParticipant = getOtherParticipant(conv, currentUser.id);
-                if (!otherParticipant) return null; // Should not happen if data is consistent
+                if (!otherParticipant) return null; 
 
                 return (
                   <li key={conv.id}>
@@ -175,5 +346,3 @@ export default function MessagesPage() {
     </div>
   );
 }
-
-    

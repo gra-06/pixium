@@ -384,7 +384,7 @@ export const mockNotifications: Notification[] = [
 ];
 
 // --- DIRECT MESSAGING MOCK DATA ---
-const createConversationId = (userId1: string, userId2: string): string => {
+export const createConversationId = (userId1: string, userId2: string): string => {
   return [userId1, userId2].sort().join('_');
 };
 
@@ -396,7 +396,7 @@ export let mockDirectMessages: DirectMessage[] = [
     receiverId: pixelPrincessUser.id,
     content: "Selam PixelPrincess, yeni indie oyun rehberin harikaydı! Özellikle o gizli geçit kısmını çok beğendim.",
     timestamp: new Date(now.getTime() - 26 * 60 * 60 * 1000).toISOString(), // 26 hours ago
-    isRead: false,
+    isRead: true, // Assume GamerGod has read this as they are viewing it
   },
   {
     id: 'dm2',
@@ -405,7 +405,7 @@ export let mockDirectMessages: DirectMessage[] = [
     receiverId: gamerGodUser.id,
     content: "Teşekkürler GamerGod! Beğenmene sevindim. Sen de o speedrun taktiğini denedin mi?",
     timestamp: new Date(now.getTime() - 25 * 60 * 60 * 1000).toISOString(), // 25 hours ago
-    isRead: false,
+    isRead: false, // GamerGod hasn't read this yet if they are the current user
   },
   {
     id: 'dm3',
@@ -414,7 +414,7 @@ export let mockDirectMessages: DirectMessage[] = [
     receiverId: pixelPrincessUser.id,
     content: "Henüz değil, ama bu akşam deneyeceğim. Sonuçları yazarım!",
     timestamp: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), // 24 hours ago
-    isRead: false,
+    isRead: true,
   },
   {
     id: 'dm4',
@@ -432,7 +432,7 @@ export let mockDirectMessages: DirectMessage[] = [
     receiverId: cyberNinjaUser.id,
     content: "Oo süper olur CyberNinja! Çok sevinirim.",
     timestamp: new Date(now.getTime() - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
-    isRead: false,
+    isRead: false, // Assuming CyberNinja hasn't read this if they are current user
   },
   {
     id: 'dm6',
@@ -441,11 +441,11 @@ export let mockDirectMessages: DirectMessage[] = [
     receiverId: noobMasterUser.id,
     content: `NoobMaster, PC toplama rehberimdeki sorunla ilgili olarak: Stok soğutucu başlangıç için yeterli olabilir, ama işlemcin Ryzen 5 5600X veya üzeri gibi daha güçlü bir modelse veya overclock yapmayı düşünüyorsan, kule tipi iyi bir hava soğutucu (örneğin Cooler Master Hyper 212, Noctua NH-U12S) veya 240mm bir sıvı soğutucu daha iyi performans ve daha düşük sıcaklıklar sağlar. Uzun vadede yatırım yapmaya değer.`,
     timestamp: new Date(now.getTime() - 30 * 60 * 1000).toISOString(), // 30 mins ago
-    isRead: false,
+    isRead: false, // Assuming NoobMaster hasn't read this if they are current user
   },
 ];
 
-export const mockConversations: Conversation[] = [];
+export let mockConversations: Conversation[] = [];
 
 // Populate mockConversations based on mockDirectMessages
 const conversationMap = new Map<string, Conversation>();
@@ -454,7 +454,6 @@ mockDirectMessages.forEach(dm => {
   const p2 = mockUsers.find(u => u.id === dm.receiverId);
   if (!p1 || !p2) return;
 
-  // Ensure participants are always in the same order for ID generation
   const participantsForId = [dm.senderId, dm.receiverId].sort();
   const conversationId = createConversationId(participantsForId[0], participantsForId[1]);
 
@@ -462,7 +461,7 @@ mockDirectMessages.forEach(dm => {
   const participantsData = [
     { id: p1.id, username: p1.username, avatarUrl: p1.avatarUrl, dataAiHint: p1.dataAiHint },
     { id: p2.id, username: p2.username, avatarUrl: p2.avatarUrl, dataAiHint: p2.dataAiHint },
-  ].sort((a,b) => a.id.localeCompare(b.id)); // Ensure participant data order is consistent too
+  ].sort((a,b) => a.id.localeCompare(b.id)); 
 
 
   if (!conversationMap.has(conversationId)) {
@@ -475,7 +474,6 @@ mockDirectMessages.forEach(dm => {
         timestamp: dm.timestamp,
         senderId: dm.senderId,
       },
-      // Unread count will be calculated per user viewing the conversation
     });
   } else {
     const conv = conversationMap.get(conversationId)!;
@@ -638,7 +636,6 @@ export const getConversationsForUser = async (userId: string): Promise<Conversat
     const userConversations = mockConversations
       .filter(conv => conv.participantIds.includes(userId))
       .map(conv => {
-        // Calculate unread count for the current user
         const unreadMessages = mockDirectMessages.filter(
           dm => dm.conversationId === conv.id && dm.receiverId === userId && !dm.isRead
         );
@@ -684,8 +681,6 @@ export const markConversationAsRead = async (conversationId: string, currentUser
             }
             return dm;
         });
-        // In a real app, you might also update the conversation's unreadCount on the server/client state
-        // For mock, this happens when getConversationsForUser is called again.
         resolve();
     }, 5));
 };
@@ -736,5 +731,3 @@ const updateTopicCounts = () => {
 };
 
 updateTopicCounts();
-
-    
