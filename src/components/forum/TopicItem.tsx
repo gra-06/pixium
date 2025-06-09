@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import type { Topic } from '@/types';
+import type { Topic, User } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { MessageSquare, ThumbsUp, Tag as TagIcon, Pin, Lock, Star } from 'lucide-react';
@@ -20,6 +20,24 @@ const TopicItem = ({ topic }: TopicItemProps) => {
   let StatusIcon = null;
   if (topic.isPinned) StatusIcon = Pin;
   else if (topic.isLocked) StatusIcon = Lock;
+
+  const lastReplyAuthorUserObject: User | undefined = topic.lastReplyAuthorId
+    ? {
+        id: topic.lastReplyAuthorId,
+        username: topic.lastReplyAuthorUsername || 'Bilinmeyen Kullanıcı',
+        avatarUrl: topic.lastReplyAuthorAvatarUrl,
+        coverImageUrl: 'https://placehold.co/288x80.png', // Placeholder
+        dataAiHint: 'user avatar', // Placeholder
+        coverDataAiHint: 'abstract banner', // Placeholder
+        description: 'Kullanıcı açıklaması yüklenemedi.', // Placeholder
+        points: 0, // Placeholder
+        badges: [], // Placeholder
+        role: 'user', // Placeholder
+        rank: 'Üye', // Placeholder
+        createdAt: topic.lastReplyAt || new Date().toISOString(), // Placeholder
+        isVip: false,
+      }
+    : undefined;
 
   return (
     <Card className={cn(
@@ -130,19 +148,20 @@ const TopicItem = ({ topic }: TopicItemProps) => {
             )}
           </div>
 
-          {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && topic.lastReplyAuthorAvatarUrl && (
+          {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && lastReplyAuthorUserObject && (
             <div className="mt-2 pt-2 border-t border-border/30 flex items-center gap-1.5 text-xs text-muted-foreground">
                <HoverCard openDelay={200} closeDelay={100}>
                 <HoverCardTrigger asChild>
                   <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
                     <Avatar className="h-5 w-5">
-                      <AvatarImage src={topic.lastReplyAuthorAvatarUrl} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
+                      <AvatarImage src={topic.lastReplyAuthorAvatarUrl || `https://placehold.co/20x20.png`} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
                       <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
                     </Avatar>
                   </Link>
                 </HoverCardTrigger>
-                {/* Potentially find user object for UserProfilePopup if needed, or simplify popup */}
-                {/* For now, direct link is kept */}
+                <HoverCardContent className="w-72" side="top" align="start">
+                  <UserProfilePopup user={lastReplyAuthorUserObject} />
+                </HoverCardContent>
               </HoverCard>
               <div className="min-w-0">
                 <span className="text-foreground/80">Son cevap</span>
@@ -152,8 +171,9 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                       @{topic.lastReplyAuthorUsername}
                     </Link>
                   </HoverCardTrigger>
-                  {/* Potentially find user object for UserProfilePopup if needed, or simplify popup */}
-                  {/* For now, direct link is kept */}
+                   <HoverCardContent className="w-72" side="top" align="start">
+                    <UserProfilePopup user={lastReplyAuthorUserObject} />
+                  </HoverCardContent>
                 </HoverCard>
                 <span className="text-muted-foreground/80">
                   · {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
