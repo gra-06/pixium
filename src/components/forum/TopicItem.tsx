@@ -26,15 +26,15 @@ const TopicItem = ({ topic }: TopicItemProps) => {
         id: topic.lastReplyAuthorId,
         username: topic.lastReplyAuthorUsername || 'Bilinmeyen Kullanıcı',
         avatarUrl: topic.lastReplyAuthorAvatarUrl,
-        coverImageUrl: 'https://placehold.co/288x80.png', // Placeholder
-        dataAiHint: 'user avatar', // Placeholder
-        coverDataAiHint: 'abstract banner', // Placeholder
-        description: 'Kullanıcı açıklaması yüklenemedi.', // Placeholder
-        points: 0, // Placeholder
-        badges: [], // Placeholder
-        role: 'user', // Placeholder
-        rank: 'Üye', // Placeholder
-        createdAt: topic.lastReplyAt || new Date().toISOString(), // Placeholder
+        coverImageUrl: 'https://placehold.co/288x80.png', 
+        dataAiHint: 'user avatar', 
+        coverDataAiHint: 'abstract banner', 
+        description: 'Kullanıcı açıklaması yüklenemedi.', 
+        points: 0, 
+        badges: [], 
+        role: 'user', 
+        rank: 'Üye', 
+        createdAt: topic.lastReplyAt || new Date().toISOString(), 
         isVip: false,
       }
     : undefined;
@@ -43,25 +43,26 @@ const TopicItem = ({ topic }: TopicItemProps) => {
     <Card className={cn(
       "relative group overflow-hidden shadow-md transition-all duration-300 ease-in-out transform-gpu",
       "group-hover:shadow-xl group-hover:-translate-y-1",
-      "border-0",
+      "border-0", // Removing default border
       topic.isFeatured && "ring-2 ring-offset-2 ring-offset-card ring-yellow-500"
     )}>
+      {/* Animated gradient border for non-featured items on hover */}
       {!topic.isFeatured && (
         <div
           className={cn(
-            "absolute -inset-px rounded-lg",
+            "absolute -inset-px rounded-lg", // Slightly larger to act as border
             "bg-gradient-to-r from-primary via-accent to-secondary",
-            "bg-[size:200%_auto]",
+            "bg-[size:200%_auto]", // For gradient animation
             "opacity-0 group-hover:opacity-100 transition-opacity duration-300",
-            "group-hover:animate-background-pan",
-            "z-[-1]"
+            "group-hover:animate-background-pan", // Keyframes for panning
+            "z-[-1]" // Behind the card content
           )}
         />
       )}
 
       <CardContent className={cn(
         "relative bg-card p-2.5 sm:p-3 flex flex-row gap-2.5 sm:gap-3",
-        "rounded-lg"
+        "rounded-lg" // Ensure content corners are rounded to match potential outer border
       )}>
         <HoverCard openDelay={200} closeDelay={100}>
           <HoverCardTrigger asChild>
@@ -149,36 +150,43 @@ const TopicItem = ({ topic }: TopicItemProps) => {
           </div>
 
           {topic.postCount > 0 && topic.lastReplyAuthorUsername && topic.lastReplyAuthorId && lastReplyAuthorUserObject && (
-            <div className="mt-2 pt-2 border-t border-border/30 flex items-center gap-1.5 text-xs text-muted-foreground">
-               <HoverCard openDelay={200} closeDelay={100}>
-                <HoverCardTrigger asChild>
-                  <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
-                    <Avatar className="h-5 w-5">
-                      <AvatarImage src={topic.lastReplyAuthorAvatarUrl || `https://placehold.co/20x20.png`} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
-                      <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                  </Link>
-                </HoverCardTrigger>
-                <HoverCardContent className="w-72" side="top" align="start">
-                  <UserProfilePopup user={lastReplyAuthorUserObject} />
-                </HoverCardContent>
-              </HoverCard>
-              <div className="min-w-0">
-                <span className="text-foreground/80">Son cevap</span>
+            <div className="mt-2 pt-2 border-t border-border/30 ">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                  <HoverCard openDelay={200} closeDelay={100}>
                   <HoverCardTrigger asChild>
-                    <Link href={`/profile/${topic.lastReplyAuthorId}`} className="hover:text-accent font-medium text-foreground/90 mx-0.5">
-                      @{topic.lastReplyAuthorUsername}
+                    <Link href={`/profile/${topic.lastReplyAuthorId}`} className="flex-shrink-0">
+                      <Avatar className="h-5 w-5">
+                        <AvatarImage src={topic.lastReplyAuthorAvatarUrl || `https://placehold.co/20x20.png`} alt={topic.lastReplyAuthorUsername} data-ai-hint="avatar gaming"/>
+                        <AvatarFallback>{topic.lastReplyAuthorUsername.substring(0,1).toUpperCase()}</AvatarFallback>
+                      </Avatar>
                     </Link>
                   </HoverCardTrigger>
-                   <HoverCardContent className="w-72" side="top" align="start">
+                  <HoverCardContent className="w-72" side="top" align="start">
                     <UserProfilePopup user={lastReplyAuthorUserObject} />
                   </HoverCardContent>
                 </HoverCard>
-                <span className="text-muted-foreground/80">
-                  · {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
-                </span>
+                <div className="min-w-0">
+                  <span className="text-foreground/80">Son cevap</span>
+                   <HoverCard openDelay={200} closeDelay={100}>
+                    <HoverCardTrigger asChild>
+                      <Link href={`/profile/${topic.lastReplyAuthorId}`} className="hover:text-accent font-medium text-foreground/90 mx-0.5">
+                        @{topic.lastReplyAuthorUsername}
+                      </Link>
+                    </HoverCardTrigger>
+                     <HoverCardContent className="w-72" side="top" align="start">
+                      <UserProfilePopup user={lastReplyAuthorUserObject} />
+                    </HoverCardContent>
+                  </HoverCard>
+                  <span className="text-muted-foreground/80">
+                    · {formatDistanceToNow(new Date(topic.lastReplyAt), { addSuffix: true, locale: tr })}
+                  </span>
+                </div>
               </div>
+              {topic.lastReplySnippet && (
+                <p className="mt-1 text-xs text-foreground/70 line-clamp-1 break-words pl-6"> {/* Indent to align with username */}
+                  {topic.lastReplySnippet}
+                </p>
+              )}
             </div>
           )}
         </div>

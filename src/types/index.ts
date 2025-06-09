@@ -16,6 +16,7 @@ export interface User {
   totalPosts?: number; 
   totalTopics?: number; 
   isVip?: boolean; 
+  email?: string;
 }
 
 export interface Badge {

@@ -701,7 +701,7 @@ const updateTopicCounts = () => {
     if (relevantPosts.length > 0) {
       const firstPost = relevantPosts[0];
       if (firstPost && firstPost.content) {
-          topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
+          topic.firstPostSnippet = firstPost.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 150) + (firstPost.content.length > 150 ? '...' : '');
       } else {
           topic.firstPostSnippet = topic.title.substring(0,150) + (topic.title.length > 150 ? '...' : '');
       }
@@ -713,7 +713,7 @@ const updateTopicCounts = () => {
       topic.lastReplyAuthorAvatarUrl = lastReply.author.avatarUrl;
       topic.lastReplyAuthorId = lastReply.author.id;
       if (lastReply && lastReply.content) {
-          topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').replace(/\\n/g, ' ').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
+          topic.lastReplySnippet = lastReply.content.replace(/<[^>]*>?/gm, '').replace(/\n/g, ' ').substring(0, 120) + (lastReply.content.length > 120 ? '...' : '');
       } else {
           topic.lastReplySnippet = "Bu konuda henüz cevap yok.";
       }
