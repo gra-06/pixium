@@ -183,7 +183,7 @@ const TopicItem = ({ topic }: TopicItemProps) => {
                 </div>
               </div>
               {topic.lastReplySnippet && (
-                <p className="mt-1 text-xs text-foreground/70 line-clamp-1 break-words pl-6"> {/* Indent to align with username */}
+                <p className="mt-1 text-xs text-foreground/70 line-clamp-1 sm:line-clamp-2 break-words">
                   {topic.lastReplySnippet}
                 </p>
               )}
