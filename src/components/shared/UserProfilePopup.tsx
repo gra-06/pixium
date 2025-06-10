@@ -44,7 +44,7 @@ const UserProfilePopup = ({ user }: UserProfilePopupProps) => {
       while (c3 === c1 || c3 === c2) { c3 = getRandomColor(); }
 
       setGradientStyle({
-        backgroundImage: `linear-gradient(to right, ${c1}, ${c2}, ${c3})`,
+        backgroundImage: `linear-gradient(120deg, ${c1}, ${c2}, ${c3}, ${c2}, ${c1})`, // Make it loop a bit for smoother pan with 400%
         backgroundSize: '400% auto', 
       });
     }
@@ -61,7 +61,7 @@ const UserProfilePopup = ({ user }: UserProfilePopupProps) => {
     >
       <div className={cn(
         "flex flex-col bg-card overflow-hidden",
-        isVip ? "rounded-md" : "rounded-lg border border-border shadow-xl" 
+        isVip ? "rounded-[calc(var(--radius)-2px)]" : "rounded-lg border border-border shadow-xl" // Inner card slightly smaller radius for VIP
       )}>
         <div className="relative h-20 w-full">
           <Image
@@ -107,3 +107,4 @@ const UserProfilePopup = ({ user }: UserProfilePopupProps) => {
 };
 
 export default UserProfilePopup;
+
