@@ -95,7 +95,7 @@ export default {
             height: '0',
           },
         },
-        'background-pan': {
+        'background-pan': { // Added new keyframe
           '0%': { backgroundPosition: '0% center' },
           '100%': { backgroundPosition: '-200% center' }, 
         }
@@ -103,7 +103,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'background-pan': 'background-pan 3s linear infinite',
+        'background-pan': 'background-pan 3s linear infinite', // Added new animation
       },
     },
   },
