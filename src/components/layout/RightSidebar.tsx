@@ -122,7 +122,7 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
             <div className="flex items-start space-x-3">
               <div className="p-0.5 bg-gradient-to-br from-yellow-500 via-amber-400 to-orange-600 rounded-md shadow-md group-hover:scale-105 transition-transform duration-300">
                 <Image 
-                  src="https://placehold.co/64x64/1E293B/FFD700.png?text=CB&font=roboto" 
+                  src="/placeholder-images/cerberus-avatar.png"
                   alt="Cerberus Logosu" 
                   width={60} 
                   height={60} 
@@ -239,3 +239,5 @@ export default function RightSidebar({ className, ...props }: RightSidebarProps)
     </aside>
   );
 }
+
+    

@@ -90,7 +90,7 @@ export const mockUsers: User[] = [
   {
     id: 'userDebugger',
     username: 'DebuggerMan',
-    avatarUrl: 'https://placehold.co/160x160.png?text=DB',
+    avatarUrl: '/placeholder-images/cerberus-avatar.png',
     coverImageUrl: 'https://placehold.co/288x80.png',
     dataAiHint: 'code avatar tech',
     coverDataAiHint: 'circuit board matrix',
@@ -731,3 +731,5 @@ const updateTopicCounts = () => {
 };
 
 updateTopicCounts();
+
+    
